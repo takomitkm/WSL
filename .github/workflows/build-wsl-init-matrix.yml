@@ -35,7 +35,6 @@ jobs:
         run: |
           $vs = 'C:\Program Files\Microsoft Visual Studio\2022\Enterprise'
           if (-not (Test-Path $vs)) { $vs = 'C:\Program Files\Microsoft Visual Studio\2022\Community' }
-          $vs where --product Microsoft.VisualStudio.Product.Enterprise --product Microsoft.VisualStudio.Product.Community --include
           $clang = Join-Path $vs 'VC\Tools\Llvm\x64\bin\clang++.exe'
           if (-not (Test-Path $clang)) {
             & 'C:\Program Files (x86)\Microsoft Visual Studio\Installer\vs_installer.exe' `
