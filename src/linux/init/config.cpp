@@ -18,6 +18,7 @@ Abstract:
 #include <sys/utsname.h>
 #include <sys/socket.h>
 #include <sys/sysmacros.h>
+#include <sys/wait.h>
 #include <pwd.h>
 #include <future>
 #include <signal.h>
@@ -2993,6 +2994,19 @@ try
     if (Config.BootInitTimeout > 0)
     {
         auto cmd = std::format("systemctl is-active user@{}.service", Uid);
+
+        //
+        // On a slow cold boot, systemd can still be starting when the request arrives,
+        // and user@UID legitimately becomes active well after a deadline measured from
+        // request time. Treat "deadline expired but nothing failed" as still-initializing
+        // and keep waiting for a bounded grace period; only report failure when there is
+        // affirmative evidence (the unit reached 'failed', the login leader exited with a
+        // non-zero status) or the grace period is exhausted. This avoids the false
+        // "wsl: Failed to start the systemd user session" warning on slow boots while
+        // keeping the warning for sessions that genuinely never start.
+        //
+        constexpr std::chrono::milliseconds LoginSessionGraceTimeout{60 * 1000};
+
         try
         {
             return wsl::shared::retry::RetryWithTimeout<bool>(
@@ -3009,10 +3023,29 @@ try
                         return false;
                     }
 
+                    //
+                    // N.B. On the success path the login leader stays alive as the session
+                    // leader, so a non-zero exit is affirmative evidence of failure.
+                    //
+
+                    int Status = 0;
+                    if (waitpid(LoginLeader, &Status, WNOHANG) == LoginLeader)
+                    {
+                        if ((WIFEXITED(Status) && WEXITSTATUS(Status) != 0) || WIFSIGNALED(Status))
+                        {
+                            LOG_ERROR(
+                                "login for uid={} {}",
+                                Uid,
+                                WIFSIGNALED(Status) ? std::format("was signaled with {}", WTERMSIG(Status))
+                                                    : std::format("exited with status {}", WEXITSTATUS(Status)));
+                            return false;
+                        }
+                    }
+
                     THROW_ERRNO(EAGAIN);
                 },
                 std::chrono::milliseconds{250},
-                std::chrono::milliseconds{Config.BootInitTimeout});
+                std::chrono::milliseconds{Config.BootInitTimeout + LoginSessionGraceTimeout.count()});
         }
         catch (...)
         {
