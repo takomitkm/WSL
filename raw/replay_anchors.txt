@@ -1,0 +1,56 @@
+==== iter12 (86a268b5fbac4e1295276c685f340f48) ====
+Dec 27 03:59:30.514296 | kernel: Linux version 6.18.58.1-microsoft-standard-WSL2 (root@6869314ecc53) (gcc (GCC) 13.2.0, GNU ld (GNU Binutils) 2.41) #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026
+Dec 27 03:59:37.602155 | login[189]: pam_unix(login:session): session opened for user takomi(uid=1000) by takomi(uid=0)
+Dec 27 03:59:38.282194 | systemd[1]: Starting systemd-logind.service - User Login Management...
+Dec 27 03:59:40.859839 | systemd[1]: Started systemd-logind.service - User Login Management.
+Dec 27 03:59:40.996686 | systemd[1]: Starting user@1000.service - User Manager for UID 1000...
+Dec 27 03:59:41.433083 | unknown: WSL (2 - Interop) ERROR: CreateLoginSession:3017: Timed out waiting for user session for uid=1000
+Dec 27 03:59:43.335411 | systemd[1]: Started user@1000.service - User Manager for UID 1000.
+Dec 27 03:59:43.336095 | systemd[1]: Startup finished in 21.775s.
+==== iter14 (1012d462f05e4ad6a2020dc668651b5e) ====
+Dec 27 04:03:01.277377 | kernel: Linux version 6.18.58.1-microsoft-standard-WSL2 (root@6869314ecc53) (gcc (GCC) 13.2.0, GNU ld (GNU Binutils) 2.41) #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026
+Dec 27 04:03:01.297844 | unknown: WSL (2 - Interop) ERROR: CreateLoginSession:3017: Timed out waiting for user session for uid=1000
+Dec 27 04:03:20.626886 | systemd[1]: Starting systemd-logind.service - User Login Management...
+Dec 27 04:03:25.604902 | systemd[1]: Started systemd-logind.service - User Login Management.
+Dec 27 04:03:26.300020 | systemd[1]: Starting user@1000.service - User Manager for UID 1000...
+Dec 27 04:03:32.734803 | systemd[1]: Started user@1000.service - User Manager for UID 1000.
+Dec 27 04:03:36.048984 | systemd[1]: Startup finished in 56.893s.
+==== iter15 (503e67d8f9034e21a029b85cb056c20c) ====
+Dec 27 04:05:12.164175 | kernel: Linux version 6.18.58.1-microsoft-standard-WSL2 (root@6869314ecc53) (gcc (GCC) 13.2.0, GNU ld (GNU Binutils) 2.41) #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026
+Dec 27 04:05:12.185430 | unknown: WSL (2 - Interop) ERROR: CreateLoginSession:3017: Timed out waiting for user session for uid=1000
+Dec 27 04:05:32.447113 | systemd[1]: Starting systemd-logind.service - User Login Management...
+Dec 27 04:05:38.143158 | systemd[1]: Started systemd-logind.service - User Login Management.
+Dec 27 04:05:38.362209 | systemd[1]: Starting user@1000.service - User Manager for UID 1000...
+Dec 27 04:05:45.713317 | systemd[1]: Started user@1000.service - User Manager for UID 1000.
+Dec 27 04:05:49.986589 | systemd[1]: Startup finished in 53.720s.
+==== iter17 (e9f37985c99844789b20fcebf43b467f) ====
+Dec 27 04:08:04.972380 | kernel: Linux version 6.18.58.1-microsoft-standard-WSL2 (root@6869314ecc53) (gcc (GCC) 13.2.0, GNU ld (GNU Binutils) 2.41) #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026
+Dec 27 04:08:09.289812 | login[176]: pam_unix(login:session): session opened for user takomi(uid=1000) by takomi(uid=0)
+Dec 27 04:08:14.614038 | systemd[1]: Starting systemd-logind.service - User Login Management...
+Dec 27 04:08:14.889433 | unknown: WSL (2 - Interop) ERROR: CreateLoginSession:3017: Timed out waiting for user session for uid=1000
+Dec 27 04:08:16.249576 | systemd[1]: Started systemd-logind.service - User Login Management.
+Dec 27 04:08:16.899685 | systemd[1]: Starting user@1000.service - User Manager for UID 1000...
+Dec 27 04:08:21.075255 | systemd[1]: Started user@1000.service - User Manager for UID 1000.
+Dec 27 04:08:21.075875 | systemd[1]: Startup finished in 25.649s.
+Dec 27 04:09:02.054294 | kernel: Linux version 6.18.58.1-microsoft-standard-WSL2 (root@6869314ecc53) (gcc (GCC) 13.2.0, GNU ld (GNU Binutils) 2.41) #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026
+Dec 27 04:09:02.088401 | unknown: WSL (2 - Interop) ERROR: CreateLoginSession:3017: Timed out waiting for user session for uid=1000
+Dec 27 04:09:07.037778 | systemd[1]: Starting systemd-logind.service - User Login Management...
+Dec 27 04:09:07.092836 | login[205]: pam_unix(login:session): session opened for user takomi(uid=1000) by takomi(uid=0)
+Dec 27 04:09:08.448210 | systemd[1]: Started systemd-logind.service - User Login Management.
+Dec 27 04:09:08.677043 | systemd[1]: Starting user@1000.service - User Manager for UID 1000...
+==== iter20 (2ce767682e0a47b79c08144807ec4bb5) ====
+Dec 27 04:12:42.986080 | kernel: Linux version 6.18.58.1-microsoft-standard-WSL2 (root@6869314ecc53) (gcc (GCC) 13.2.0, GNU ld (GNU Binutils) 2.41) #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026
+Dec 27 04:12:48.368359 | systemd[1]: Starting systemd-logind.service - User Login Management...
+Dec 27 04:12:48.408770 | login[210]: pam_unix(login:session): session opened for user takomi(uid=1000) by takomi(uid=0)
+Dec 27 04:12:49.582923 | systemd[1]: Started systemd-logind.service - User Login Management.
+Dec 27 04:12:49.668694 | systemd[1]: Starting user@1000.service - User Manager for UID 1000...
+Dec 27 04:12:51.963210 | systemd[1]: Started user@1000.service - User Manager for UID 1000.
+Dec 27 04:12:51.980918 | systemd[1]: Startup finished in 16.189s.
+Dec 27 04:14:49.276496 | kernel: Linux version 6.18.58.1-microsoft-standard-WSL2 (root@6869314ecc53) (gcc (GCC) 13.2.0, GNU ld (GNU Binutils) 2.41) #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026
+Dec 27 04:14:55.091988 | unknown: WSL (2 - Interop) ERROR: CreateLoginSession:3017: Timed out waiting for user session for uid=1000
+Dec 27 04:14:58.012379 | systemd[1]: Starting systemd-logind.service - User Login Management...
+Dec 27 04:15:04.158000 | systemd[1]: Started systemd-logind.service - User Login Management.
+Dec 27 04:15:04.297736 | systemd[1]: Starting user@1000.service - User Manager for UID 1000...
+Dec 27 04:15:17.526729 | systemd[1]: Started user@1000.service - User Manager for UID 1000.
+Dec 27 04:15:22.739048 | systemd[1]: Startup finished in 44.532s.
+DONE
