@@ -1,0 +1,21 @@
+iteration,cold_start,warning_detected,wsl_exit_code,systemd_state_initial,logind_state,user_manager_state_initial,user_manager_state_after_30s,user_systemd_state_after_30s,systemd_boot_duration,user_manager_active_timestamp,wsl_launch_secs,journal_fail_markers,notes
+1,yes,no,0,running,active,active/running/success,active/running,running,Startup finished in 9.014s (userspace) ,Dec 27 03:45:59.267453,14.28,,
+2,yes,no,0,running,active,active/running/success,active/running,running,Startup finished in 8.523s (userspace) ,Dec 27 03:46:58.409521,15.94,,
+3,yes,no,0,running,active,active/running/success,active/running,running,Startup finished in 8.555s (userspace) ,Dec 27 03:48:04.451684,17.84,,
+4,yes,no,0,running,active,active/running/success,active/running,running,Startup finished in 8.564s (userspace) ,Dec 27 03:49:14.420117,16.43,,
+5,yes,no,0,running,active,active/running/success,active/running,running,Startup finished in 19.480s (userspace) ,Dec 27 03:50:30.688083,29.47,,
+6,yes,no,0,running,active,active/running/success,active/running,running,Startup finished in 12.566s (userspace) ,Dec 27 03:51:41.767054,25.86,,
+7,yes,no,0,running,active,active/running/success,active/running,running,Startup finished in 13.162s (userspace) ,Dec 27 03:52:50.959280,22.70,,
+8,yes,no,0,running,active,active/running/success,active/running,running,Startup finished in 15.547s (userspace) ,Dec 27 03:54:30.114583,42.82,,
+9,yes,no,0,running,active,active/running/success,active/running,running,Startup finished in 13.323s (userspace) ,Dec 27 03:55:50.950865,32.77,,
+10,yes,no,0,running,active,active/running/success,active/running,running,Startup finished in 13.264s (userspace) ,Dec 27 03:57:01.203058,24.20,,
+11,yes,no,0,running,active,active/running/success,active/running,running,Startup finished in 12.909s (userspace) ,Dec 27 03:58:18.322849,32.51,,
+12,yes,no,0,starting,active,activating/success,active/running,running,Bootup is not yet finished (org.freedesktop.systemd1.Manager.FinishTimestampMonotonic=0).,Dec 27 03:59:43.335411,36.56,,systemd-analyze: Bootup is not yet finished
+13,yes,no,0,running,active,active/running/success,active/running,running,Startup finished in 15.628s (userspace) ,Dec 27 04:01:02.179970,32.58,,
+14,yes,yes (recovered from mixed-encoding stderr),0,system-bus-unavailable,unavailable,unknown,active/running,running,Failed to connect to system scope bus via local transport: No such file or directory,unknown,71.29,,WARNING ON STDERR (recovered from mixed-encoding); systemd system bus not ready at immediate bundle
+15,yes,no,0,system-bus-unavailable,unavailable,unknown,active/running,running,Failed to connect to system scope bus via local transport: No such file or directory,unknown,74.28,,systemd system bus not ready at immediate bundle
+16,yes,no,0,running,active,active/running/success,active/running,running,Startup finished in 20.011s (userspace) ,Dec 27 04:06:47.144334,37.23,,
+17,yes,yes (recovered from mixed-encoding stderr),0,starting,active,inactive/success,active/running,running,Bootup is not yet finished (org.freedesktop.systemd1.Manager.FinishTimestampMonotonic=0).,Dec 27 04:08:21.075255,37.06,,WARNING ON STDERR (recovered from mixed-encoding); systemd-analyze: Bootup is not yet finished
+18,yes,no,0,running,active,active/running/success,active/running,running,Startup finished in 15.430s (userspace) ,Dec 27 04:09:58.488314,35.83,,
+19,yes,no,0,running,active,active/running/success,active/running,running,Startup finished in 17.962s (userspace) ,Dec 27 04:11:07.330792,26.55,,
+20,yes,no,0,running,active,active/running/success,active/running,running,Startup finished in 16.189s (userspace) ,Dec 27 04:12:51.963210,54.34,,

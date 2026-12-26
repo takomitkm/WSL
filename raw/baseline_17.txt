@@ -1,0 +1,42 @@
+$ wsl.exe -d Ubuntu -- bash -lc journalctl -b -o short-precise -u systemd-logind.service -u user@1000.service --no-pager
+[rc=0] [0.29s]
+--- stdout ---
+Dec 27 03:42:24.409837 tkmnopc systemd[1]: Starting systemd-logind.service - User Login Management...
+Dec 27 03:42:24.851828 tkmnopc systemd-logind[247]: New seat seat0.
+Dec 27 03:42:25.671215 tkmnopc systemd[1]: Started systemd-logind.service - User Login Management.
+Dec 27 03:42:25.773497 tkmnopc systemd[1]: Starting user@1000.service - User Manager for UID 1000...
+Dec 27 03:42:26.254033 tkmnopc (systemd)[327]: pam_unix(systemd-user:session): session opened for user takomi(uid=1000) by takomi(uid=0)
+Dec 27 03:42:26.255227 tkmnopc systemd-logind[247]: New session 'c1' of user 'takomi' with class 'manager' and type 'unspecified'.
+Dec 27 03:42:27.143768 tkmnopc systemd[327]: Queued start job for default target default.target.
+Dec 27 03:42:27.157550 tkmnopc systemd[327]: Created slice app.slice - User Application Slice.
+Dec 27 03:42:27.157596 tkmnopc systemd[327]: Started launchpadlib-cache-clean.timer - Clean up old files in the Launchpadlib cache.
+Dec 27 03:42:27.157607 tkmnopc systemd[327]: Started ubuntu-insights-collect.timer - "Run Ubuntu-Insights collect 5 mins after boot and every month relative to the activation time".
+Dec 27 03:42:27.157618 tkmnopc systemd[327]: Started ubuntu-insights-upload.timer - "Run Ubuntu-Insights upload 8 mins after boot and every week relative to the activation time".
+Dec 27 03:42:27.157633 tkmnopc systemd[327]: Reached target paths.target - Paths.
+Dec 27 03:42:27.157709 tkmnopc systemd[327]: Reached target timers.target - Timers.
+Dec 27 03:42:27.160202 tkmnopc systemd[327]: Starting dbus.socket - D-Bus User Message Bus Socket...
+Dec 27 03:42:27.161262 tkmnopc systemd[327]: Listening on dirmngr.socket - GnuPG network certificate management daemon.
+Dec 27 03:42:27.162693 tkmnopc systemd[327]: Listening on gpg-agent-browser.socket - GnuPG cryptographic agent and passphrase cache (access for web browsers).
+Dec 27 03:42:27.163713 tkmnopc systemd[327]: Listening on gpg-agent-extra.socket - GnuPG cryptographic agent and passphrase cache (restricted).
+Dec 27 03:42:27.165282 tkmnopc systemd[327]: Starting gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation)...
+Dec 27 03:42:27.167167 tkmnopc systemd[327]: Starting gpg-agent.socket - GnuPG cryptographic agent and passphrase cache...
+Dec 27 03:42:27.168108 tkmnopc systemd[327]: Listening on keyboxd.socket - GnuPG public key management service.
+Dec 27 03:42:27.168944 tkmnopc systemd[327]: Listening on pk-debconf-helper.socket - debconf communication socket.
+Dec 27 03:42:27.169875 tkmnopc systemd[327]: Listening on snapd.session-agent.socket - REST API socket for snapd user session agent.
+Dec 27 03:42:27.171811 tkmnopc systemd[327]: Starting ssh-agent.socket - OpenSSH Agent socket...
+Dec 27 03:42:27.204846 tkmnopc systemd[327]: Listening on systemd-ask-password.socket - Query the User Interactively for a Password.
+Dec 27 03:42:27.205588 tkmnopc systemd[327]: Starting wslg-session.service - WSLg user service...
+Dec 27 03:42:27.210542 tkmnopc systemd[327]: Listening on dbus.socket - D-Bus User Message Bus Socket.
+Dec 27 03:42:27.210766 tkmnopc systemd[327]: Listening on gpg-agent.socket - GnuPG cryptographic agent and passphrase cache.
+Dec 27 03:42:27.211551 tkmnopc systemd[327]: Listening on ssh-agent.socket - OpenSSH Agent socket.
+Dec 27 03:42:27.286764 tkmnopc systemd[327]: Finished wslg-session.service - WSLg user service.
+Dec 27 03:42:27.660080 tkmnopc systemd[327]: Listening on gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation).
+Dec 27 03:42:27.660238 tkmnopc systemd[327]: Reached target sockets.target - Sockets.
+Dec 27 03:42:27.660298 tkmnopc systemd[327]: Reached target basic.target - Basic System.
+Dec 27 03:42:27.660341 tkmnopc systemd[327]: Reached target default.target - Main User Target.
+Dec 27 03:42:27.660403 tkmnopc systemd[327]: Startup finished in 1.399s.
+Dec 27 03:42:27.660479 tkmnopc systemd[1]: Started user@1000.service - User Manager for UID 1000.
+Dec 27 03:42:28.365499 tkmnopc systemd-logind[247]: New session 'c2' of user 'takomi' with class 'user' and type 'tty'.
+
+--- stderr ---
+

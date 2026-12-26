@@ -1,0 +1,95 @@
+### window: 2026-12-27 04:07:50 .. 2026-12-27 04:09:30
+Dec 27 04:08:09.289812 tkmnopc login[176]: pam_unix(login:session): session opened for user takomi(uid=1000) by takomi(uid=0)
+Dec 27 04:08:14.098079 tkmnopc systemd[1]: Listening on systemd-logind-varlink.socket - User Login Management Varlink Socket.
+Dec 27 04:08:14.220886 tkmnopc systemd[1]: getty-static.service - getty on tty2-tty6 if dbus and logind are not available skipped, unmet condition check ConditionPathExists=!/usr/bin/dbus-daemon
+Dec 27 04:08:14.614038 tkmnopc systemd[1]: Starting systemd-logind.service - User Login Management...
+Dec 27 04:08:14.616039 tkmnopc systemd[1]: Starting systemd-user-sessions.service - Permit User Sessions...
+Dec 27 04:08:14.889433 tkmnopc unknown: WSL (2 - Interop) ERROR: CreateLoginSession:3017: Timed out waiting for user session for uid=1000
+Dec 27 04:08:15.006032 tkmnopc systemd[1]: Finished systemd-user-sessions.service - Permit User Sessions.
+Dec 27 04:08:15.036894 tkmnopc systemd-logind[424]: New seat seat0.
+Dec 27 04:08:15.298822 tkmnopc systemd[1]: Created slice system-getty.slice - Slice /system/getty.
+Dec 27 04:08:15.299865 tkmnopc systemd[1]: Started getty@tty1.service - Getty on tty1.
+Dec 27 04:08:15.300114 tkmnopc systemd[1]: Reached target getty.target - Login Prompts.
+Dec 27 04:08:16.249576 tkmnopc systemd[1]: Started systemd-logind.service - User Login Management.
+Dec 27 04:08:16.899685 tkmnopc systemd[1]: Starting user@1000.service - User Manager for UID 1000...
+Dec 27 04:08:17.116196 tkmnopc (systemd)[557]: pam_unix(systemd-user:session): session opened for user takomi(uid=1000) by takomi(uid=0)
+Dec 27 04:08:17.117347 tkmnopc systemd-logind[424]: New session 'c1' of user 'takomi' with class 'manager' and type 'unspecified'.
+Dec 27 04:08:19.812072 tkmnopc systemd[557]: Listening on snapd.session-agent.socket - REST API socket for snapd user session agent.
+Dec 27 04:08:19.922546 tkmnopc systemd[557]: Starting wslg-session.service - WSLg user service...
+Dec 27 04:08:20.119083 tkmnopc systemd[557]: Finished wslg-session.service - WSLg user service.
+Dec 27 04:08:21.075255 tkmnopc systemd[1]: Started user@1000.service - User Manager for UID 1000.
+Dec 27 04:08:36.612353 tkmnopc systemd-logind[424]: The system will power off now!
+Dec 27 04:08:37.084298 tkmnopc systemd-logind[424]: System is powering down.
+Dec 27 04:08:37.092391 tkmnopc systemd[1]: Stopped target getty.target - Login Prompts.
+Dec 27 04:08:37.097018 tkmnopc systemd[1]: Stopping getty@tty1.service - Getty on tty1...
+Dec 27 04:08:37.100187 tkmnopc systemd[1]: Stopping user@1000.service - User Manager for UID 1000...
+Dec 27 04:08:37.141826 tkmnopc systemd[1]: getty@tty1.service: Deactivated successfully.
+Dec 27 04:08:37.142008 tkmnopc systemd[1]: Stopped getty@tty1.service - Getty on tty1.
+Dec 27 04:08:37.147520 tkmnopc systemd[1]: Removed slice system-getty.slice - Slice /system/getty.
+Dec 27 04:08:37.185245 tkmnopc systemd[557]: Closed snapd.session-agent.socket - REST API socket for snapd user session agent.
+Dec 27 04:08:37.220276 tkmnopc systemd[557]: Finished systemd-exit.service - Exit the Session.
+Dec 27 04:08:37.220299 tkmnopc systemd[557]: Reached target exit.target - Exit the Session.
+Dec 27 04:08:37.246370 tkmnopc (sd-pam)[561]: pam_unix(systemd-user:session): session closed for user takomi
+Dec 27 04:08:37.247839 tkmnopc systemd[1]: user@1000.service: Deactivated successfully.
+Dec 27 04:08:37.248409 tkmnopc systemd[1]: Stopped user@1000.service - User Manager for UID 1000.
+Dec 27 04:08:37.362447 tkmnopc systemd-logind[424]: Removed session c1.
+Dec 27 04:08:37.364050 tkmnopc systemd[1]: Stopping systemd-user-sessions.service - Permit User Sessions...
+Dec 27 04:08:37.392164 tkmnopc systemd[1]: systemd-user-sessions.service: Deactivated successfully.
+Dec 27 04:08:37.392384 tkmnopc systemd[1]: Stopped systemd-user-sessions.service - Permit User Sessions.
+Dec 27 04:08:37.395886 tkmnopc systemd[1]: Stopping systemd-logind.service - User Login Management...
+Dec 27 04:08:37.431359 tkmnopc systemd[1]: systemd-logind.service: Deactivated successfully.
+Dec 27 04:08:37.431593 tkmnopc systemd[1]: Stopped systemd-logind.service - User Login Management.
+Dec 27 04:08:37.433794 tkmnopc systemd[1]: Removed slice user.slice - User and Session Slice.
+Dec 27 04:08:37.436140 tkmnopc systemd[1]: systemd-logind-varlink.socket: Deactivated successfully.
+Dec 27 04:08:37.436192 tkmnopc systemd[1]: Closed systemd-logind-varlink.socket - User Login Management Varlink Socket.
+Dec 27 04:09:02.088401 tkmnopc unknown: WSL (2 - Interop) ERROR: CreateLoginSession:3017: Timed out waiting for user session for uid=1000
+Dec 27 04:09:06.688829 tkmnopc systemd[1]: Listening on systemd-logind-varlink.socket - User Login Management Varlink Socket.
+Dec 27 04:09:06.901507 tkmnopc systemd[1]: getty-static.service - getty on tty2-tty6 if dbus and logind are not available skipped, unmet condition check ConditionPathExists=!/usr/bin/dbus-daemon
+Dec 27 04:09:07.037778 tkmnopc systemd[1]: Starting systemd-logind.service - User Login Management...
+Dec 27 04:09:07.038835 tkmnopc systemd[1]: Starting systemd-user-sessions.service - Permit User Sessions...
+Dec 27 04:09:07.092836 tkmnopc login[205]: pam_unix(login:session): session opened for user takomi(uid=1000) by takomi(uid=0)
+Dec 27 04:09:07.289046 tkmnopc systemd[1]: Finished systemd-user-sessions.service - Permit User Sessions.
+Dec 27 04:09:07.603671 tkmnopc systemd[1]: Created slice system-getty.slice - Slice /system/getty.
+Dec 27 04:09:07.604806 tkmnopc systemd[1]: Started getty@tty1.service - Getty on tty1.
+Dec 27 04:09:07.605066 tkmnopc systemd[1]: Reached target getty.target - Login Prompts.
+Dec 27 04:09:07.627893 tkmnopc systemd-logind[352]: New seat seat0.
+Dec 27 04:09:08.448210 tkmnopc systemd[1]: Started systemd-logind.service - User Login Management.
+Dec 27 04:09:08.495660 tkmnopc systemd-logind[352]: New session 'c1' of user 'takomi' with class 'user' and type 'tty'.
+Dec 27 04:09:08.677043 tkmnopc systemd[1]: Starting user@1000.service - User Manager for UID 1000...
+Dec 27 04:09:08.807060 tkmnopc (systemd)[417]: pam_unix(systemd-user:session): session opened for user takomi(uid=1000) by takomi(uid=0)
+Dec 27 04:09:08.808227 tkmnopc systemd-logind[352]: New session 'c2' of user 'takomi' with class 'manager' and type 'unspecified'.
+Dec 27 04:09:09.622427 tkmnopc systemd[417]: Listening on snapd.session-agent.socket - REST API socket for snapd user session agent.
+Dec 27 04:09:09.664778 tkmnopc systemd[417]: Starting wslg-session.service - WSLg user service...
+Dec 27 04:09:09.864788 tkmnopc systemd[417]: Finished wslg-session.service - WSLg user service.
+Dec 27 04:09:10.063871 tkmnopc systemd[1]: Started user@1000.service - User Manager for UID 1000.
+Dec 27 04:09:10.097862 tkmnopc systemd[1]: Started session-c1.scope - Session c1 of User takomi.
+Dec 27 04:09:12.079566 tkmnopc systemd-logind[352]: The system will power off now!
+Dec 27 04:09:12.292073 tkmnopc systemd-logind[352]: System is powering down.
+Dec 27 04:09:12.298699 tkmnopc systemd[1]: Stopping session-c1.scope - Session c1 of User takomi...
+Dec 27 04:09:12.299080 tkmnopc login[205]: pam_unix(login:session): session closed for user takomi
+Dec 27 04:09:12.300235 tkmnopc systemd[1]: Stopped target getty.target - Login Prompts.
+Dec 27 04:09:12.304589 tkmnopc systemd[1]: Stopping getty@tty1.service - Getty on tty1...
+Dec 27 04:09:12.333196 tkmnopc systemd[1]: getty@tty1.service: Deactivated successfully.
+Dec 27 04:09:12.333708 tkmnopc systemd[1]: Stopped getty@tty1.service - Getty on tty1.
+Dec 27 04:09:12.336965 tkmnopc systemd[1]: session-c1.scope: Deactivated successfully.
+Dec 27 04:09:12.337145 tkmnopc systemd[1]: Stopped session-c1.scope - Session c1 of User takomi.
+Dec 27 04:09:12.337762 tkmnopc systemd-logind[352]: Session c1 logged out. Waiting for processes to exit.
+Dec 27 04:09:12.341001 tkmnopc systemd[1]: Removed slice system-getty.slice - Slice /system/getty.
+Dec 27 04:09:12.341626 tkmnopc systemd[1]: Stopping user@1000.service - User Manager for UID 1000...
+Dec 27 04:09:12.342122 tkmnopc systemd-logind[352]: Removed session c1.
+Dec 27 04:09:12.423151 tkmnopc systemd[417]: Closed snapd.session-agent.socket - REST API socket for snapd user session agent.
+Dec 27 04:09:12.452804 tkmnopc systemd[417]: Finished systemd-exit.service - Exit the Session.
+Dec 27 04:09:12.452827 tkmnopc systemd[417]: Reached target exit.target - Exit the Session.
+Dec 27 04:09:12.491287 tkmnopc (sd-pam)[419]: pam_unix(systemd-user:session): session closed for user takomi
+Dec 27 04:09:12.492467 tkmnopc systemd-logind[352]: Removed session c2.
+Dec 27 04:09:12.493178 tkmnopc systemd[1]: user@1000.service: Deactivated successfully.
+Dec 27 04:09:12.493701 tkmnopc systemd[1]: Stopped user@1000.service - User Manager for UID 1000.
+Dec 27 04:09:12.584430 tkmnopc systemd[1]: Stopping systemd-user-sessions.service - Permit User Sessions...
+Dec 27 04:09:12.609329 tkmnopc systemd[1]: systemd-user-sessions.service: Deactivated successfully.
+Dec 27 04:09:12.609544 tkmnopc systemd[1]: Stopped systemd-user-sessions.service - Permit User Sessions.
+Dec 27 04:09:12.612501 tkmnopc systemd[1]: Stopping systemd-logind.service - User Login Management...
+Dec 27 04:09:12.643357 tkmnopc systemd[1]: systemd-logind.service: Deactivated successfully.
+Dec 27 04:09:12.643593 tkmnopc systemd[1]: Stopped systemd-logind.service - User Login Management.
+Dec 27 04:09:12.645807 tkmnopc systemd[1]: Removed slice user.slice - User and Session Slice.
+Dec 27 04:09:12.648054 tkmnopc systemd[1]: systemd-logind-varlink.socket: Deactivated successfully.
+Dec 27 04:09:12.648099 tkmnopc systemd[1]: Closed systemd-logind-varlink.socket - User Login Management Varlink Socket.

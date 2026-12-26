@@ -1,0 +1,31 @@
+$ wsl.exe -d Ubuntu -- bash -lc systemctl status systemd-logind.service --no-pager
+[rc=0] [0.64s]
+--- stdout ---
+● systemd-logind.service - User Login Management
+     Loaded: loaded (/usr/lib/systemd/system/systemd-logind.service; static)
+    Drop-In: /usr/lib/systemd/system/systemd-logind.service.d
+             └─dbus.conf
+     Active: active (running) since Sun 2026-12-27 03:42:25 CST; 5s ago
+ Invocation: 409423e7ad8b45399d3fb9eb9479d651
+TriggeredBy: ● systemd-logind-varlink.socket
+       Docs: man:sd-login(3)
+             man:systemd-logind.service(8)
+             man:logind.conf(5)
+             man:org.freedesktop.login1(5)
+   Main PID: 247 (systemd-logind)
+     Status: "Processing requests..."
+      Tasks: 1 (limit: 21571)
+   FD Store: 2 (limit: 768)
+     Memory: 2.7M (peak: 3.2M)
+        CPU: 48ms
+     CGroup: /system.slice/systemd-logind.service
+             └─247 /usr/lib/systemd/systemd-logind
+
+Dec 27 03:42:24 tkmnopc systemd[1]: Starting systemd-logind.service - User Login Management...
+Dec 27 03:42:24 tkmnopc systemd-logind[247]: New seat seat0.
+Dec 27 03:42:25 tkmnopc systemd[1]: Started systemd-logind.service - User Login Management.
+Dec 27 03:42:26 tkmnopc systemd-logind[247]: New session 'c1' of user 'takomi' with class 'manager' and type 'unspecified'.
+Dec 27 03:42:28 tkmnopc systemd-logind[247]: New session 'c2' of user 'takomi' with class 'user' and type 'tty'.
+
+--- stderr ---
+

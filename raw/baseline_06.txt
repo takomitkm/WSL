@@ -1,0 +1,7 @@
+$ wsl.exe -d Ubuntu -- bash -lc systemctl is-system-running
+[rc=0] [0.20s]
+--- stdout ---
+running
+
+--- stderr ---
+

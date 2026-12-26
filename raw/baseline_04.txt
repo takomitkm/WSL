@@ -1,0 +1,7 @@
+$ wsl.exe -d Ubuntu -- bash -lc systemd --version
+[rc=127] [0.28s]
+--- stdout ---
+
+--- stderr ---
+bash: line 1: systemd: command not found
+

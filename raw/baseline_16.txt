@@ -1,0 +1,22 @@
+$ wsl.exe -d Ubuntu -- bash -lc systemd-analyze critical-chain user@1000.service
+[rc=0] [0.69s]
+--- stdout ---
+The time when unit became active or started is printed after the "@" character.
+The time the unit took to start is printed after the "+" character.
+
+user@1000.service +1.886s
+└─user-runtime-dir@1000.service @6.888s +86ms
+  └─systemd-logind.service @5.612s +1.261s
+    └─basic.target @5.313s
+      └─sockets.target @5.313s
+        └─systemd-logind-varlink.socket @5.312s +783us
+          └─sysinit.target @5.075s
+            └─systemd-tmpfiles-setup.service @4.739s +333ms
+              └─systemd-journal-flush.service @2.409s +2.325s
+                └─systemd-journald.service @2.139s +267ms
+                  └─systemd-journald.socket @2.104s +1ms
+                    └─system.slice @2.063s
+                      └─-.slice @2.063s
+
+--- stderr ---
+

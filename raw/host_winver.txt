@@ -1,0 +1,8 @@
+$ cmd.exe /c ver
+[rc=0] [0.03s]
+--- stdout ---
+
+Microsoft Windows [Version 10.0.26300.10251]
+
+--- stderr ---
+

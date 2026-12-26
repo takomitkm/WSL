@@ -1,0 +1,7 @@
+$ wsl.exe -d Ubuntu -- bash -lc id
+[rc=0] [0.19s]
+--- stdout ---
+uid=1000(takomi) gid=1000(takomi) groups=1000(takomi),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users)
+
+--- stderr ---
+

@@ -1,0 +1,6 @@
+$ wsl -d Ubuntu
+[rc=0] [22.70s]
+--- stdout ---
+
+--- stderr ---
+

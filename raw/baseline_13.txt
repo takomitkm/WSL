@@ -1,0 +1,7 @@
+$ wsl.exe -d Ubuntu -- bash -lc loginctl user-status
+[rc=1] [0.17s]
+--- stdout ---
+
+--- stderr ---
+Could not get properties: Unknown object '/org/freedesktop/login1/user/self'.
+

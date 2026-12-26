@@ -1,0 +1,14 @@
+$ wsl.exe -d Ubuntu -- bash -lc ls /var/lib/wsl 2>/dev/null; cat /mnt/c/Users/takomi/.wslconfig 2>/dev/null
+[rc=0] [0.20s]
+--- stdout ---
+[wsl2]
+networkingMode=mirrored
+guiApplications=true
+localhostForwarding=true
+memory=18GB
+swap=6GB
+[experimental]
+autoMemoryReclaim=gradual
+
+--- stderr ---
+

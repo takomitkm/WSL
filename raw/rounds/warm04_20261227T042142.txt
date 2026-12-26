@@ -1,0 +1,6 @@
+$ wsl -d Ubuntu (warm)
+[rc=0] [0.22s] warning=False
+--- stdout ---
+
+--- stderr ---
+

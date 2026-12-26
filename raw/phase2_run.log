@@ -1,0 +1,22 @@
+2026-12-27T03:46:33.476 [iter 01] launch=14.28s rc=0 warning=False bundle_rc=0 recheck_rc=0 -> iter01_20261227T034538
+2026-12-27T03:47:37.426 [iter 02] launch=15.94s rc=0 warning=False bundle_rc=0 recheck_rc=0 -> iter02_20261227T034633
+2026-12-27T03:48:38.396 [iter 03] launch=17.84s rc=0 warning=False bundle_rc=0 recheck_rc=0 -> iter03_20261227T034737
+2026-12-27T03:48:38.529 phase2 done range=1..3
+2026-12-27T03:49:48.706 [iter 04] launch=16.43s rc=0 warning=False bundle_rc=0 recheck_rc=0 -> iter04_20261227T034849
+2026-12-27T03:51:05.690 [iter 05] launch=29.47s rc=0 warning=False bundle_rc=0 recheck_rc=0 -> iter05_20261227T034948
+2026-12-27T03:52:16.843 [iter 06] launch=25.86s rc=0 warning=False bundle_rc=0 recheck_rc=0 -> iter06_20261227T035105
+2026-12-27T03:53:31.863 [iter 07] launch=22.70s rc=0 warning=False bundle_rc=0 recheck_rc=0 -> iter07_20261227T035217
+2026-12-27T03:55:06.809 [iter 08] launch=42.82s rc=0 warning=False bundle_rc=0 recheck_rc=0 -> iter08_20261227T035332
+2026-12-27T03:56:26.821 [iter 09] launch=32.77s rc=0 warning=False bundle_rc=0 recheck_rc=0 -> iter09_20261227T035506
+2026-12-27T03:57:36.004 [iter 10] launch=24.20s rc=0 warning=False bundle_rc=0 recheck_rc=0 -> iter10_20261227T035626
+2026-12-27T03:58:52.886 [iter 11] launch=32.51s rc=0 warning=False bundle_rc=0 recheck_rc=0 -> iter11_20261227T035736
+2026-12-27T04:00:19.141 [iter 12] launch=36.56s rc=0 warning=False bundle_rc=0 recheck_rc=0 -> iter12_20261227T035852
+2026-12-27T04:01:36.881 [iter 13] launch=32.58s rc=0 warning=False bundle_rc=0 recheck_rc=0 -> iter13_20261227T040019
+2026-12-27T04:03:44.024 [iter 14] launch=71.29s rc=0 warning=False bundle_rc=0 recheck_rc=0 -> iter14_20261227T040136
+2026-12-27T04:05:58.754 [iter 15] launch=74.28s rc=0 warning=False bundle_rc=0 recheck_rc=0 -> iter15_20261227T040344
+2026-12-27T04:07:25.902 [iter 16] launch=37.23s rc=0 warning=False bundle_rc=0 recheck_rc=0 -> iter16_20261227T040558
+2026-12-27T04:09:11.933 [iter 17] launch=37.06s rc=0 warning=False bundle_rc=0 recheck_rc=0 -> iter17_20261227T040725
+2026-12-27T04:10:31.889 [iter 18] launch=35.83s rc=0 warning=False bundle_rc=0 recheck_rc=0 -> iter18_20261227T040911
+2026-12-27T04:11:41.444 [iter 19] launch=26.55s rc=0 warning=False bundle_rc=0 recheck_rc=0 -> iter19_20261227T041031
+2026-12-27T04:13:26.834 [iter 20] launch=54.34s rc=0 warning=False bundle_rc=0 recheck_rc=0 -> iter20_20261227T041141
+2026-12-27T04:13:26.840 phase2 done range=4..20

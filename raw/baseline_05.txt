@@ -1,0 +1,8 @@
+$ wsl.exe -d Ubuntu -- bash -lc systemd-analyze time
+[rc=0] [0.19s]
+--- stdout ---
+Startup finished in 8.863s (userspace) 
+graphical.target reached after 8.127s in userspace.
+
+--- stderr ---
+

@@ -1,0 +1,36 @@
+$ wsl.exe -d Ubuntu -- bash -lc systemd-analyze blame | head -30
+[rc=0] [1.01s]
+--- stdout ---
+3.610s dev-sdd.device
+3.607s dev-sdb.device
+2.673s networkd-dispatcher.service
+2.325s systemd-journal-flush.service
+2.002s netplan-configure.service
+1.886s user@1000.service
+1.443s dbus.service
+1.369s systemd-udevd.service
+1.261s systemd-logind.service
+1.239s systemd-tmpfiles-setup-dev-early.service
+1.097s qemu-kvm.service
+ 978ms chrony.service
+ 844ms rsyslog.service
+ 648ms systemd-resolved.service
+ 602ms systemd-sysctl.service
+ 541ms keyboard-setup.service
+ 485ms dev-hugepages.mount
+ 484ms dev-mqueue.mount
+ 484ms sys-kernel-debug.mount
+ 483ms sys-kernel-tracing.mount
+ 482ms tmp.mount
+ 476ms sys-kernel-config.mount
+ 475ms sys-fs-fuse-connections.mount
+ 335ms ssh.service
+ 333ms systemd-tmpfiles-setup.service
+ 304ms systemd-udev-trigger.service
+ 289ms systemd-user-sessions.service
+ 267ms systemd-journald.service
+ 247ms e2scrub_reap.service
+ 196ms setvtrgb.service
+
+--- stderr ---
+

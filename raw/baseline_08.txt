@@ -1,0 +1,33 @@
+$ wsl.exe -d Ubuntu -- bash -lc systemctl status user@1000.service --no-pager
+[rc=0] [0.18s]
+--- stdout ---
+● user@1000.service - User Manager for UID 1000
+     Loaded: loaded (/usr/lib/systemd/system/user@.service; static)
+    Drop-In: /usr/lib/systemd/system/user@.service.d
+             └─10-login-barrier.conf, timeout.conf
+     Active: active (running) since Sun 2026-12-27 03:42:27 CST; 4s ago
+ Invocation: 84d65338415545b1a7cca18c8d10d57d
+       Docs: man:user@.service(5)
+   Main PID: 327 (systemd)
+     Status: "Ready."
+      Tasks: 2
+     Memory: 11.9M (peak: 17.5M)
+        CPU: 191ms
+     CGroup: /user.slice/user-1000.slice/user@1000.service
+             └─init.scope
+               ├─327 /usr/lib/systemd/systemd --user
+               └─335 "(sd-pam)"
+
+Dec 27 03:42:27 tkmnopc systemd[327]: Listening on dbus.socket - D-Bus User Message Bus Socket.
+Dec 27 03:42:27 tkmnopc systemd[327]: Listening on gpg-agent.socket - GnuPG cryptographic agent and passphrase cache.
+Dec 27 03:42:27 tkmnopc systemd[327]: Listening on ssh-agent.socket - OpenSSH Agent socket.
+Dec 27 03:42:27 tkmnopc systemd[327]: Finished wslg-session.service - WSLg user service.
+Dec 27 03:42:27 tkmnopc systemd[327]: Listening on gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation).
+Dec 27 03:42:27 tkmnopc systemd[327]: Reached target sockets.target - Sockets.
+Dec 27 03:42:27 tkmnopc systemd[327]: Reached target basic.target - Basic System.
+Dec 27 03:42:27 tkmnopc systemd[327]: Reached target default.target - Main User Target.
+Dec 27 03:42:27 tkmnopc systemd[327]: Startup finished in 1.399s.
+Dec 27 03:42:27 tkmnopc systemd[1]: Started user@1000.service - User Manager for UID 1000.
+
+--- stderr ---
+

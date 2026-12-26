@@ -1,0 +1,25 @@
+iter01_20261227T034538: launch[-] bundle[-] recheck[-]
+iter02_20261227T034633: launch[-] bundle[-] recheck[-]
+iter03_20261227T034737: launch[-] bundle[-] recheck[-]
+iter04_20261227T034849: launch[-] bundle[-] recheck[-]
+iter05_20261227T034948: launch[-] bundle[-] recheck[-]
+iter06_20261227T035105: launch[-] bundle[-] recheck[-]
+iter07_20261227T035217: launch[-] bundle[-] recheck[-]
+iter08_20261227T035332: launch[-] bundle[-] recheck[-]
+iter09_20261227T035506: launch[-] bundle[-] recheck[-]
+iter10_20261227T035626: launch[-] bundle[-] recheck[-]
+iter11_20261227T035736: launch[-] bundle[-] recheck[-]
+iter12_20261227T035852: launch[-] bundle[-] recheck[-]
+iter13_20261227T040019: launch[-] bundle[-] recheck[-]
+iter14_20261227T040136: launch[utf16le->utf8] bundle[-] recheck[-]   <<< WARNING
+    snippet: "\x00\n\x00wsl: Failed to start the systemd user session for 'takomi'. See journalctl for more details.��\n\x00"
+iter15_20261227T040344: launch[-] bundle[-] recheck[-]
+iter16_20261227T040558: launch[-] bundle[-] recheck[-]
+iter17_20261227T040725: launch[utf16le->utf8] bundle[-] recheck[-]   <<< WARNING
+    snippet: "\x00\n\x00wsl: Failed to start the systemd user session for 'takomi'. See journalctl for more details.��\n\x00"
+iter18_20261227T040911: launch[-] bundle[-] recheck[-]
+iter19_20261227T041031: launch[-] bundle[-] recheck[-]
+iter20_20261227T041141: launch[-] bundle[-] recheck[-]
+
+WARNING-POSITIVE rounds: ['iter14_20261227T040136', 'iter17_20261227T040725']
+count = 2 / 20

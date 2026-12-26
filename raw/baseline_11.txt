@@ -1,0 +1,12 @@
+$ wsl.exe -d Ubuntu -- bash -lc systemctl show user@1000.service -p LoadState -p ActiveState -p SubState -p Result -p ActiveEnterTimestamp -p ActiveExitTimestamp
+[rc=0] [0.18s]
+--- stdout ---
+LoadState=loaded
+ActiveState=active
+SubState=running
+ActiveEnterTimestamp=Sun 2026-12-27 03:42:27 CST
+ActiveExitTimestamp=
+Result=success
+
+--- stderr ---
+

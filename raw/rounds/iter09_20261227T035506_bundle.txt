@@ -1,0 +1,74 @@
+$ wsl bundle (immediate)
+[rc=0] [0.00s]
+--- stdout ---
+== date ==
+2026-12-27T03:55:53,223864220+08:00
+== uptime ==
+ 03:55:53 up 0 min,  1 user,  load average: 0.63, 0.16, 0.05
+== sys-running ==
+running
+== logind-show ==
+LoadState=loaded
+ActiveState=active
+SubState=running
+UnitFileState=static
+ActiveEnterTimestamp=Sun 2026-12-27 03:55:48 CST
+ExecMainStartTimestamp=Sun 2026-12-27 03:55:47 CST
+== user-show ==
+LoadState=loaded
+ActiveState=active
+SubState=running
+ActiveEnterTimestamp=Sun 2026-12-27 03:55:50 CST
+ActiveExitTimestamp=
+Result=success
+ExecMainStartTimestamp=Sun 2026-12-27 03:55:49 CST
+== user-cli-running ==
+running
+== analyze-time ==
+Startup finished in 13.323s (userspace) 
+graphical.target reached after 11.816s in userspace.
+== journal-units ==
+Dec 27 03:55:47.049649 tkmnopc systemd[1]: Starting systemd-logind.service - User Login Management...
+Dec 27 03:55:47.432215 tkmnopc systemd-logind[290]: New seat seat0.
+Dec 27 03:55:48.709734 tkmnopc systemd[1]: Started systemd-logind.service - User Login Management.
+Dec 27 03:55:49.315897 tkmnopc systemd-logind[290]: New session 'c1' of user 'takomi' with class 'user' and type 'tty'.
+Dec 27 03:55:49.621726 tkmnopc systemd[1]: Starting user@1000.service - User Manager for UID 1000...
+Dec 27 03:55:49.726885 tkmnopc (systemd)[403]: pam_unix(systemd-user:session): session opened for user takomi(uid=1000) by takomi(uid=0)
+Dec 27 03:55:49.728083 tkmnopc systemd-logind[290]: New session 'c2' of user 'takomi' with class 'manager' and type 'unspecified'.
+Dec 27 03:55:50.542188 tkmnopc systemd[403]: Queued start job for default target default.target.
+Dec 27 03:55:50.570335 tkmnopc systemd[403]: Created slice app.slice - User Application Slice.
+Dec 27 03:55:50.570358 tkmnopc systemd[403]: Started launchpadlib-cache-clean.timer - Clean up old files in the Launchpadlib cache.
+Dec 27 03:55:50.570369 tkmnopc systemd[403]: Started ubuntu-insights-collect.timer - "Run Ubuntu-Insights collect 5 mins after boot and every month relative to the activation time".
+Dec 27 03:55:50.570379 tkmnopc systemd[403]: Started ubuntu-insights-upload.timer - "Run Ubuntu-Insights upload 8 mins after boot and every week relative to the activation time".
+Dec 27 03:55:50.570390 tkmnopc systemd[403]: Reached target paths.target - Paths.
+Dec 27 03:55:50.570451 tkmnopc systemd[403]: Reached target timers.target - Timers.
+Dec 27 03:55:50.572226 tkmnopc systemd[403]: Starting dbus.socket - D-Bus User Message Bus Socket...
+Dec 27 03:55:50.573549 tkmnopc systemd[403]: Listening on dirmngr.socket - GnuPG network certificate management daemon.
+Dec 27 03:55:50.574580 tkmnopc systemd[403]: Listening on gpg-agent-browser.socket - GnuPG cryptographic agent and passphrase cache (access for web browsers).
+Dec 27 03:55:50.575535 tkmnopc systemd[403]: Listening on gpg-agent-extra.socket - GnuPG cryptographic agent and passphrase cache (restricted).
+Dec 27 03:55:50.577446 tkmnopc systemd[403]: Starting gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation)...
+Dec 27 03:55:50.579424 tkmnopc systemd[403]: Starting gpg-agent.socket - GnuPG cryptographic agent and passphrase cache...
+Dec 27 03:55:50.580473 tkmnopc systemd[403]: Listening on keyboxd.socket - GnuPG public key management service.
+Dec 27 03:55:50.581694 tkmnopc systemd[403]: Listening on pk-debconf-helper.socket - debconf communication socket.
+Dec 27 03:55:50.582658 tkmnopc systemd[403]: Listening on snapd.session-agent.socket - REST API socket for snapd user session agent.
+Dec 27 03:55:50.584297 tkmnopc systemd[403]: Starting ssh-agent.socket - OpenSSH Agent socket...
+Dec 27 03:55:50.611235 tkmnopc systemd[403]: Listening on systemd-ask-password.socket - Query the User Interactively for a Password.
+Dec 27 03:55:50.612030 tkmnopc systemd[403]: Starting wslg-session.service - WSLg user service...
+Dec 27 03:55:50.617348 tkmnopc systemd[403]: Listening on dbus.socket - D-Bus User Message Bus Socket.
+Dec 27 03:55:50.617459 tkmnopc systemd[403]: Listening on gpg-agent.socket - GnuPG cryptographic agent and passphrase cache.
+Dec 27 03:55:50.617537 tkmnopc systemd[403]: Listening on ssh-agent.socket - OpenSSH Agent socket.
+Dec 27 03:55:50.688074 tkmnopc systemd[403]: Finished wslg-session.service - WSLg user service.
+Dec 27 03:55:50.950407 tkmnopc systemd[403]: Listening on gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation).
+Dec 27 03:55:50.950533 tkmnopc systemd[403]: Reached target sockets.target - Sockets.
+Dec 27 03:55:50.950576 tkmnopc systemd[403]: Reached target basic.target - Basic System.
+Dec 27 03:55:50.950604 tkmnopc systemd[403]: Reached target default.target - Main User Target.
+Dec 27 03:55:50.950629 tkmnopc systemd[403]: Startup finished in 1.217s.
+Dec 27 03:55:50.950865 tkmnopc systemd[1]: Started user@1000.service - User Manager for UID 1000.
+== journal-wsl-msgs ==
+(no matches)
+== journal-user-fail ==
+(no matches)
+== end ==
+
+--- stderr ---
+

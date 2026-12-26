@@ -1,0 +1,38 @@
+$ wsl.exe -d Ubuntu -- bash -lc journalctl -b -o short-precise -p warning --no-pager | tail -80
+[rc=0] [0.24s]
+--- stdout ---
+Dec 27 03:42:21.185214 tkmnopc kernel: Speculative Return Stack Overflow: IBPB-extending microcode not applied!
+Dec 27 03:42:21.185220 tkmnopc kernel: Speculative Return Stack Overflow: WARNING: See https://kernel.org/doc/html/latest/admin-guide/hw-vuln/srso.html for mitigation options.
+Dec 27 03:42:21.185632 tkmnopc kernel: PCI: Fatal: No config space access function found
+Dec 27 03:42:21.185832 tkmnopc kernel: PCI: System does not support PCI
+Dec 27 03:42:21.191512 tkmnopc kernel: device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+Dec 27 03:42:21.191711 tkmnopc kernel: amd_pstate: The CPPC feature is supported but currently disabled by the BIOS.
+                                       Please enable it if your BIOS has the CPPC option.
+Dec 27 03:42:21.191717 tkmnopc kernel: amd_pstate: the _CPC object is not present in SBIOS or ACPI disabled
+Dec 27 03:42:21.201610 tkmnopc kernel: misc dxg: dxgk: dxgkio_is_feature_enabled: Ioctl failed: -22
+Dec 27 03:42:21.201714 tkmnopc kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 27 03:42:21.201812 tkmnopc kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 27 03:42:21.201912 tkmnopc kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 27 03:42:21.202010 tkmnopc kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 27 03:42:21.202138 tkmnopc kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 27 03:42:21.202249 tkmnopc kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Dec 27 03:42:21.202349 tkmnopc kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 27 03:42:21.202451 tkmnopc kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 27 03:42:21.202548 tkmnopc kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 27 03:42:21.202647 tkmnopc kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Dec 27 03:42:21.202755 tkmnopc kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 27 03:42:21.202868 tkmnopc kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 27 03:42:21.202972 tkmnopc kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 27 03:42:21.203073 tkmnopc kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Dec 27 03:42:21.203226 tkmnopc kernel: misc dxg: dxgk: dxgkio_reserve_gpu_va: Ioctl failed: -75
+Dec 27 03:42:21.203332 tkmnopc kernel: misc dxg: dxgk: dxgkio_reserve_gpu_va: Ioctl failed: -75
+Dec 27 03:42:21.203345 tkmnopc unknown: WSL (186) ERROR: CheckConnection: getaddrinfo() failed: -5
+Dec 27 03:42:21.203352 tkmnopc unknown: WSL (186) ERROR: CheckConnection: getaddrinfo() failed: -5
+Dec 27 03:42:21.203359 tkmnopc unknown: WSL (186) ERROR: CheckConnection: connect() failed: 101
+Dec 27 03:42:21.747559 tkmnopc systemd-sysctl[86]: Couldn't write '1' to 'kernel/apparmor_restrict_unprivileged_userns', ignoring: No such file or directory
+Dec 27 03:42:21.747574 tkmnopc systemd-sysctl[86]: Couldn't write '1' to 'kernel/apparmor_restrict_unprivileged_unconfined', ignoring: No such file or directory
+Dec 27 03:42:24.181444 tkmnopc (cron)[237]: cron.service: Referenced but unset environment variable evaluates to an empty string: EXTRA_OPTS
+Dec 27 03:42:24.572402 tkmnopc chronyd-starter.sh[236]: Warning: Running in a container, likely impossible and unintended to sync system clock
+
+--- stderr ---
+

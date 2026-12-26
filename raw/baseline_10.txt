@@ -1,0 +1,10 @@
+$ wsl.exe -d Ubuntu -- bash -lc systemctl show systemd-logind.service -p LoadState -p ActiveState -p SubState -p UnitFileState
+[rc=0] [0.18s]
+--- stdout ---
+LoadState=loaded
+ActiveState=active
+SubState=running
+UnitFileState=static
+
+--- stderr ---
+

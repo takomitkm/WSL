@@ -1,0 +1,10 @@
+$ wsl.exe -d Ubuntu -- bash -lc systemctl list-units --all --state=failed --no-pager
+[rc=0] [0.17s]
+--- stdout ---
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+To show all installed unit files use 'systemctl list-unit-files'.
+
+--- stderr ---
+

@@ -1,0 +1,64 @@
+IDX :: 
+-27 :: Dec 25 16:10:14 tkmnopc systemd[1]: Startup finished in 34.605s.
+-26 :: Dec 25 16:20:03 tkmnopc systemd[1]: Startup finished in 34.802s.
+-25 :: Dec 25 16:31:36 tkmnopc systemd[1]: Startup finished in 34.826s.
+-24 :: Dec 25 16:33:39 tkmnopc systemd[1]: Startup finished in 36.830s.
+-23 :: 
+-22 :: 
+-21 :: 
+-20 :: 
+-19 :: 
+-18 :: 
+-17 :: Dec 25 17:08:28 tkmnopc systemd[1]: Startup finished in 1min 16.716s.
+-16 :: Dec 26 02:07:38 tkmnopc systemd[1]: Startup finished in 33.796s.
+-15 :: Dec 26 02:15:31 tkmnopc systemd[1]: Startup finished in 29.294s.
+-14 :: 
+-13 :: Dec 26 02:43:09 tkmnopc systemd[661]: Startup finished in 5.840s.
+-12 :: Dec 26 03:11:21 tkmnopc systemd[330]: Startup finished in 1.352s.
+-11 :: Dec 27 03:33:35 tkmnopc systemd[562]: Startup finished in 6.066s.
+-10 :: Dec 27 03:42:27 tkmnopc systemd[327]: Startup finished in 1.399s.
+-9 :: Dec 27 03:45:01 tkmnopc systemd[327]: Startup finished in 1.987s.
+-8 :: Dec 27 03:45:59 tkmnopc systemd[333]: Startup finished in 1.008s.
+-7 :: Dec 27 03:46:58 tkmnopc systemd[327]: Startup finished in 1.122s.
+-6 :: Dec 27 03:48:04 tkmnopc systemd[321]: Startup finished in 1.331s.
+-5 :: Dec 27 03:49:14 tkmnopc systemd[327]: Startup finished in 1.126s.
+-4 :: Dec 27 03:50:30 tkmnopc systemd[467]: Startup finished in 1.915s.
+-3 :: Dec 27 03:51:41 tkmnopc systemd[362]: Startup finished in 1.598s.
+-2 :: Dec 27 03:52:50 tkmnopc systemd[371]: Startup finished in 2.055s.
+-1 :: Dec 27 03:54:30 tkmnopc systemd[406]: Startup finished in 2.292s.
+0 :: Dec 27 03:55:50 tkmnopc systemd[403]: Startup finished in 1.217s.
+---- boots where wsl reported session failure ----
+---- landscape history ----
+Dec 25 16:09:18 tkmnopc systemd[1]: landscape-client.service: Failed with result 'signal'.
+Dec 25 16:11:13 tkmnopc systemd[1]: landscape-client.service: Failed with result 'signal'.
+Dec 25 16:13:08 tkmnopc systemd[1]: landscape-client.service: Failed with result 'signal'.
+Dec 25 16:15:04 tkmnopc systemd[1]: landscape-client.service: Failed with result 'signal'.
+Dec 25 16:16:57 tkmnopc systemd[1]: landscape-client.service: Failed with result 'signal'.
+Dec 25 16:17:59 tkmnopc systemd[1]: landscape-client.service: Failed with result 'signal'.
+Dec 25 16:19:09 tkmnopc systemd[1]: landscape-client.service: Failed with result 'signal'.
+Dec 25 16:21:03 tkmnopc systemd[1]: landscape-client.service: Failed with result 'signal'.
+Dec 25 16:29:15 tkmnopc systemd[1]: landscape-client.service: Failed with result 'signal'.
+Dec 25 16:30:32 tkmnopc systemd[1]: landscape-client.service: Failed with result 'signal'.
+Dec 25 16:32:43 tkmnopc systemd[1]: landscape-client.service: Failed with result 'signal'.
+Dec 25 16:38:48 tkmnopc systemd[1]: landscape-client.service: condition operation timed out. Terminating.
+Dec 25 16:38:48 tkmnopc systemd[1]: landscape-client.service: Failed with result 'timeout'.
+Dec 25 16:44:05 tkmnopc systemd[1]: landscape-client.service: Failed with result 'signal'.
+Dec 25 16:46:14 tkmnopc systemd[1]: landscape-client.service: Failed with result 'signal'.
+Dec 25 16:48:42 tkmnopc systemd[1]: landscape-client.service: Failed with result 'signal'.
+Dec 25 16:51:00 tkmnopc systemd[1]: landscape-client.service: Failed with result 'signal'.
+Dec 25 16:54:24 tkmnopc systemd[1]: landscape-client.service: Failed with result 'signal'.
+Dec 25 16:55:35 tkmnopc systemd[1]: landscape-client.service: Failed with result 'signal'.
+Dec 25 16:56:53 tkmnopc systemd[1]: landscape-client.service: Failed with result 'signal'.
+Dec 25 16:58:05 tkmnopc systemd[1]: landscape-client.service: Failed with result 'signal'.
+Dec 25 16:59:23 tkmnopc systemd[1]: landscape-client.service: Failed with result 'signal'.
+Dec 25 17:00:39 tkmnopc systemd[1]: landscape-client.service: Failed with result 'signal'.
+Dec 25 17:01:57 tkmnopc systemd[1]: landscape-client.service: Failed with result 'signal'.
+Dec 25 17:03:01 tkmnopc systemd[1]: landscape-client.service: Failed with result 'signal'.
+Dec 25 17:04:17 tkmnopc systemd[1]: landscape-client.service: Failed with result 'signal'.
+Dec 25 17:05:18 tkmnopc systemd[1]: landscape-client.service: Failed with result 'signal'.
+Dec 25 17:21:39 tkmnopc systemd[1]: landscape-client.service: Failed with result 'signal'.
+Dec 25 17:22:33 tkmnopc systemd[1]: landscape-client.service: Failed with result 'signal'.
+Dec 26 02:31:28 tkmnopc systemd[1]: landscape-client.service: Failed with result 'signal'.
+Dec 26 02:34:52 tkmnopc systemd[1]: landscape-client.service: condition operation timed out. Terminating.
+Dec 26 02:34:52 tkmnopc systemd[1]: landscape-client.service: Failed with result 'timeout'.
+Dec 26 02:40:49 tkmnopc systemd[1]: landscape-client.service: Failed with result 'signal'.

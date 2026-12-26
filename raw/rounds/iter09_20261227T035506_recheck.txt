@@ -1,0 +1,18 @@
+$ wsl recheck (+30s)
+[rc=0] [0.00s]
+--- stdout ---
+== date ==
+2026-12-27T03:56:26,615735565+08:00
+== sys-running ==
+running
+== user-show ==
+ActiveState=active
+SubState=running
+ActiveEnterTimestamp=Sun 2026-12-27 03:55:50 CST
+Result=success
+== user-cli-running ==
+running
+== end ==
+
+--- stderr ---
+

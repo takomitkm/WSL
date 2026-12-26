@@ -1,0 +1,7 @@
+$ wsl -d Ubuntu
+[rc=0] [71.29s]
+--- stdout ---
+
+--- stderr ---
+wsl: The wsl2.localhostForwarding setting has no effect when using mirrored networking mode
+獷㩬䘠楡敬⁤潴猠慴瑲琠敨猠獹整摭甠敳⁲敳獳潩⁮潦⁲琧歡浯❩‮敓⁥潪牵慮捬汴映牯洠牯⁥敤慴汩⹳�

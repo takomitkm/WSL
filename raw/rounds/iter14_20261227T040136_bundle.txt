@@ -1,0 +1,27 @@
+$ wsl bundle (immediate)
+[rc=0] [0.00s]
+--- stdout ---
+== date ==
+2026-12-27T04:03:00,586173378+08:00
+== uptime ==
+ 04:03:00 up 1 min,  0 users,  load average: 1.21, 0.34, 0.12
+== sys-running ==
+Failed to connect to system scope bus via local transport: No such file or directory
+== logind-show ==
+Failed to connect to system scope bus via local transport: No such file or directory
+== user-show ==
+Failed to connect to system scope bus via local transport: No such file or directory
+== user-cli-running ==
+Failed to connect to user scope bus via local transport: No such file or directory
+== analyze-time ==
+Failed to connect to system scope bus via local transport: No such file or directory
+== journal-units ==
+-- No entries --
+== journal-wsl-msgs ==
+(no matches)
+== journal-user-fail ==
+(no matches)
+== end ==
+
+--- stderr ---
+

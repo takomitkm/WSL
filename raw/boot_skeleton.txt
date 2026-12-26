@@ -1,0 +1,95 @@
+################ BOOT -8 ################
+Dec 27 03:59:37.602155 tkmnopc login[189]: pam_unix(login:session): session opened for user takomi(uid=1000) by takomi(uid=0)
+Dec 27 03:59:38.282194 tkmnopc systemd[1]: Starting systemd-logind.service - User Login Management...
+Dec 27 03:59:40.859839 tkmnopc systemd[1]: Started systemd-logind.service - User Login Management.
+Dec 27 03:59:40.996686 tkmnopc systemd[1]: Starting user@1000.service - User Manager for UID 1000...
+Dec 27 03:59:41.069916 tkmnopc (systemd)[479]: pam_unix(systemd-user:session): session opened for user takomi(uid=1000) by takomi(uid=0)
+Dec 27 03:59:41.071186 tkmnopc systemd-logind[376]: New session 'c1' of user 'takomi' with class 'manager' and type 'unspecified'.
+Dec 27 03:59:41.433083 tkmnopc unknown: WSL (2 - Interop) ERROR: CreateLoginSession:3017: Timed out waiting for user session for uid=1000
+Dec 27 03:59:43.335323 tkmnopc systemd[479]: Startup finished in 2.255s.
+Dec 27 03:59:43.335411 tkmnopc systemd[1]: Started user@1000.service - User Manager for UID 1000.
+Dec 27 03:59:43.336095 tkmnopc systemd[1]: Startup finished in 21.775s.
+Dec 27 04:00:19.285836 tkmnopc systemd-logind[376]: The system will power off now!
+Dec 27 04:00:19.602676 tkmnopc (sd-pam)[481]: pam_unix(systemd-user:session): session closed for user takomi
+################ BOOT -6 ################
+Dec 27 04:03:01.297844 tkmnopc unknown: WSL (2 - Interop) ERROR: CreateLoginSession:3017: Timed out waiting for user session for uid=1000
+Dec 27 04:03:20.626886 tkmnopc systemd[1]: Starting systemd-logind.service - User Login Management...
+Dec 27 04:03:25.604902 tkmnopc systemd[1]: Started systemd-logind.service - User Login Management.
+Dec 27 04:03:26.300020 tkmnopc systemd[1]: Starting user@1000.service - User Manager for UID 1000...
+Dec 27 04:03:26.833963 tkmnopc (systemd)[617]: pam_unix(systemd-user:session): session opened for user takomi(uid=1000) by takomi(uid=0)
+Dec 27 04:03:26.835205 tkmnopc systemd-logind[526]: New session 'c1' of user 'takomi' with class 'manager' and type 'unspecified'.
+Dec 27 04:03:32.734474 tkmnopc systemd[617]: Startup finished in 5.894s.
+Dec 27 04:03:32.734803 tkmnopc systemd[1]: Started user@1000.service - User Manager for UID 1000.
+Dec 27 04:03:36.048984 tkmnopc systemd[1]: Startup finished in 56.893s.
+Dec 27 04:03:44.185468 tkmnopc systemd-logind[526]: The system will power off now!
+Dec 27 04:03:44.699554 tkmnopc (sd-pam)[626]: pam_unix(systemd-user:session): session closed for user takomi
+################ BOOT -5 ################
+Dec 27 04:05:12.185430 tkmnopc unknown: WSL (2 - Interop) ERROR: CreateLoginSession:3017: Timed out waiting for user session for uid=1000
+Dec 27 04:05:32.447113 tkmnopc systemd[1]: Starting systemd-logind.service - User Login Management...
+Dec 27 04:05:38.143158 tkmnopc systemd[1]: Started systemd-logind.service - User Login Management.
+Dec 27 04:05:38.362209 tkmnopc systemd[1]: Starting user@1000.service - User Manager for UID 1000...
+Dec 27 04:05:39.253311 tkmnopc (systemd)[514]: pam_unix(systemd-user:session): session opened for user takomi(uid=1000) by takomi(uid=0)
+Dec 27 04:05:39.254728 tkmnopc systemd-logind[447]: New session 'c1' of user 'takomi' with class 'manager' and type 'unspecified'.
+Dec 27 04:05:45.713317 tkmnopc systemd[1]: Started user@1000.service - User Manager for UID 1000.
+Dec 27 04:05:45.713341 tkmnopc systemd[514]: Startup finished in 6.454s.
+Dec 27 04:05:49.986589 tkmnopc systemd[1]: Startup finished in 53.720s.
+Dec 27 04:05:58.909152 tkmnopc systemd-logind[447]: The system will power off now!
+################ BOOT -3 ################
+Dec 27 04:08:09.289812 tkmnopc login[176]: pam_unix(login:session): session opened for user takomi(uid=1000) by takomi(uid=0)
+Dec 27 04:08:14.614038 tkmnopc systemd[1]: Starting systemd-logind.service - User Login Management...
+Dec 27 04:08:14.889433 tkmnopc unknown: WSL (2 - Interop) ERROR: CreateLoginSession:3017: Timed out waiting for user session for uid=1000
+Dec 27 04:08:16.249576 tkmnopc systemd[1]: Started systemd-logind.service - User Login Management.
+Dec 27 04:08:16.899685 tkmnopc systemd[1]: Starting user@1000.service - User Manager for UID 1000...
+Dec 27 04:08:17.116196 tkmnopc (systemd)[557]: pam_unix(systemd-user:session): session opened for user takomi(uid=1000) by takomi(uid=0)
+Dec 27 04:08:17.117347 tkmnopc systemd-logind[424]: New session 'c1' of user 'takomi' with class 'manager' and type 'unspecified'.
+Dec 27 04:08:21.075237 tkmnopc systemd[557]: Startup finished in 3.952s.
+Dec 27 04:08:21.075255 tkmnopc systemd[1]: Started user@1000.service - User Manager for UID 1000.
+Dec 27 04:08:21.075875 tkmnopc systemd[1]: Startup finished in 25.649s.
+Dec 27 04:08:36.612353 tkmnopc systemd-logind[424]: The system will power off now!
+Dec 27 04:08:37.246370 tkmnopc (sd-pam)[561]: pam_unix(systemd-user:session): session closed for user takomi
+Dec 27 04:09:02.088401 tkmnopc unknown: WSL (2 - Interop) ERROR: CreateLoginSession:3017: Timed out waiting for user session for uid=1000
+Dec 27 04:09:07.037778 tkmnopc systemd[1]: Starting systemd-logind.service - User Login Management...
+Dec 27 04:09:07.092836 tkmnopc login[205]: pam_unix(login:session): session opened for user takomi(uid=1000) by takomi(uid=0)
+Dec 27 04:09:08.448210 tkmnopc systemd[1]: Started systemd-logind.service - User Login Management.
+Dec 27 04:09:08.495660 tkmnopc systemd-logind[352]: New session 'c1' of user 'takomi' with class 'user' and type 'tty'.
+Dec 27 04:09:08.677043 tkmnopc systemd[1]: Starting user@1000.service - User Manager for UID 1000...
+Dec 27 04:09:08.807060 tkmnopc (systemd)[417]: pam_unix(systemd-user:session): session opened for user takomi(uid=1000) by takomi(uid=0)
+Dec 27 04:09:08.808227 tkmnopc systemd-logind[352]: New session 'c2' of user 'takomi' with class 'manager' and type 'unspecified'.
+Dec 27 04:09:10.063592 tkmnopc systemd[417]: Startup finished in 1.250s.
+Dec 27 04:09:10.063871 tkmnopc systemd[1]: Started user@1000.service - User Manager for UID 1000.
+Dec 27 04:09:11.160768 tkmnopc systemd[1]: Startup finished in 16.859s.
+Dec 27 04:09:12.079566 tkmnopc systemd-logind[352]: The system will power off now!
+Dec 27 04:09:12.299080 tkmnopc login[205]: pam_unix(login:session): session closed for user takomi
+Dec 27 04:09:12.491287 tkmnopc (sd-pam)[419]: pam_unix(systemd-user:session): session closed for user takomi
+################ BOOT 0 ################
+Dec 27 04:12:48.368359 tkmnopc systemd[1]: Starting systemd-logind.service - User Login Management...
+Dec 27 04:12:48.408770 tkmnopc login[210]: pam_unix(login:session): session opened for user takomi(uid=1000) by takomi(uid=0)
+Dec 27 04:12:49.582923 tkmnopc systemd[1]: Started systemd-logind.service - User Login Management.
+Dec 27 04:12:49.635614 tkmnopc systemd-logind[347]: New session 'c1' of user 'takomi' with class 'user' and type 'tty'.
+Dec 27 04:12:49.668694 tkmnopc systemd[1]: Starting user@1000.service - User Manager for UID 1000...
+Dec 27 04:12:49.763929 tkmnopc (systemd)[413]: pam_unix(systemd-user:session): session opened for user takomi(uid=1000) by takomi(uid=0)
+Dec 27 04:12:49.765335 tkmnopc systemd-logind[347]: New session 'c2' of user 'takomi' with class 'manager' and type 'unspecified'.
+Dec 27 04:12:51.963210 tkmnopc systemd[1]: Started user@1000.service - User Manager for UID 1000.
+Dec 27 04:12:51.963230 tkmnopc systemd[413]: Startup finished in 2.192s.
+Dec 27 04:12:51.980918 tkmnopc systemd[1]: Startup finished in 16.189s.
+Dec 27 04:14:03.626541 tkmnopc systemd-logind[347]: The system will power off now!
+Dec 27 04:14:04.023174 tkmnopc login[210]: pam_unix(login:session): session closed for user takomi
+Dec 27 04:14:08.253157 tkmnopc (sd-pam)[417]: pam_unix(systemd-user:session): session closed for user takomi
+Dec 27 04:14:55.091988 tkmnopc unknown: WSL (2 - Interop) ERROR: CreateLoginSession:3017: Timed out waiting for user session for uid=1000
+Dec 27 04:14:58.012379 tkmnopc systemd[1]: Starting systemd-logind.service - User Login Management...
+Dec 27 04:15:04.158000 tkmnopc systemd[1]: Started systemd-logind.service - User Login Management.
+Dec 27 04:15:04.297736 tkmnopc systemd[1]: Starting user@1000.service - User Manager for UID 1000...
+Dec 27 04:15:04.791317 tkmnopc (systemd)[509]: pam_unix(systemd-user:session): session opened for user takomi(uid=1000) by takomi(uid=0)
+Dec 27 04:15:04.792893 tkmnopc systemd-logind[444]: New session 'c1' of user 'takomi' with class 'manager' and type 'unspecified'.
+Dec 27 04:15:17.526545 tkmnopc systemd[509]: Startup finished in 12.635s.
+Dec 27 04:15:17.526729 tkmnopc systemd[1]: Started user@1000.service - User Manager for UID 1000.
+Dec 27 04:15:22.739048 tkmnopc systemd[1]: Startup finished in 44.532s.
+################ list-boots now ################
+ -7 9a4678b7e71243ab98216f43ee822561 Sun 2026-12-27 04:00:52 CST Sun 2026-12-27 04:01:37 CST
+ -6 1012d462f05e4ad6a2020dc668651b5e Sun 2026-12-27 04:03:01 CST Sun 2026-12-27 04:03:45 CST
+ -5 503e67d8f9034e21a029b85cb056c20c Sun 2026-12-27 04:05:12 CST Sun 2026-12-27 04:06:00 CST
+ -4 0446dbfb157b4f2a83e51e515d6cceda Sun 2026-12-27 04:06:35 CST Sun 2026-12-27 04:07:27 CST
+ -3 e9f37985c99844789b20fcebf43b467f Sun 2026-12-27 04:08:04 CST Sun 2026-12-27 04:09:12 CST
+ -2 28e12bde31584a55af4f7816eccaa143 Sun 2026-12-27 04:09:49 CST Sun 2026-12-27 04:10:32 CST
+ -1 2ed25f10ae5142a69a2baa70fb6cd04b Sun 2026-12-27 04:10:54 CST Sun 2026-12-27 04:11:44 CST
+  0 2ce767682e0a47b79c08144807ec4bb5 Sun 2026-12-27 04:12:42 CST Sun 2026-12-27 04:19:34 CST

@@ -1,0 +1,9 @@
+$ wsl.exe -l -v
+[rc=0] [0.06s]
+--- stdout ---
+  NAME                      STATE           VERSION
+* Ubuntu                    Stopped         2
+  podman-machine-default    Stopped         2
+
+--- stderr ---
+
