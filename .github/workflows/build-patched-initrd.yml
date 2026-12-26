@@ -1,0 +1,66 @@
+name: build-patched-initrd
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pack-initrd:
+    runs-on: windows-2022
+    strategy:
+      fail-fast: false
+      matrix:
+        variant:
+          - name: master-fix
+            ref: fix/login-session-timeout-false-negative
+          - name: v3.0.5-fix
+            ref: fix-3.0.5/login-session-timeout
+          - name: v3.1.0-fix
+            ref: fix-3.1.0/login-session-timeout
+    steps:
+      - name: Checkout ${{ matrix.variant.name }}
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.variant.ref }}
+          fetch-depth: 1
+
+      - name: Install Visual Studio C++ Clang toolchain
+        run: |
+          $vs = 'C:\Program Files\Microsoft Visual Studio\2022\Enterprise'
+          if (-not (Test-Path $vs)) { $vs = 'C:\Program Files\Microsoft Visual Studio\2022\Community' }
+          $clang = Join-Path $vs 'VC\Tools\Llvm\x64\bin\clang++.exe'
+          if (-not (Test-Path $clang)) {
+            & 'C:\Program Files (x86)\Microsoft Visual Studio\Installer\vs_installer.exe' `
+              modify --installPath $vs --add Microsoft.VisualStudio.Component.VC.Llvm.Clang --quiet --norestart
+          }
+
+      - name: Restore NuGet packages
+        run: |
+          $nuget = Join-Path $PWD '_deps\nuget.exe'
+          New-Item -ItemType Directory -Force (Split-Path $nuget) | Out-Null
+          Invoke-WebRequest -UseBasicParsing 'https://dist.nuget.org/win-x86-commandline/v5.10.0/nuget.exe' -OutFile $nuget
+          & $nuget restore packages.config -SolutionDirectory $PWD -ConfigFile nuget.config -NonInteractive
+
+      - name: Configure CMake
+        run: |
+          cmake -S . -B build -A x64 `
+            -DCMAKE_BUILD_TYPE=Release `
+            -DCMAKE_SYSTEM_VERSION=10.0.26100.0 `
+            "-DPACKAGE_VERSION=3.0.5.0" `
+            "-DPIPELINE_BUILD_ID=0" `
+            "-DVSO_ORG=shine-oss" `
+            "-DVSO_PROJECT=wsl" `
+            "-DWSL_BUILD_WSL_SETTINGS=false" `
+            "-DWSL_INCLUDE_SDK_CSHARP=false"
+
+      - name: Build initramfs target
+        run: cmake --build build --config Release --target initramfs -- -m
+
+      - name: Upload patched initrd.img
+        uses: actions/upload-artifact@v4
+        with:
+          name: wsl-initrd-${{ matrix.variant.name }}
+          path: build/bin/x64/Release/initrd.img
+          if-no-files-found: error
