@@ -40,7 +40,7 @@ the Copilot review on this PR).
 
 The same fixes are applied to the matching 3.0.5 / 3.1.0 branches.
 
-### Checked-in regression tests (commits 33d0cd4b → 15114dcb → 843d1667, synced d1439055 / 2d364af9)
+### Checked-in regression tests (commits 33d0cd4b → 15114dcb → 843d1667 → 2ad196e1, synced 648cfac5 / 801dc5c7)
 
 `test/linux/init/LoginSessionTests.cpp` + `test/linux/init/extract_production.py`
 (standalone C++, no framework dependency) + `.github/workflows/login-session-tests.yml`
@@ -70,6 +70,19 @@ regression locks proving the harness detects them (~70 s vs <5 s fail-fast).
   15.2 s and are rejected);
 - the harness waits for the modeled child with `waitid(..., WNOWAIT)` (observes
   termination without consuming the exit status), no timing assumption;
+- SIGCHLD interactions with other reapers are covered: `config.cpp` itself contains
+  no process-wide `waitpid(-1)` (asserted structurally — the `waitpid(-1)` loops in
+  `init.cpp` run in separate processes: session leader, command relay, shutdown
+  thread), and two fail-safe cases model a concurrent `waitpid(-1)` reaper stealing
+  the login child's status (ECHILD for the code under test): a unit that never
+  activates still warns at grace exhaustion (70.2 s), a unit that activates in the
+  window still succeeds;
+- real forkpty/PAM behavior is out of scope for the compiled harness (it needs a
+  live guest with systemd); it is covered by the live A/B below (warning
+  elimination) and the existing `SystemdUser` TAEF tests in
+  `test/windows/wsl/UnitTests.cpp` (session startup); the fail-fast/status paths
+  are deliberately covered by the harness because login never fails on a healthy
+  boot, so live runs cannot exercise them.
 - structural assertions parse `src/linux/init/config.cpp` (argv[1]): `waitpid()`
   must use `LoginPid`, `waitpid(LoginLeader, ...)` must not appear, `SIG_DFL`
   must precede `forkpty()`, `<sys/wait.h>` must be included, grace constant and
@@ -80,8 +93,8 @@ Local red/green (WSL g++, `-Wall -Wextra`): patched head → `ALL CHECKS PASSED
 `return false;` mutant → `failures=8`; grace-5s mutant → `failures=7`. CI:
 `pull_request` builds the PR merge ref; `workflow_dispatch` builds its matrix from
 the `branches` input (validated in `prepare`; dispatched with an explicit branch
-list) — PR run https://github.com/takomitkm/WSL/actions/runs/52056614903 (success),
-dispatch run https://github.com/takomitkm/WSL/actions/runs/52056667143 (3/3 success,
+list) — PR run https://github.com/takomitkm/WSL/actions/runs/52059389992 (success),
+dispatch run https://github.com/takomitkm/WSL/actions/runs/52059416720 (3/3 success,
 each leg checked out the branch from the input).
 
 `src/linux/init/config.cpp` is byte-identical for this region across tags `3.0.5`, `3.1.0`, and `master`, so the same patch applies to all three.
@@ -184,16 +197,21 @@ v1 (single immediate re-check at the deadline) was rejected because the unit is 
 
 ## Verification status
 
-- **Live A/B (v2 initrd)**: with the global `initrd.img` temporarily swapped on the
-  test host, stock 3.0.5 gave 20/20 warnings; the v2 patched initrd gave **0/20**;
+- **Live A/B (initrd swap)**: with the global `initrd.img` temporarily swapped on the
+  test host, stock 3.0.5 gave 20/20 warnings; the patched initrd gave **0/20**;
   restoring stock brought the warning back (1/3). Original initrd restored and
-  sha256-verified. (v3/v3+ differ from v2 only in the fail-fast `waitpid()` argument
-  and the SIGCHLD disposition ordering; compile-verified.)
+  sha256-verified. The live A/B exercises the **grace window** (the false-negative the
+  warning represents), and that window's logic is byte-identical from v2 through v3+;
+  v3/v3+ changed only the *fail-fast* path (the `waitpid()` argument and the SIGCHLD
+  ordering), which governs how fast a genuine failure is reported — a path that does
+  not occur on a healthy boot, so live runs cannot exercise it. It is covered instead
+  by the compiled harness rows above (login exit ≠ 0 / signaled / status auto-reaped)
+  and the structural `LoginPid`/`SIG_DFL`-before-`forkpty` assertions.
 - **GHA Linux init compile matrix**: master+fix / 3.0.5+fix / 3.1.0+fix —
   run https://github.com/takomitkm/WSL/actions/runs/52051263824 (3/3 success, after the cb615ab9 push).
 - **Checked-in regression test CI** (`login-session-tests.yml`): PR run
-  https://github.com/takomitkm/WSL/actions/runs/52056614903 (merge ref, success);
-  dispatch run https://github.com/takomitkm/WSL/actions/runs/52056667143 (3/3 success,
+  https://github.com/takomitkm/WSL/actions/runs/52059389992 (merge ref, success);
+  dispatch run https://github.com/takomitkm/WSL/actions/runs/52059416720 (3/3 success,
   matrix built from the `branches` input).
 - **QEMU**: not applicable — the path needs the Windows `wslservice` vsock peer.
 
