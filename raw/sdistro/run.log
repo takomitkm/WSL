@@ -1,0 +1,23 @@
+2026-12-27T06:40:59.658 [S iter 01] launch=14.40s rc=0 warning=False  -> siter01_20261227T064039.txt
+2026-12-27T06:40:59.694 S-distro batch done start=1 n=1 warnings=0
+2026-12-27T06:42:39.425 [S iter 01] launch=15.46s rc=0 warning=False  -> siter01_20261227T064218.txt
+2026-12-27T06:42:45.001 [S iter 02] launch=0.17s rc=0 warning=False  -> siter02_20261227T064239.txt
+2026-12-27T06:42:50.559 [S iter 03] launch=0.19s rc=0 warning=False  -> siter03_20261227T064245.txt
+2026-12-27T06:42:56.072 [S iter 04] launch=0.19s rc=0 warning=False  -> siter04_20261227T064250.txt
+2026-12-27T06:43:01.644 [S iter 05] launch=0.17s rc=0 warning=False  -> siter05_20261227T064256.txt
+2026-12-27T06:43:07.137 [S iter 06] launch=0.18s rc=0 warning=False  -> siter06_20261227T064301.txt
+2026-12-27T06:43:12.672 [S iter 07] launch=0.19s rc=0 warning=False  -> siter07_20261227T064307.txt
+2026-12-27T06:43:18.114 [S iter 08] launch=0.18s rc=0 warning=False  -> siter08_20261227T064312.txt
+2026-12-27T06:43:23.590 [S iter 09] launch=0.18s rc=0 warning=False  -> siter09_20261227T064318.txt
+2026-12-27T06:43:29.138 [S iter 10] launch=0.29s rc=0 warning=False  -> siter10_20261227T064323.txt
+2026-12-27T06:43:34.580 [S iter 11] launch=0.17s rc=0 warning=False  -> siter11_20261227T064329.txt
+2026-12-27T06:43:40.026 [S iter 12] launch=0.17s rc=0 warning=False  -> siter12_20261227T064334.txt
+2026-12-27T06:43:45.457 [S iter 13] launch=0.18s rc=0 warning=False  -> siter13_20261227T064340.txt
+2026-12-27T06:43:50.891 [S iter 14] launch=0.18s rc=0 warning=False  -> siter14_20261227T064345.txt
+2026-12-27T06:43:56.308 [S iter 15] launch=0.17s rc=0 warning=False  -> siter15_20261227T064350.txt
+2026-12-27T06:44:01.822 [S iter 16] launch=0.19s rc=0 warning=False  -> siter16_20261227T064356.txt
+2026-12-27T06:44:07.265 [S iter 17] launch=0.17s rc=0 warning=False  -> siter17_20261227T064401.txt
+2026-12-27T06:44:12.699 [S iter 18] launch=0.17s rc=0 warning=False  -> siter18_20261227T064407.txt
+2026-12-27T06:44:18.164 [S iter 19] launch=0.17s rc=0 warning=False  -> siter19_20261227T064412.txt
+2026-12-27T06:44:23.647 [S iter 20] launch=0.17s rc=0 warning=False  -> siter20_20261227T064418.txt
+2026-12-27T06:44:23.649 S-distro batch done start=1 n=20 warnings=0

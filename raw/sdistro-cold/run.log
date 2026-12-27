@@ -1,0 +1,21 @@
+2026-12-27T07:44:24.579 [cold 01] launch=30.87s rc=0 warning=True  *** REPRO *** -> c01_20261227T074339.txt
+2026-12-27T07:45:27.477 [cold 02] launch=39.34s rc=0 warning=True  *** REPRO *** -> c02_20261227T074424.txt
+2026-12-27T07:46:28.500 [cold 03] launch=43.90s rc=0 warning=True  *** REPRO *** -> c03_20261227T074527.txt
+2026-12-27T07:47:36.197 [cold 04] launch=44.48s rc=0 warning=True  *** REPRO *** -> c04_20261227T074628.txt
+2026-12-27T07:48:42.976 [cold 05] launch=46.63s rc=0 warning=True  *** REPRO *** -> c05_20261227T074736.txt
+2026-12-27T07:49:47.144 [cold 06] launch=40.43s rc=0 warning=True  *** REPRO *** -> c06_20261227T074843.txt
+2026-12-27T07:50:45.446 [cold 07] launch=40.18s rc=0 warning=True  *** REPRO *** -> c07_20261227T074947.txt
+2026-12-27T07:51:48.093 [cold 08] launch=39.27s rc=0 warning=True  *** REPRO *** -> c08_20261227T075045.txt
+2026-12-27T07:52:46.337 [cold 09] launch=39.89s rc=0 warning=True  *** REPRO *** -> c09_20261227T075148.txt
+2026-12-27T07:53:50.851 [cold 10] launch=39.54s rc=0 warning=True  *** REPRO *** -> c10_20261227T075246.txt
+2026-12-27T07:54:54.200 [cold 11] launch=42.68s rc=0 warning=True  *** REPRO *** -> c11_20261227T075350.txt
+2026-12-27T07:55:51.786 [cold 12] launch=38.56s rc=0 warning=True  *** REPRO *** -> c12_20261227T075454.txt
+2026-12-27T07:56:48.804 [cold 13] launch=40.98s rc=0 warning=True  *** REPRO *** -> c13_20261227T075551.txt
+2026-12-27T07:57:44.532 [cold 14] launch=39.26s rc=0 warning=True  *** REPRO *** -> c14_20261227T075648.txt
+2026-12-27T07:58:48.748 [cold 15] launch=41.04s rc=0 warning=True  *** REPRO *** -> c15_20261227T075744.txt
+2026-12-27T07:59:47.249 [cold 16] launch=37.70s rc=0 warning=True  *** REPRO *** -> c16_20261227T075848.txt
+2026-12-27T08:00:54.182 [cold 17] launch=46.67s rc=0 warning=True  *** REPRO *** -> c17_20261227T075947.txt
+2026-12-27T08:02:12.991 [cold 18] launch=48.53s rc=0 warning=True  *** REPRO *** -> c18_20261227T080054.txt
+2026-12-27T08:03:34.402 [cold 19] launch=53.12s rc=0 warning=True  *** REPRO *** -> c19_20261227T080212.txt
+2026-12-27T08:04:46.013 [cold 20] launch=45.95s rc=0 warning=True  *** REPRO *** -> c20_20261227T080334.txt
+2026-12-27T08:04:46.014 A batch done n=20 warnings=20

@@ -1,0 +1,13 @@
+launch rc=0 secs=0.18 warning=False
+--- raw stderr(hex head) ---
+
+--- stdout+stderr decoded utf-8 ---
+
+--- guest state ---
+2026-12-27T06:43:23,517634769+08:00
+running
+ActiveState=active
+SubState=running
+ActiveEnterTimestamp=Sun 2026-12-27 06:42:38 CST
+Result=success
+

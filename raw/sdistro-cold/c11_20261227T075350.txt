@@ -1,0 +1,10 @@
+launch rc=0 secs=42.68 warning=True
+--- stdout+stderr (utf-8 replace) ---
+wsl: Failed to start the systemd user session for 'repro'. See journalctl for more details.
+
+--- guest anchors ---
+2026-12-27T07:54:51,895036381+08:00
+ -1 d44fe76b05ff46d7a9b783c1ce9e271b Sun 2026-12-27 07:42:22 CST Sun 2026-12-27 07:43:41 CST
+  0 f3aa6008338148adb7e47a7d3f286086 Sun 2026-12-27 07:53:53 CST Sun 2026-12-27 07:54:00 CST
+starting
+

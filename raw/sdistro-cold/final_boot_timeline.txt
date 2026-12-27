@@ -1,0 +1,10 @@
+Dec 27 08:04:33.691978 tkmnopc kernel: Linux version 6.18.58.1-microsoft-standard-WSL2 (root@6869314ecc53) (gcc (GCC) 13.2.0, GNU ld (GNU Binutils) 2.41) #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026
+Dec 27 08:04:40.978663 tkmnopc unknown: WSL (2 - Interop) ERROR: CreateLoginSession:3017: Timed out waiting for user session for uid=1000
+Dec 27 08:04:52.391829 tkmnopc systemd[1]: Started systemd-logind.service - User Login Management.
+Dec 27 08:05:11.083860 tkmnopc login[145]: pam_unix(login:session): session opened for user repro(uid=1000) by repro(uid=0)
+Dec 27 08:05:11.244022 tkmnopc systemd[1]: Starting user@1000.service - User Manager for UID 1000...
+Dec 27 08:05:18.381770 tkmnopc systemd[571]: Startup finished in 7.047s.
+Dec 27 08:05:18.382040 tkmnopc systemd[1]: Started user@1000.service - User Manager for UID 1000.
+Dec 27 08:05:22.514743 tkmnopc systemd[1]: Startup finished in 1min 2.178s.
+Dec 27 08:05:50.265096 tkmnopc login[663]: pam_unix(login:session): session opened for user root(uid=0) by root(uid=0)
+Dec 27 08:05:50.774795 tkmnopc systemd[693]: Startup finished in 324ms.

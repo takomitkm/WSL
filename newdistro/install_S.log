@@ -1,0 +1,8 @@
+[rc=0] [89.3s]
+STDOUT:
+Downloading: Ubuntu 26.04 LTS
+Installing: Ubuntu 26.04 LTS
+Distribution successfully installed. It can be launched via 'wsl.exe -d WslReproS'
+
+STDERR:
+
