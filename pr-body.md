@@ -135,7 +135,7 @@ v1 (single immediate re-check at the deadline) was rejected because the unit is 
   sha256-verified. (v3 differs from v2 only in the fail-fast `waitpid()` argument;
   compile-verified.)
 - **GHA Linux init compile matrix**: master+fix / 3.0.5+fix / 3.1.0+fix —
-  run https://github.com/takomitkm/WSL/actions/runs/52047930060 (triggered after the v3 push).
+  run https://github.com/takomitkm/WSL/actions/runs/52048452136 (3/3 success, triggered after the v3 push).
 - **QEMU**: not applicable — the path needs the Windows `wslservice` vsock peer.
 
 ## Notes

@@ -107,8 +107,11 @@ Key numbers (controlled 20-round cold-start study window, n=23 boots):
 
 ## Verification status
 
-- GHA `build-wsl-init-matrix` run 52047930060 (master+fix / 3.0.5+fix / 3.1.0+fix)
-  — see run URL for result.
+- GHA `build-wsl-init-matrix` run 52048452136 (master+fix / 3.0.5+fix / 3.1.0+fix)
+  — **3/3 success**. (The first dispatch, run 52047930060, failed at Configure CMake
+  because the earlier initrd-workflow commit 75e426ee had overwritten
+  build-wsl-init-matrix.yml with the unquoted `-DPACKAGE_VERSION=3.0.5.0`; restored
+  by commit d8d0c703 on ci/build-init-matrix.)
 - Live A/B of v2 initrd: stock 20/20 warn -> patched(v2) 0/20 warn -> restored 1/3
   (`ab-live-report.md`). v3 differs from v2 only in the fail-fast waitpid argument.
 - Harness: `ALL EXPECTATIONS PASSED (failures=0)`, compiled with g++ 15.2 -Wall -Wextra.
