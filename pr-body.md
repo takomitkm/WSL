@@ -40,7 +40,47 @@ the Copilot review on this PR).
 
 The same fixes are applied to the matching 3.0.5 / 3.1.0 branches.
 
-### Checked-in regression tests (commits 33d0cd4b → 15114dcb → 843d1667 → 2ad196e1, synced 648cfac5 / 801dc5c7)
+### v4 (commit d1ee9b36; synced 16c76f0c / b085a73d) — audit: save/restore the previous SIGCHLD disposition
+
+`signal()` is process-wide. `CreateLoginSession()` switches `SIGCHLD` to `SIG_DFL` before
+`forkpty()` so an early-exiting login child keeps its exit status for `waitpid()`, but the
+scope-exit guard restored a hard-coded `SIG_IGN`. When the disposition in effect on entry
+is not `SIG_IGN` — e.g. the init main loop sets `SIGCHLD` back to `SIG_DFL` to feed its
+signalfd watcher (`InitEntryUtilityVm`, `init.cpp:2578`) — that clobbered it for the rest
+of the process. Save the value returned by `signal()` and restore it, mirroring
+`UtilCreateProcessAndWait()` (`util.cpp:675/765`):
+
+```cpp
+const auto PreviousSigchldDisposition = signal(SIGCHLD, SIG_DFL);
+auto restoreDisposition =
+    wil::scope_exit([PreviousSigchldDisposition]() { signal(SIGCHLD, PreviousSigchldDisposition); });
+```
+
+Same-process side effects of the temporary `SIG_DFL` window (audit notes):
+
+- while the window is open, other children of the init process exiting are no longer
+  auto-reaped (`SIG_IGN` → `SIG_DFL`). A child that exits under `SIG_DFL` stays a zombie
+  after the disposition is switched back to `SIG_IGN` (probed on the WSL2 kernel: state
+  `Z` after exit and after `SIG_IGN`; only an explicit `waitpid()` reaps it). This is
+  pre-existing in stock 3.0.5 (same toggle, shorter window); this PR moves the switch
+  before `forkpty()` and extends the window to `BootInitTimeout + 60 s`. The `popen`'d
+  `systemctl` helpers spawned inside the window are waited by `pclose()`;
+- on the user-distro init process (read-only `/proc` check of `/init`, pid 2: `SigIgn`
+  has SIGCHLD set, `SigBlk=0`, 2 threads) the steady state is `SIG_IGN` and no
+  distro-init signalfd watcher is armed (`LX_WSL2_DISTRO_INIT_PID` is only passed to the
+  system distro), so save/restore is a no-op there and protects the `SIG_DFL` case at no
+  cost;
+- `config.cpp` itself still contains no `waitpid(-1)` (asserted). `init.cpp` does run
+  `waitpid(-1)` reapers — the `InitEntryUtilityVm` main loop reaps every child when it
+  watches a distro init pid through a signalfd, the command relay runs in its own
+  process, and a detached thread reaps during teardown. The status-steal race against
+  the login child stays fail-safe and is modelled by the `reaper_race_*` cases.
+
+This v4 change is covered by the compiled harness, local WSL red/green and CI only; no
+live WSL integration run was repeated for it (the live A/B below was run for the grace
+window, whose logic is unchanged).
+
+### Checked-in regression tests (commits 33d0cd4b → 15114dcb → 843d1667 → 2ad196e1 → d1ee9b36, synced 648cfac5 / 801dc5c7 / 16c76f0c / b085a73d)
 
 `test/linux/init/LoginSessionTests.cpp` + `test/linux/init/extract_production.py`
 (standalone C++, no framework dependency) + `.github/workflows/login-session-tests.yml`
@@ -54,8 +94,8 @@ dependencies (virtual-clock `RetryWithTimeout`, `UtilExecCommandLine` stub, mode
 `forkpty` with master fd != child pid, modeled SIGCHLD auto-reap disposition).
 Each case runs in a forked process, so the function-local static `LoginSessions`
 memoization map starts empty. A one-line `return false;` injected at the top of the
-production body fails 8 behavior checks; stock 3.0.5 fails 12 (5 behavior +
-structural). The hand-written legacy baseline and the two historical bug shapes
+production body fails 19 checks; stock 3.0.5 fails 22 (behavior + structural). The
+hand-written legacy baseline and the two historical bug shapes
 (the `waitpid(LoginLeader)` fd shape; `SIG_DFL`-after-`forkpty`) remain only as
 regression locks proving the harness detects them (~70 s vs <5 s fail-fast).
 
@@ -66,13 +106,18 @@ regression locks proving the harness detects them (~70 s vs <5 s fail-fast).
   `stuck`, `late_beyond_grace`) require `waited >= 70 s` (BootInitTimeout 10 s +
   grace 60 s, observed 70.2 s) plus the `Timed out waiting for user session` log;
   affirmative-failure cases pin `exited with status 1` / `was signaled with 9` /
-  `returned: failed`. A grace cut to 5 s fails 7 checks (timeout cases report
+  `returned: failed`. A grace cut to 5 s fails 8 checks (timeout cases report
   15.2 s and are rejected);
+- SIGCHLD disposition preservation: the modeled `signal()` returns the previous
+  disposition; `disposition_dfl_kept` (steady state `SIG_DFL` must remain `SIG_DFL`;
+  fails on the pre-v4 code) and `disposition_ign_kept` (steady state `SIG_IGN` restored
+  to `SIG_IGN`);
 - the harness waits for the modeled child with `waitid(..., WNOWAIT)` (observes
   termination without consuming the exit status), no timing assumption;
 - SIGCHLD interactions with other reapers are covered: `config.cpp` itself contains
-  no process-wide `waitpid(-1)` (asserted structurally — the `waitpid(-1)` loops in
-  `init.cpp` run in separate processes: session leader, command relay, shutdown
+  no process-wide `waitpid(-1)` (asserted structurally); `init.cpp` does run
+  `waitpid(-1)` reapers (the `InitEntryUtilityVm` main loop when it watches a distro
+  init pid through a signalfd; the command relay in its own process; a teardown
   thread), and two fail-safe cases model a concurrent `waitpid(-1)` reaper stealing
   the login child's status (ECHILD for the code under test): a unit that never
   activates still warns at grace exhaustion (70.2 s), a unit that activates in the
@@ -86,15 +131,19 @@ regression locks proving the harness detects them (~70 s vs <5 s fail-fast).
 - structural assertions parse `src/linux/init/config.cpp` (argv[1]): `waitpid()`
   must use `LoginPid`, `waitpid(LoginLeader, ...)` must not appear, `SIG_DFL`
   must precede `forkpty()`, `<sys/wait.h>` must be included, grace constant and
-  combined deadline must exist.
+  combined deadline must exist, the previous SIGCHLD disposition must be saved
+  (`const auto PreviousSigchldDisposition = signal(SIGCHLD, SIG_DFL);`) and restored
+  in the scope_exit, and a hard-coded `signal(SIGCHLD, SIG_IGN)` restore must not
+  appear.
 
 Local red/green (WSL g++, `-Wall -Wextra`): patched head → `ALL CHECKS PASSED
-(failures=0)`; stock 3.0.5 → `SOME CHECKS FAILED (failures=12)`; production-body
-`return false;` mutant → `failures=8`; grace-5s mutant → `failures=7`. CI:
+(failures=0)`; pre-v4 head `2ad196e1` → `SOME CHECKS FAILED (failures=4)` (disposition
+case + 3 structural); stock 3.0.5 → `SOME CHECKS FAILED (failures=22)`; production-body
+`return false;` mutant → `failures=19`; grace-5s mutant → `failures=8`. CI:
 `pull_request` builds the PR merge ref; `workflow_dispatch` builds its matrix from
 the `branches` input (validated in `prepare`; dispatched with an explicit branch
-list) — PR run https://github.com/takomitkm/WSL/actions/runs/52059389992 (success),
-dispatch run https://github.com/takomitkm/WSL/actions/runs/52059416720 (3/3 success,
+list) — PR run https://github.com/takomitkm/WSL/actions/runs/52094396780 (success),
+dispatch run https://github.com/takomitkm/WSL/actions/runs/52094517400 (3/3 success,
 each leg checked out the branch from the input).
 
 `src/linux/init/config.cpp` is byte-identical for this region across tags `3.0.5`, `3.1.0`, and `master`, so the same patch applies to all three.
@@ -208,10 +257,11 @@ v1 (single immediate re-check at the deadline) was rejected because the unit is 
   by the compiled harness rows above (login exit ≠ 0 / signaled / status auto-reaped)
   and the structural `LoginPid`/`SIG_DFL`-before-`forkpty` assertions.
 - **GHA Linux init compile matrix**: master+fix / 3.0.5+fix / 3.1.0+fix —
-  run https://github.com/takomitkm/WSL/actions/runs/52051263824 (3/3 success, after the cb615ab9 push).
+  run https://github.com/takomitkm/WSL/actions/runs/52095178919 (3/3 success, current
+  heads d1ee9b36 / 16c76f0c / b085a73d); earlier run 52051263824 (after the cb615ab9 push).
 - **Checked-in regression test CI** (`login-session-tests.yml`): PR run
-  https://github.com/takomitkm/WSL/actions/runs/52059389992 (merge ref, success);
-  dispatch run https://github.com/takomitkm/WSL/actions/runs/52059416720 (3/3 success,
+  https://github.com/takomitkm/WSL/actions/runs/52094396780 (merge ref, success, head d1ee9b36);
+  dispatch run https://github.com/takomitkm/WSL/actions/runs/52094517400 (3/3 success,
   matrix built from the `branches` input).
 - **QEMU**: not applicable — the path needs the Windows `wslservice` vsock peer.
 
