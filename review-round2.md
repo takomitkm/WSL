@@ -2,6 +2,8 @@
 
 PR: [takomitkm/WSL#2](https://github.com/takomitkm/WSL/pull/2) branch
 `fix/login-session-timeout-false-negative` (was `e19cae74`, now `1824807b`).
+Upstream PR opened: [microsoft/WSL#42630](https://github.com/microsoft/WSL/pull/42630)
+(head `1824807b`, 1 file, +40/-1).
 
 ## Findings
 
