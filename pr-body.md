@@ -40,7 +40,7 @@ the Copilot review on this PR).
 
 The same fixes are applied to the matching 3.0.5 / 3.1.0 branches.
 
-### Checked-in regression tests (commits 33d0cd4b → 15114dcb, synced 35c92678 / 580f0e02)
+### Checked-in regression tests (commits 33d0cd4b → 15114dcb → 843d1667, synced d1439055 / 2d364af9)
 
 `test/linux/init/LoginSessionTests.cpp` + `test/linux/init/extract_production.py`
 (standalone C++, no framework dependency) + `.github/workflows/login-session-tests.yml`
@@ -62,6 +62,12 @@ regression locks proving the harness detects them (~70 s vs <5 s fail-fast).
 - activation after `BootInitTimeout` (iter14/15/17/20 anchors), grace exhaustion
   (unit failed / stuck / beyond 70 s), nonzero+signaled login exits, early exit
   before `SIG_DFL`, memoization second call;
+- each case checks both bounds and the warning path: timeout cases (`login_exit_0`,
+  `stuck`, `late_beyond_grace`) require `waited >= 70 s` (BootInitTimeout 10 s +
+  grace 60 s, observed 70.2 s) plus the `Timed out waiting for user session` log;
+  affirmative-failure cases pin `exited with status 1` / `was signaled with 9` /
+  `returned: failed`. A grace cut to 5 s fails 7 checks (timeout cases report
+  15.2 s and are rejected);
 - the harness waits for the modeled child with `waitid(..., WNOWAIT)` (observes
   termination without consuming the exit status), no timing assumption;
 - structural assertions parse `src/linux/init/config.cpp` (argv[1]): `waitpid()`
@@ -71,9 +77,12 @@ regression locks proving the harness detects them (~70 s vs <5 s fail-fast).
 
 Local red/green (WSL g++, `-Wall -Wextra`): patched head → `ALL CHECKS PASSED
 (failures=0)`; stock 3.0.5 → `SOME CHECKS FAILED (failures=12)`; production-body
-`return false;` mutant → `failures=8`. CI: `pull_request` runs the PR merge ref;
-`workflow_dispatch` runs the 3 explicit branch refs — run
-https://github.com/takomitkm/WSL/actions/runs/52054653192.
+`return false;` mutant → `failures=8`; grace-5s mutant → `failures=7`. CI:
+`pull_request` builds the PR merge ref; `workflow_dispatch` builds its matrix from
+the `branches` input (validated in `prepare`; dispatched with an explicit branch
+list) — PR run https://github.com/takomitkm/WSL/actions/runs/52056614903 (success),
+dispatch run https://github.com/takomitkm/WSL/actions/runs/52056667143 (3/3 success,
+each leg checked out the branch from the input).
 
 `src/linux/init/config.cpp` is byte-identical for this region across tags `3.0.5`, `3.1.0`, and `master`, so the same patch applies to all three.
 
@@ -182,9 +191,10 @@ v1 (single immediate re-check at the deadline) was rejected because the unit is 
   and the SIGCHLD disposition ordering; compile-verified.)
 - **GHA Linux init compile matrix**: master+fix / 3.0.5+fix / 3.1.0+fix —
   run https://github.com/takomitkm/WSL/actions/runs/52051263824 (3/3 success, after the cb615ab9 push).
-- **Checked-in regression test CI** (`login-session-tests.yml`):
-  run https://github.com/takomitkm/WSL/actions/runs/52054653192 (dispatch, 3/3 success);
-  PR-triggered run https://github.com/takomitkm/WSL/actions/runs/52054501171 (merge ref, success).
+- **Checked-in regression test CI** (`login-session-tests.yml`): PR run
+  https://github.com/takomitkm/WSL/actions/runs/52056614903 (merge ref, success);
+  dispatch run https://github.com/takomitkm/WSL/actions/runs/52056667143 (3/3 success,
+  matrix built from the `branches` input).
 - **QEMU**: not applicable — the path needs the Windows `wslservice` vsock peer.
 
 ## Notes
