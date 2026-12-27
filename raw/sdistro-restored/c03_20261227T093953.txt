@@ -1,0 +1,11 @@
+launch rc=0 secs=27.06 warning=True
+--- stdout+stderr (utf-8 replace) ---
+wsl: Failed to start the systemd user session for 'repro'. See journalctl for more details.
+
+--- guest anchors ---
+2026-12-27T09:40:33,740441835+08:00
+ -1 a191a7843ad841ab94cb4a7e6ff09408 Sun 2026-12-27 09:39:51 CST Sun 2026-12-27 09:39:55 CST
+  0 fd3007de1b304122a1026c4f553f3140 Sun 2026-12-27 09:40:33 CST Sun 2026-12-27 09:40:33 CST
+starting
+Dec 27 09:40:33.328943 tkmnopc systemd[506]: Listening on snapd.session-agent.socket - REST API socket for snapd user session agent.
+

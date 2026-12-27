@@ -1,0 +1,4 @@
+2026-12-27T09:39:15.560 [cold 01] launch=31.03s rc=0 warning=False -> c01_20261227T093839.txt
+2026-12-27T09:39:52.962 [cold 02] launch=24.61s rc=0 warning=False -> c02_20261227T093915.txt
+2026-12-27T09:40:33.850 [cold 03] launch=27.06s rc=0 warning=True  *** REPRO *** -> c03_20261227T093953.txt
+2026-12-27T09:40:33.931 A batch done n=3 warnings=1

@@ -1,0 +1,10 @@
+launch rc=0 secs=25.43 warning=False
+--- stdout+stderr (utf-8 replace) ---
+
+--- guest anchors ---
+2026-12-27T09:38:04,492417004+08:00
+ -1 84c7962fc8c14b5f8cb531c8de8ecac8 Sun 2026-12-27 09:37:24 CST Sun 2026-12-27 09:37:27 CST
+  0 6d1011f364074d8c9ce834f01102187c Sun 2026-12-27 09:38:03 CST Sun 2026-12-27 09:38:03 CST
+starting
+Dec 27 09:38:03.248240 tkmnopc systemd[426]: Listening on snapd.session-agent.socket - REST API socket for snapd user session agent.
+

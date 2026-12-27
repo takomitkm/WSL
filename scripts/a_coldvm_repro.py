@@ -18,7 +18,7 @@ from datetime import datetime
 from pathlib import Path
 
 WORK = Path(r"S:\apps\llm\agentwork\wsl-systemd-repro")
-OUT = WORK / "raw" / "sdistro-cold"
+OUT = Path(sys.argv[3]) if len(sys.argv) > 3 else (WORK / "raw" / "sdistro-cold")
 OUT.mkdir(parents=True, exist_ok=True)
 LOG = OUT / "run.log"
 DISTRO = "WslReproS"

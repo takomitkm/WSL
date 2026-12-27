@@ -1,0 +1,21 @@
+2026-12-27T09:25:10.507 [cold 01] launch=27.35s rc=0 warning=False -> c01_20261227T092424.txt
+2026-12-27T09:25:46.818 [cold 02] launch=24.10s rc=0 warning=False -> c02_20261227T092510.txt
+2026-12-27T09:26:27.225 [cold 03] launch=26.54s rc=0 warning=False -> c03_20261227T092546.txt
+2026-12-27T09:27:07.812 [cold 04] launch=28.07s rc=0 warning=False -> c04_20261227T092627.txt
+2026-12-27T09:27:47.231 [cold 05] launch=27.46s rc=0 warning=False -> c05_20261227T092707.txt
+2026-12-27T09:28:23.368 [cold 06] launch=24.29s rc=0 warning=False -> c06_20261227T092747.txt
+2026-12-27T09:29:03.604 [cold 07] launch=26.41s rc=0 warning=False -> c07_20261227T092823.txt
+2026-12-27T09:29:42.351 [cold 08] launch=26.61s rc=0 warning=False -> c08_20261227T092903.txt
+2026-12-27T09:30:23.354 [cold 09] launch=26.64s rc=0 warning=False -> c09_20261227T092942.txt
+2026-12-27T09:31:09.093 [cold 10] launch=25.48s rc=0 warning=False -> c10_20261227T093023.txt
+2026-12-27T09:31:50.822 [cold 11] launch=27.84s rc=0 warning=False -> c11_20261227T093109.txt
+2026-12-27T09:32:28.934 [cold 12] launch=24.86s rc=0 warning=False -> c12_20261227T093150.txt
+2026-12-27T09:33:13.869 [cold 13] launch=30.79s rc=0 warning=False -> c13_20261227T093228.txt
+2026-12-27T09:33:55.244 [cold 14] launch=27.30s rc=0 warning=False -> c14_20261227T093313.txt
+2026-12-27T09:34:37.650 [cold 15] launch=27.63s rc=0 warning=False -> c15_20261227T093355.txt
+2026-12-27T09:35:23.568 [cold 16] launch=25.26s rc=0 warning=False -> c16_20261227T093437.txt
+2026-12-27T09:36:07.305 [cold 17] launch=29.42s rc=0 warning=False -> c17_20261227T093523.txt
+2026-12-27T09:36:43.043 [cold 18] launch=23.41s rc=0 warning=False -> c18_20261227T093607.txt
+2026-12-27T09:37:25.926 [cold 19] launch=28.26s rc=0 warning=False -> c19_20261227T093643.txt
+2026-12-27T09:38:04.581 [cold 20] launch=25.43s rc=0 warning=False -> c20_20261227T093725.txt
+2026-12-27T09:38:04.583 A batch done n=20 warnings=0
