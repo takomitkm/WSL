@@ -1,0 +1,923 @@
+[   71.727116] tkmnopc kernel: Linux version 6.18.58.1-microsoft-standard-WSL2 (root@6869314ecc53) (gcc (GCC) 13.2.0, GNU ld (GNU Binutils) 2.41) #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026
+[   71.727136] tkmnopc kernel: Command line: initrd=\initrd.img WSL_ROOT_INIT=1 panic=-1 nr_cpus=16 hv_utils.timesync_implicit=1 printk.devkmsg=on page_reporting.page_reporting_order=5 hv_storvsc.storvsc_max_hw_queues=4 console=hvc0 debug pty.legacy_count=0 WSL_ENABLE_CRASH_DUMP=1
+[   71.727146] tkmnopc kernel: KERNEL supported cpus:
+[   71.727152] tkmnopc kernel:   Intel GenuineIntel
+[   71.727157] tkmnopc kernel:   AMD AuthenticAMD
+[   71.727163] tkmnopc kernel: BIOS-provided physical RAM map:
+[   71.727170] tkmnopc kernel: BIOS-e820: [mem 0x0000000000000000-0x000000000009ffff] usable
+[   71.727175] tkmnopc kernel: BIOS-e820: [mem 0x00000000000e0000-0x00000000000e0fff] reserved
+[   71.727181] tkmnopc kernel: BIOS-e820: [mem 0x0000000000100000-0x00000000001fffff] ACPI data
+[   71.727190] tkmnopc kernel: BIOS-e820: [mem 0x0000000000200000-0x00000000f7ffffff] usable
+[   71.727196] tkmnopc kernel: BIOS-e820: [mem 0x0000000100000000-0x0000000487ffffff] usable
+[   71.727202] tkmnopc kernel: NX (Execute Disable) protection: active
+[   71.727207] tkmnopc kernel: APIC: Static calls initialized
+[   71.727213] tkmnopc kernel: DMI not present or invalid.
+[   71.727220] tkmnopc kernel: Hypervisor detected: Microsoft Hyper-V
+[   71.727226] tkmnopc kernel: Hyper-V: privilege flags low 0xae7f, high 0x3b8030, ext 0x2, hints 0x900c2c, misc 0xe4bed7b6
+[   71.727232] tkmnopc kernel: Hyper-V: Nested features: 0x4a0000
+[   71.727237] tkmnopc kernel: Hyper-V: LAPIC Timer Frequency: 0xc3500
+[   71.727243] tkmnopc kernel: Hyper-V: Using hypercall for remote TLB flush
+[   71.727248] tkmnopc kernel: clocksource: hyperv_clocksource_tsc_page: mask: 0xffffffffffffffff max_cycles: 0x24e6a1710, max_idle_ns: 440795202120 ns
+[   71.727253] tkmnopc kernel: clocksource: hyperv_clocksource_msr: mask: 0xffffffffffffffff max_cycles: 0x24e6a1710, max_idle_ns: 440795202120 ns
+[   71.727259] tkmnopc kernel: tsc: Detected 3792.623 MHz processor
+[   71.727264] tkmnopc kernel: e820: update [mem 0x00000000-0x00000fff] usable ==> reserved
+[   71.727272] tkmnopc kernel: e820: remove [mem 0x000a0000-0x000fffff] usable
+[   71.727278] tkmnopc kernel: last_pfn = 0x488000 max_arch_pfn = 0x400000000
+[   71.727284] tkmnopc kernel: MTRR map: 5 entries (4 fixed + 1 variable; max 20), built from 8 variable MTRRs
+[   71.727289] tkmnopc kernel: x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+[   71.727295] tkmnopc kernel: last_pfn = 0xf8000 max_arch_pfn = 0x400000000
+[   71.727330] tkmnopc kernel: Using GB pages for direct mapping
+[   71.727339] tkmnopc kernel: RAMDISK: [mem 0x03c78000-0x03fccfff]
+[   71.727349] tkmnopc kernel: ACPI: Early table checksum verification disabled
+[   71.727356] tkmnopc kernel: ACPI: RSDP 0x00000000000E0000 000024 (v02 VRTUAL)
+[   71.727368] tkmnopc kernel: ACPI: XSDT 0x0000000000100000 000044 (v01 VRTUAL MICROSFT 00000001 MSFT 00000001)
+[   71.727379] tkmnopc kernel: ACPI: FACP 0x0000000000101000 000114 (v06 VRTUAL MICROSFT 00000001 MSFT 00000001)
+[   71.727391] tkmnopc kernel: ACPI: DSDT 0x00000000001011B8 01E11C (v02 MSFTVM DSDT01   00000001 INTL 20230628)
+[   71.727399] tkmnopc kernel: ACPI: FACS 0x0000000000101114 000040
+[   71.727407] tkmnopc kernel: ACPI: OEM0 0x0000000000101154 000064 (v01 VRTUAL MICROSFT 00000001 MSFT 00000001)
+[   71.727414] tkmnopc kernel: ACPI: SRAT 0x000000000011F2D4 0003B0 (v02 VRTUAL MICROSFT 00000001 MSFT 00000001)
+[   71.727423] tkmnopc kernel: ACPI: APIC 0x000000000011F684 0000C8 (v04 VRTUAL MICROSFT 00000001 MSFT 00000001)
+[   71.727432] tkmnopc kernel: ACPI: Reserving FACP table memory at [mem 0x101000-0x101113]
+[   71.727442] tkmnopc kernel: ACPI: Reserving DSDT table memory at [mem 0x1011b8-0x11f2d3]
+[   71.727449] tkmnopc kernel: ACPI: Reserving FACS table memory at [mem 0x101114-0x101153]
+[   71.727454] tkmnopc kernel: ACPI: Reserving OEM0 table memory at [mem 0x101154-0x1011b7]
+[   71.727460] tkmnopc kernel: ACPI: Reserving SRAT table memory at [mem 0x11f2d4-0x11f683]
+[   71.727468] tkmnopc kernel: ACPI: Reserving APIC table memory at [mem 0x11f684-0x11f74b]
+[   71.727473] tkmnopc kernel: ACPI: SRAT: Node 0 PXM 0 [mem 0x00000000-0xf7ffffff] hotplug
+[   71.727479] tkmnopc kernel: ACPI: SRAT: Node 0 PXM 0 [mem 0x100000000-0x487ffffff] hotplug
+[   71.727486] tkmnopc kernel: ACPI: SRAT: Node 0 PXM 0 [mem 0x488000000-0x9ffdfffff] hotplug
+[   71.727492] tkmnopc kernel: ACPI: SRAT: Node 0 PXM 0 [mem 0x1000000000-0xfcffffffff] hotplug
+[   71.727497] tkmnopc kernel: ACPI: SRAT: Node 0 PXM 0 [mem 0x10000000000-0x1ffffffffff] hotplug
+[   71.727503] tkmnopc kernel: ACPI: SRAT: Node 0 PXM 0 [mem 0x20000000000-0x3ffffffffff] hotplug
+[   71.727512] tkmnopc kernel: ACPI: SRAT: Node 0 PXM 0 [mem 0x40000000000-0x7ffffffffff] hotplug
+[   71.727518] tkmnopc kernel: ACPI: SRAT: Node 0 PXM 0 [mem 0x80000000000-0xfffffffffff] hotplug
+[   71.727524] tkmnopc kernel: ACPI: SRAT: Node 0 PXM 0 [mem 0x100000000000-0x1fffffffffff] hotplug
+[   71.727531] tkmnopc kernel: ACPI: SRAT: Node 0 PXM 0 [mem 0x200000000000-0x3fffffffffff] hotplug
+[   71.727537] tkmnopc kernel: ACPI: SRAT: Node 0 PXM 0 [mem 0x400000000000-0x7fffffffffff] hotplug
+[   71.727542] tkmnopc kernel: ACPI: SRAT: Node 0 PXM 0 [mem 0x800000000000-0xffffffffffff] hotplug
+[   71.727548] tkmnopc kernel: ACPI: SRAT: Node 0 PXM 0 [mem 0x1000000000000-0x1ffffffffffff] hotplug
+[   71.727554] tkmnopc kernel: ACPI: SRAT: Node 0 PXM 0 [mem 0x2000000000000-0x3ffffffffffff] hotplug
+[   71.727560] tkmnopc kernel: ACPI: SRAT: Node 0 PXM 0 [mem 0x4000000000000-0x7ffffffffffff] hotplug
+[   71.727565] tkmnopc kernel: ACPI: SRAT: Node 0 PXM 0 [mem 0x8000000000000-0xfffffffffffff] hotplug
+[   71.727571] tkmnopc kernel: NUMA: Node 0 [mem 0x00001000-0xf7ffffff] + [mem 0x100000000-0x487ffffff] -> [mem 0x00001000-0x487ffffff]
+[   71.727577] tkmnopc kernel: NODE_DATA(0) allocated [mem 0x487fde400-0x487ffffff]
+[   71.727583] tkmnopc kernel: Zone ranges:
+[   71.727591] tkmnopc kernel:   DMA32    [mem 0x0000000000001000-0x00000000ffffffff]
+[   71.727597] tkmnopc kernel:   Normal   [mem 0x0000000100000000-0x0000000487ffffff]
+[   71.727603] tkmnopc kernel:   Device   empty
+[   71.727609] tkmnopc kernel: Movable zone start for each node
+[   71.727615] tkmnopc kernel: Early memory node ranges
+[   71.727620] tkmnopc kernel:   node   0: [mem 0x0000000000001000-0x000000000009ffff]
+[   71.727626] tkmnopc kernel:   node   0: [mem 0x0000000000200000-0x00000000f7ffffff]
+[   71.727632] tkmnopc kernel:   node   0: [mem 0x0000000100000000-0x0000000487ffffff]
+[   71.727638] tkmnopc kernel: Initmem setup node 0 [mem 0x0000000000001000-0x0000000487ffffff]
+[   71.727644] tkmnopc kernel: On node 0, zone DMA32: 1 pages in unavailable ranges
+[   71.727651] tkmnopc kernel: On node 0, zone DMA32: 352 pages in unavailable ranges
+[   71.727657] tkmnopc kernel: ACPI: PM-Timer IO Port: 0x408
+[   71.727663] tkmnopc kernel: ACPI: LAPIC_NMI (acpi_id[0x01] dfl dfl lint[0x1])
+[   71.727669] tkmnopc kernel: IOAPIC[0]: apic_id 16, version 17, address 0xfec00000, GSI 0-23
+[   71.727675] tkmnopc kernel: ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+[   71.727681] tkmnopc kernel: ACPI: Using ACPI (MADT) for SMP configuration information
+[   71.727687] tkmnopc kernel: CPU topo: Max. logical packages:   1
+[   71.727693] tkmnopc kernel: CPU topo: Max. logical dies:       1
+[   71.727699] tkmnopc kernel: CPU topo: Max. dies per package:   1
+[   71.727706] tkmnopc kernel: CPU topo: Max. threads per core:   2
+[   71.727712] tkmnopc kernel: CPU topo: Num. cores per package:     8
+[   71.727717] tkmnopc kernel: CPU topo: Num. threads per package:  16
+[   71.727723] tkmnopc kernel: CPU topo: Allowing 16 present CPUs plus 0 hotplug CPUs
+[   71.727729] tkmnopc kernel: random: crng init done
+[   71.727735] tkmnopc kernel: PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+[   71.727741] tkmnopc kernel: PM: hibernation: Registered nosave memory: [mem 0x000a0000-0x001fffff]
+[   71.727747] tkmnopc kernel: PM: hibernation: Registered nosave memory: [mem 0xf8000000-0xffffffff]
+[   71.727753] tkmnopc kernel: [mem 0xf8000000-0xffffffff] available for PCI devices
+[   71.727759] tkmnopc kernel: Booting paravirtualized kernel on Hyper-V
+[   71.727767] tkmnopc kernel: clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645519600211568 ns
+[   71.727773] tkmnopc kernel: setup_percpu: NR_CPUS:512 nr_cpumask_bits:16 nr_cpu_ids:16 nr_node_ids:1
+[   71.727779] tkmnopc kernel: percpu: Embedded 55 pages/cpu s186776 r8192 d30312 u262144
+[   71.727785] tkmnopc kernel: pcpu-alloc: s186776 r8192 d30312 u262144 alloc=1*2097152
+[   71.727791] tkmnopc kernel: pcpu-alloc: [0] 00 01 02 03 04 05 06 07 [0] 08 09 10 11 12 13 14 15 
+[   71.727797] tkmnopc kernel: Hyper-V: PV spinlocks enabled
+[   71.727817] tkmnopc kernel: PV qspinlock hash table entries: 256 (order: 0, 4096 bytes, linear)
+[   71.727830] tkmnopc kernel: Kernel command line: initrd=\initrd.img WSL_ROOT_INIT=1 panic=-1 nr_cpus=16 hv_utils.timesync_implicit=1 printk.devkmsg=on page_reporting.page_reporting_order=5 hv_storvsc.storvsc_max_hw_queues=4 console=hvc0 debug pty.legacy_count=0 WSL_ENABLE_CRASH_DUMP=1
+[   71.727840] tkmnopc kernel: Unknown kernel command line parameters "WSL_ROOT_INIT=1 WSL_ENABLE_CRASH_DUMP=1", will be passed to user space.
+[   71.727847] tkmnopc kernel: printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[   71.727853] tkmnopc kernel: Dentry cache hash table entries: 4194304 (order: 13, 33554432 bytes, linear)
+[   71.727859] tkmnopc kernel: Inode-cache hash table entries: 2097152 (order: 12, 16777216 bytes, linear)
+[   71.727864] tkmnopc kernel: software IO TLB: area num 16.
+[   71.727870] tkmnopc kernel: Fallback order for Node 0: 0 
+[   71.727876] tkmnopc kernel: Built 1 zonelists, mobility grouping on.  Total pages: 4718239
+[   71.727882] tkmnopc kernel: Policy zone: Normal
+[   71.727888] tkmnopc kernel: mem auto-init: stack:off, heap alloc:on, heap free:off
+[   71.727896] tkmnopc kernel: SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=16, Nodes=1
+[   71.727902] tkmnopc kernel: ftrace: allocating 54299 entries in 214 pages
+[   71.727908] tkmnopc kernel: ftrace: allocated 214 pages with 5 groups
+[   71.727914] tkmnopc kernel: Dynamic Preempt: none
+[   71.727920] tkmnopc kernel: rcu: Preemptible hierarchical RCU implementation.
+[   71.727926] tkmnopc kernel: rcu:         RCU restricting CPUs from NR_CPUS=512 to nr_cpu_ids=16.
+[   71.727932] tkmnopc kernel:         Trampoline variant of Tasks RCU enabled.
+[   71.727939] tkmnopc kernel:         Rude variant of Tasks RCU enabled.
+[   71.727948] tkmnopc kernel:         Tracing variant of Tasks RCU enabled.
+[   71.727954] tkmnopc kernel: rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[   71.727960] tkmnopc kernel: rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=16
+[   71.727967] tkmnopc kernel: RCU Tasks: Setting shift to 4 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=16.
+[   71.727973] tkmnopc kernel: RCU Tasks Rude: Setting shift to 4 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=16.
+[   71.727979] tkmnopc kernel: RCU Tasks Trace: Setting shift to 4 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=16.
+[   71.727985] tkmnopc kernel: Using NULL legacy PIC
+[   71.727991] tkmnopc kernel: NR_IRQS: 33024, nr_irqs: 552, preallocated irqs: 0
+[   71.727997] tkmnopc kernel: rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[   71.728043] tkmnopc kernel: clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[   71.728052] tkmnopc kernel: kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+[   71.728058] tkmnopc kernel: Console: colour dummy device 80x25
+[   71.728065] tkmnopc kernel: ACPI: Core revision 20250807
+[   71.728071] tkmnopc kernel: Failed to register legacy timer interrupt
+[   71.728077] tkmnopc kernel: APIC: Switch to symmetric I/O mode setup
+[   71.728083] tkmnopc kernel: Hyper-V: Host Build 10.0.26100.10248-10-0
+[   71.728089] tkmnopc kernel: Hyper-V: enabling crash_kexec_post_notifiers
+[   71.728096] tkmnopc kernel: Hyper-V: Using IPI hypercalls
+[   71.728104] tkmnopc kernel: APIC: send_IPI() replaced with hv_send_ipi()
+[   71.728110] tkmnopc kernel: APIC: send_IPI_mask() replaced with hv_send_ipi_mask()
+[   71.728116] tkmnopc kernel: APIC: send_IPI_mask_allbutself() replaced with hv_send_ipi_mask_allbutself()
+[   71.728122] tkmnopc kernel: APIC: send_IPI_allbutself() replaced with hv_send_ipi_allbutself()
+[   71.728128] tkmnopc kernel: APIC: send_IPI_all() replaced with hv_send_ipi_all()
+[   71.728134] tkmnopc kernel: APIC: send_IPI_self() replaced with hv_send_ipi_self()
+[   71.728140] tkmnopc kernel: Hyper-V: Using enlightened APIC (xapic mode)
+[   71.728146] tkmnopc kernel: APIC: eoi() replaced with hv_apic_eoi_write()
+[   71.728152] tkmnopc kernel: APIC: read() replaced with hv_apic_read()
+[   71.728160] tkmnopc kernel: APIC: write() replaced with hv_apic_write()
+[   71.728166] tkmnopc kernel: APIC: icr_write() replaced with hv_apic_icr_write()
+[   71.728172] tkmnopc kernel: APIC: icr_read() replaced with hv_apic_icr_read()
+[   71.728178] tkmnopc kernel: clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x6d563fcf4c2, max_idle_ns: 881590743161 ns
+[   71.728184] tkmnopc kernel: Calibrating delay loop (skipped), value calculated using timer frequency.. 7585.24 BogoMIPS (lpj=15170492)
+[   71.728190] tkmnopc kernel: x86/cpu: User Mode Instruction Prevention (UMIP) activated
+[   71.728196] tkmnopc kernel: Last level iTLB entries: 4KB 512, 2MB 512, 4MB 256
+[   71.728201] tkmnopc kernel: Last level dTLB entries: 4KB 3072, 2MB 3072, 4MB 1536, 1GB 0
+[   71.728207] tkmnopc kernel: mitigations: Enabled attack vectors: user_kernel, user_user, guest_host, guest_guest, SMT mitigations: auto
+[   71.728215] tkmnopc kernel: Speculative Store Bypass: Mitigation: Speculative Store Bypass disabled via prctl
+[   71.728222] tkmnopc kernel: Speculative Return Stack Overflow: IBPB-extending microcode not applied!
+[   71.728228] tkmnopc kernel: Speculative Return Stack Overflow: WARNING: See https://kernel.org/doc/html/latest/admin-guide/hw-vuln/srso.html for mitigation options.
+[   71.728234] tkmnopc kernel: Transient Scheduler Attacks: Vulnerable: No microcode
+[   71.728240] tkmnopc kernel: Spectre V2 : Mitigation: Retpolines
+[   71.728246] tkmnopc kernel: Spectre V2 : User space: Mitigation: STIBP always-on protection
+[   71.728252] tkmnopc kernel: Speculative Return Stack Overflow: Vulnerable: Safe RET, no microcode
+[   71.728258] tkmnopc kernel: Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+[   71.728263] tkmnopc kernel: Spectre V2 : Spectre v2 / SpectreRSB: Filling RSB on context switch and VMEXIT
+[   71.728271] tkmnopc kernel: Spectre V2 : Enabling Restricted Speculation for firmware calls
+[   71.728276] tkmnopc kernel: Spectre V2 : mitigation: Enabling conditional Indirect Branch Prediction Barrier
+[   71.728282] tkmnopc kernel: active return thunk: srso_alias_return_thunk
+[   71.728288] tkmnopc kernel: x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+[   71.728294] tkmnopc kernel: x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+[   71.728300] tkmnopc kernel: x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+[   71.728306] tkmnopc kernel: x86/fpu: Supporting XSAVE feature 0x020: 'AVX-512 opmask'
+[   71.728312] tkmnopc kernel: x86/fpu: Supporting XSAVE feature 0x040: 'AVX-512 Hi256'
+[   71.728317] tkmnopc kernel: x86/fpu: Supporting XSAVE feature 0x080: 'AVX-512 ZMM_Hi256'
+[   71.728325] tkmnopc kernel: x86/fpu: Supporting XSAVE feature 0x800: 'Control-flow User registers'
+[   71.728331] tkmnopc kernel: x86/fpu: Supporting XSAVE feature 0x1000: 'Control-flow Kernel registers (KVM only)'
+[   71.728336] tkmnopc kernel: x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+[   71.728342] tkmnopc kernel: x86/fpu: xstate_offset[5]:  832, xstate_sizes[5]:   64
+[   71.728348] tkmnopc kernel: x86/fpu: xstate_offset[6]:  896, xstate_sizes[6]:  512
+[   71.728355] tkmnopc kernel: x86/fpu: xstate_offset[7]: 1408, xstate_sizes[7]: 1024
+[   71.728361] tkmnopc kernel: x86/fpu: xstate_offset[11]: 2432, xstate_sizes[11]:   16
+[   71.728367] tkmnopc kernel: x86/fpu: xstate_offset[12]: 2448, xstate_sizes[12]:   24
+[   71.728373] tkmnopc kernel: x86/fpu: Enabled xstate features 0x18e7, context size is 2472 bytes, using 'compacted' format.
+[   71.728378] tkmnopc kernel: Freeing SMP alternatives memory: 52K
+[   71.728384] tkmnopc kernel: pid_max: default: 32768 minimum: 301
+[   71.728392] tkmnopc kernel: LSM: initializing lsm=capability,landlock,yama,safesetid,selinux,bpf,ima
+[   71.728397] tkmnopc kernel: landlock: Up and running.
+[   71.728403] tkmnopc kernel: Yama: becoming mindful.
+[   71.728408] tkmnopc kernel: SELinux:  Initializing.
+[   71.728414] tkmnopc kernel: LSM support for eBPF active
+[   71.728419] tkmnopc kernel: Mount-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[   71.728425] tkmnopc kernel: Mountpoint-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[   71.728430] tkmnopc kernel: smpboot: CPU0: AMD Ryzen 7 8845HS w/ Radeon 780M Graphics (family: 0x19, model: 0x75, stepping: 0x2)
+[   71.728436] tkmnopc kernel: Performance Events: Fam17h+ core perfctr, AMD PMU driver.
+[   71.728441] tkmnopc kernel: ... version:                   0
+[   71.728446] tkmnopc kernel: ... bit width:                 48
+[   71.728452] tkmnopc kernel: ... generic counters:          6
+[   71.728458] tkmnopc kernel: ... generic bitmap:            000000000000003f
+[   71.728463] tkmnopc kernel: ... fixed-purpose counters:    0
+[   71.728468] tkmnopc kernel: ... fixed-purpose bitmap:      0000000000000000
+[   71.728475] tkmnopc kernel: ... value mask:                0000ffffffffffff
+[   71.728481] tkmnopc kernel: ... max period:                00007fffffffffff
+[   71.728486] tkmnopc kernel: ... global_ctrl mask:          000000000000003f
+[   71.728492] tkmnopc kernel: signal: max sigframe size: 3376
+[   71.728498] tkmnopc kernel: rcu: Hierarchical SRCU implementation.
+[   71.728503] tkmnopc kernel: rcu:         Max phase no-delay instances is 1000.
+[   71.728509] tkmnopc kernel: Timer migration: 2 hierarchy levels; 8 children per group; 2 crossnode level
+[   71.728514] tkmnopc kernel: smp: Bringing up secondary CPUs ...
+[   71.728520] tkmnopc kernel: smpboot: x86: Booting SMP configuration:
+[   71.728526] tkmnopc kernel: .... node  #0, CPUs:        #2  #4  #6  #8 #10 #12 #14  #1  #3  #5  #7  #9 #11 #13 #15
+[   71.728532] tkmnopc kernel: Spectre V2 : Update user space SMT mitigation: STIBP always-on
+[   71.728538] tkmnopc kernel: smp: Brought up 1 node, 16 CPUs
+[   71.728544] tkmnopc kernel: smpboot: Total of 16 processors activated (121363.93 BogoMIPS)
+[   71.728551] tkmnopc kernel: node 0 deferred pages initialised in 16ms
+[   71.728557] tkmnopc kernel: Memory: 18396728K/18872956K available (18792K kernel code, 2626K rwdata, 13312K rodata, 4120K init, 3304K bss, 465664K reserved, 0K cma-reserved)
+[   71.728563] tkmnopc kernel: devtmpfs: initialized
+[   71.728569] tkmnopc kernel: x86/mm: Memory block size: 128MB
+[   71.728575] tkmnopc kernel: posixtimers hash table entries: 8192 (order: 5, 131072 bytes, linear)
+[   71.728581] tkmnopc kernel: futex hash table entries: 4096 (262144 bytes on 1 NUMA nodes, total 256 KiB, linear).
+[   71.728586] tkmnopc kernel: pinctrl core: initialized pinctrl subsystem
+[   71.728592] tkmnopc kernel: NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[   71.728599] tkmnopc kernel: audit: initializing netlink subsys (disabled)
+[   71.728605] tkmnopc kernel: audit: type=2000 audit(1798315309.040:1): state=initialized audit_enabled=0 res=1
+[   71.728613] tkmnopc kernel: thermal_sys: Registered thermal governor 'step_wise'
+[   71.728619] tkmnopc kernel: thermal_sys: Registered thermal governor 'user_space'
+[   71.728624] tkmnopc kernel: cpuidle: using governor ladder
+[   71.728630] tkmnopc kernel: cpuidle: using governor menu
+[   71.728635] tkmnopc kernel: acpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5
+[   71.728641] tkmnopc kernel: dca service started, version 1.12.1
+[   71.728646] tkmnopc kernel: PCI: Fatal: No config space access function found
+[   71.728652] tkmnopc kernel: kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[   71.728658] tkmnopc kernel: HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[   71.728663] tkmnopc kernel: HugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page
+[   71.728668] tkmnopc kernel: HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[   71.728674] tkmnopc kernel: HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+[   71.728679] tkmnopc kernel: ACPI: Added _OSI(Module Device)
+[   71.728685] tkmnopc kernel: ACPI: Added _OSI(Processor Device)
+[   71.728692] tkmnopc kernel: ACPI: Added _OSI(Processor Aggregator Device)
+[   71.728699] tkmnopc kernel: ACPI: 1 ACPI AML tables successfully acquired and loaded
+[   71.728705] tkmnopc kernel: ACPI: Interpreter enabled
+[   71.728711] tkmnopc kernel: ACPI: PM: (supports S0 S5)
+[   71.728717] tkmnopc kernel: ACPI: Using IOAPIC for interrupt routing
+[   71.728723] tkmnopc kernel: PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[   71.728729] tkmnopc kernel: PCI: Using E820 reservations for host bridge windows
+[   71.728735] tkmnopc kernel: ACPI: Enabled 2 GPEs in block 00 to 0F
+[   71.728741] tkmnopc kernel: iommu: Default domain type: Translated
+[   71.728749] tkmnopc kernel: iommu: DMA domain TLB invalidation policy: lazy mode
+[   71.728754] tkmnopc kernel: SCSI subsystem initialized
+[   71.728761] tkmnopc kernel: pps_core: LinuxPPS API ver. 1 registered
+[   71.728767] tkmnopc kernel: pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[   71.728772] tkmnopc kernel: PTP clock support registered
+[   71.728778] tkmnopc kernel: hv_vmbus: Vmbus version:5.3
+[   71.728784] tkmnopc kernel: hv_vmbus: Unknown GUID: 6e382d18-3336-4f4b-acc4-2b7703d4df4a
+[   71.728790] tkmnopc kernel: hv_vmbus: Unknown GUID: dde9cbc0-5060-4436-9448-ea1254a5d177
+[   71.728796] tkmnopc kernel: hv_vmbus: Unknown GUID: 6e382d18-3336-4f4b-acc4-2b7703d4df4a
+[   71.728804] tkmnopc kernel: NetLabel: Initializing
+[   71.728809] tkmnopc kernel: NetLabel:  domain hash size = 128
+[   71.728815] tkmnopc kernel: NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[   71.728822] tkmnopc kernel: NetLabel:  unlabeled traffic allowed by default
+[   71.728828] tkmnopc kernel: PCI: Using ACPI for IRQ routing
+[   71.728834] tkmnopc kernel: PCI: System does not support PCI
+[   71.728840] tkmnopc kernel: vgaarb: loaded
+[   71.728846] tkmnopc kernel: clocksource: Switched to clocksource tsc-early
+[   71.728898] tkmnopc kernel: VFS: Disk quotas dquot_6.6.0
+[   71.728909] tkmnopc kernel: VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[   71.728916] tkmnopc kernel: netfs: FS-Cache loaded
+[   71.728922] tkmnopc kernel: pnp: PnP ACPI init
+[   71.728928] tkmnopc kernel: pnp: PnP ACPI: found 0 devices
+[   71.728934] tkmnopc kernel: clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+[   71.728940] tkmnopc kernel: NET: Registered PF_INET protocol family
+[   71.728946] tkmnopc kernel: IP idents hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[   71.728952] tkmnopc kernel: tcp_listen_portaddr_hash hash table entries: 16384 (order: 6, 262144 bytes, linear)
+[   71.728958] tkmnopc kernel: Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[   71.728966] tkmnopc kernel: TCP established hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[   71.728972] tkmnopc kernel: TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+[   71.728978] tkmnopc kernel: TCP: Hash tables configured (established 262144 bind 65536)
+[   71.728984] tkmnopc kernel: UDP hash table entries: 16384 (order: 8, 1048576 bytes, linear)
+[   71.728990] tkmnopc kernel: UDP-Lite hash table entries: 16384 (order: 8, 1048576 bytes, linear)
+[   71.728997] tkmnopc kernel: NET: Registered PF_UNIX/PF_LOCAL protocol family
+[   71.729003] tkmnopc kernel: NET: Registered PF_XDP protocol family
+[   71.729009] tkmnopc kernel: PCI: CLS 0 bytes, default 64
+[   71.729016] tkmnopc kernel: PCI-DMA: Using software bounce buffering for IO (SWIOTLB)
+[   71.729022] tkmnopc kernel: software IO TLB: mapped [mem 0x00000000f4000000-0x00000000f8000000] (64MB)
+[   71.729028] tkmnopc kernel: Trying to unpack rootfs image as initramfs...
+[   71.729034] tkmnopc kernel: Freeing initrd memory: 3412K
+[   71.729040] tkmnopc kernel: clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x6d563fcf4c2, max_idle_ns: 881590743161 ns
+[   71.729046] tkmnopc kernel: clocksource: Switched to clocksource tsc
+[   71.729052] tkmnopc kernel: Initialise system trusted keyrings
+[   71.729058] tkmnopc kernel: Key type blacklist registered
+[   71.729064] tkmnopc kernel: workingset: timestamp_bits=36 max_order=23 bucket_order=0
+[   71.729072] tkmnopc kernel: squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[   71.729077] tkmnopc kernel: fuse: init (API version 7.45)
+[   71.729083] tkmnopc kernel: SGI XFS with ACLs, security attributes, realtime, verbose warnings, quota, no debug enabled
+[   71.729089] tkmnopc kernel: 9p: Installing v9fs 9p2000 file system support
+[   71.729095] tkmnopc kernel: cryptd: max_cpu_qlen set to 1000
+[   71.729101] tkmnopc kernel: Key type asymmetric registered
+[   71.729107] tkmnopc kernel: Asymmetric key parser 'x509' registered
+[   71.729113] tkmnopc kernel: Block layer SCSI generic (bsg) driver version 0.4 loaded (major 244)
+[   71.729119] tkmnopc kernel: io scheduler mq-deadline registered
+[   71.729127] tkmnopc kernel: io scheduler kyber registered
+[   71.729133] tkmnopc kernel: hv_vmbus: registering driver hv_pci
+[   71.729424] tkmnopc kernel: hv_pci c4b741f5-5582-4c98-8f8b-2e082933c396: PCI VMBus probing: Using version 0x10004
+[   71.729610] tkmnopc kernel: hv_pci c4b741f5-5582-4c98-8f8b-2e082933c396: PCI host bridge to bus 5582:00
+[   71.729798] tkmnopc kernel: pci_bus 5582:00: root bus resource [mem 0x9ffe00000-0x9ffe02fff window]
+[   71.729965] tkmnopc kernel: pci_bus 5582:00: No busn resource found for root bus, will use [bus 00-ff]
+[   71.730149] tkmnopc kernel: pci 5582:00:00.0: [1af4:1043] type 00 class 0x010000 conventional PCI endpoint
+[   71.730352] tkmnopc kernel: pci 5582:00:00.0: BAR 0 [mem 0x9ffe00000-0x9ffe00fff 64bit]
+[   71.730526] tkmnopc kernel: pci 5582:00:00.0: BAR 2 [mem 0x9ffe01000-0x9ffe01fff 64bit]
+[   71.730700] tkmnopc kernel: pci 5582:00:00.0: BAR 4 [mem 0x9ffe02000-0x9ffe02fff 64bit]
+[   71.730863] tkmnopc kernel: pci_bus 5582:00: busn_res: [bus 00-ff] end is updated to 00
+[   71.731031] tkmnopc kernel: pci 5582:00:00.0: BAR 0 [mem 0x9ffe00000-0x9ffe00fff 64bit]: assigned
+[   71.731207] tkmnopc kernel: pci 5582:00:00.0: BAR 2 [mem 0x9ffe01000-0x9ffe01fff 64bit]: assigned
+[   71.731450] tkmnopc kernel: pci 5582:00:00.0: BAR 4 [mem 0x9ffe02000-0x9ffe02fff 64bit]: assigned
+[   71.731621] tkmnopc kernel: hv_pci f3034951-1a83-440d-8982-0a4062ac6869: PCI VMBus probing: Using version 0x10004
+[   71.731806] tkmnopc kernel: hv_pci f3034951-1a83-440d-8982-0a4062ac6869: PCI host bridge to bus 1a83:00
+[   71.731978] tkmnopc kernel: pci_bus 1a83:00: No busn resource found for root bus, will use [bus 00-ff]
+[   71.732206] tkmnopc kernel: pci 1a83:00:00.0: [1414:008a] type 00 class 0x030200 conventional PCI endpoint
+[   71.732401] tkmnopc kernel: pci_bus 1a83:00: busn_res: [bus 00-ff] end is updated to 00
+[   71.732562] tkmnopc kernel: hv_pci bcb4579d-3b63-4182-9571-1f12b7ea690e: PCI VMBus probing: Using version 0x10004
+[   71.732722] tkmnopc kernel: hv_pci bcb4579d-3b63-4182-9571-1f12b7ea690e: PCI host bridge to bus 3b63:00
+[   71.732894] tkmnopc kernel: pci_bus 3b63:00: No busn resource found for root bus, will use [bus 00-ff]
+[   71.733097] tkmnopc kernel: pci 3b63:00:00.0: [1414:008e] type 00 class 0x030200 conventional PCI endpoint
+[   71.733283] tkmnopc kernel: pci_bus 3b63:00: busn_res: [bus 00-ff] end is updated to 00
+[   71.733292] tkmnopc kernel: ioatdma: Intel(R) QuickData Technology Driver 5.00
+[   71.733465] tkmnopc kernel: virtio-pci 5582:00:00.0: enabling device (0000 -> 0002)
+[   71.733475] tkmnopc kernel: Serial: 8250/16550 driver, 8 ports, IRQ sharing enabled
+[   71.733482] tkmnopc kernel: ACPI: bus type drm_connector registered
+[   71.733488] tkmnopc kernel: [drm] Initialized vgem 1.0.0 for vgem on minor 0
+[   71.733495] tkmnopc kernel: printk: legacy console [hvc0] enabled
+[   71.733501] tkmnopc kernel: brd: module loaded
+[   71.733507] tkmnopc kernel: loop: module loaded
+[   71.733514] tkmnopc kernel: Loading iSCSI transport class v2.0-870.
+[   71.733520] tkmnopc kernel: hv_vmbus: registering driver hv_storvsc
+[   71.733526] tkmnopc kernel: hv_vmbus: registering driver hv_netvsc
+[   71.733534] tkmnopc kernel: i8042: PNP: No PS/2 controller found.
+[   71.733540] tkmnopc kernel: hv_vmbus: registering driver hyperv_keyboard
+[   71.733707] tkmnopc kernel: scsi host0: storvsc_host_t
+[   71.733850] tkmnopc kernel: rtc_cmos PNP0B00:00: RTC can wake from S4
+[   71.733982] tkmnopc kernel: rtc_cmos PNP0B00:00: registered as rtc0
+[   71.734158] tkmnopc kernel: scsi 0:0:0:0: Direct-Access     Msft     Virtual Disk     1.0  PQ: 0 ANSI: 5
+[   71.734289] tkmnopc kernel: rtc_cmos PNP0B00:00: setting system clock to 2026-12-26T20:01:49 UTC (1798315309)
+[   71.734422] tkmnopc kernel: rtc_cmos PNP0B00:00: alarms up to one month, 114 bytes nvram
+[   71.734430] tkmnopc kernel: device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+[   71.734636] tkmnopc kernel: scsi 0:0:0:1: Direct-Access     Msft     Virtual Disk     1.0  PQ: 0 ANSI: 5
+[   71.734648] tkmnopc kernel: device-mapper: uevent: version 1.0.3
+[   71.734654] tkmnopc kernel: device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[   71.734662] tkmnopc kernel: amd_pstate: The CPPC feature is supported but currently disabled by the BIOS.
+                               Please enable it if your BIOS has the CPPC option.
+[   71.734672] tkmnopc kernel: amd_pstate: the _CPC object is not present in SBIOS or ACPI disabled
+[   71.734681] tkmnopc kernel: hv_utils: Registering HyperV Utility Driver
+[   71.734688] tkmnopc kernel: hv_vmbus: registering driver hv_utils
+[   71.734694] tkmnopc kernel: hv_vmbus: registering driver hv_balloon
+[   71.734700] tkmnopc kernel: hv_vmbus: registering driver dxgkrnl
+[   71.734706] tkmnopc kernel: hv_utils: TimeSync IC version 4.0
+[   71.734885] tkmnopc kernel: sd 0:0:0:0: Attached scsi generic sg0 type 0
+[   71.734901] tkmnopc kernel: hv_balloon: Using Dynamic Memory protocol version 2.0
+[   71.735073] tkmnopc kernel: sd 0:0:0:0: [sda] 1480544 512-byte logical blocks: (758 MB/723 MiB)
+[   71.735287] tkmnopc kernel: sd 0:0:0:0: [sda] Write Protect is on
+[   71.735464] tkmnopc kernel: sd 0:0:0:0: [sda] Mode Sense: 0f 00 80 00
+[   71.735635] tkmnopc kernel: sd 0:0:0:0: [sda] Write cache: disabled, read cache: enabled, doesn't support DPO or FUA
+[   71.735808] tkmnopc kernel: sd 0:0:0:1: Attached scsi generic sg1 type 0
+[   71.735985] tkmnopc kernel: sd 0:0:0:1: [sdb] 199456 512-byte logical blocks: (102 MB/97.4 MiB)
+[   71.735992] tkmnopc kernel: Free page reporting enabled
+[   71.736266] tkmnopc kernel: sd 0:0:0:1: [sdb] Write Protect is on
+[   71.736278] tkmnopc kernel: hv_balloon: Cold memory discard hint enabled with order 5
+[   71.736451] tkmnopc kernel: sd 0:0:0:1: [sdb] Mode Sense: 0f 00 80 00
+[   71.736459] tkmnopc kernel: drop_monitor: Initializing network drop monitor service
+[   71.736629] tkmnopc kernel: sd 0:0:0:1: [sdb] Write cache: disabled, read cache: enabled, doesn't support DPO or FUA
+[   71.736637] tkmnopc kernel: NET: Registered PF_INET6 protocol family
+[   71.736647] tkmnopc kernel: Segment Routing with IPv6
+[   71.736654] tkmnopc kernel: In-situ OAM (IOAM) with IPv6
+[   71.736660] tkmnopc kernel: NET: Registered PF_PACKET protocol family
+[   71.736666] tkmnopc kernel: 9pnet: Installing 9P2000 support
+[   71.736672] tkmnopc kernel: NET: Registered PF_VSOCK protocol family
+[   71.736679] tkmnopc kernel: hv_vmbus: registering driver hv_sock
+[   71.736685] tkmnopc kernel: IPI shorthand broadcast: enabled
+[   71.736691] tkmnopc kernel: sched_clock: Marking stable (329256675, 601768)->(352599206, -22740763)
+[   71.736697] tkmnopc kernel: registered taskstats version 1
+[   71.736705] tkmnopc kernel: Loading compiled-in X.509 certificates
+[   71.736712] tkmnopc kernel: Demotion targets for Node 0: null
+[   71.736721] tkmnopc kernel: ima: No TPM chip found, activating TPM-bypass!
+[   71.736727] tkmnopc kernel: ima: Allocated hash algorithm: sha256
+[   71.736733] tkmnopc kernel: ima: No architecture policies found
+[   71.736739] tkmnopc kernel: RAS: Correctable Errors collector initialized.
+[   71.736745] tkmnopc kernel: clk: Disabling unused clocks
+[   71.736948] tkmnopc kernel: sd 0:0:0:0: [sda] Attached SCSI disk
+[   71.737145] tkmnopc kernel: sd 0:0:0:1: [sdb] Attached SCSI disk
+[   71.737159] tkmnopc kernel: Freeing unused kernel image (initmem) memory: 4120K
+[   71.737166] tkmnopc kernel: Write protecting the kernel read-only data: 34816k
+[   71.737172] tkmnopc kernel: Freeing unused kernel image (text/rodata gap) memory: 1684K
+[   71.737178] tkmnopc kernel: Freeing unused kernel image (rodata/data gap) memory: 1024K
+[   71.737184] tkmnopc kernel: Run /init as init process
+[   71.737190] tkmnopc kernel:   with arguments:
+[   71.737196] tkmnopc kernel:     /init
+[   71.737202] tkmnopc kernel:   with environment:
+[   71.737208] tkmnopc kernel:     HOME=/
+[   71.737216] tkmnopc kernel:     TERM=linux
+[   71.737222] tkmnopc kernel:     WSL_ROOT_INIT=1
+[   71.737228] tkmnopc kernel:     WSL_ENABLE_CRASH_DUMP=1
+[   71.737235] tkmnopc unknown: WSL (1 - ): WSL version 3.0.5.0
+[   71.737242] tkmnopc kernel: hv_vmbus: Unknown GUID: 6e382d18-3336-4f4b-acc4-2b7703d4df4a
+[   71.737414] tkmnopc kernel: hv_pci 8f2c0db3-e65b-4445-bb9e-17f1e786b0d1: PCI VMBus probing: Using version 0x10004
+[   71.737568] tkmnopc kernel: hv_pci 8f2c0db3-e65b-4445-bb9e-17f1e786b0d1: PCI host bridge to bus e65b:00
+[   71.737734] tkmnopc kernel: pci_bus e65b:00: No busn resource found for root bus, will use [bus 00-ff]
+[   71.737907] tkmnopc kernel: pci e65b:00:00.0: [1414:008e] type 00 class 0x030200 conventional PCI endpoint
+[   71.738069] tkmnopc kernel: pci_bus e65b:00: busn_res: [bus 00-ff] end is updated to 00
+[   71.738247] tkmnopc kernel: scsi 0:0:0:2: Direct-Access     Msft     Virtual Disk     1.0  PQ: 0 ANSI: 5
+[   71.738421] tkmnopc kernel: sd 0:0:0:2: Attached scsi generic sg2 type 0
+[   71.738590] tkmnopc kernel: sd 0:0:0:2: [sdc] 12582920 512-byte logical blocks: (6.44 GB/6.00 GiB)
+[   71.738760] tkmnopc kernel: sd 0:0:0:2: [sdc] 4096-byte physical blocks
+[   71.738942] tkmnopc kernel: sd 0:0:0:2: [sdc] Write Protect is off
+[   71.739143] tkmnopc kernel: sd 0:0:0:2: [sdc] Mode Sense: 0f 00 00 00
+[   71.739347] tkmnopc kernel: sd 0:0:0:2: [sdc] Write cache: enabled, read cache: enabled, doesn't support DPO or FUA
+[   71.739361] tkmnopc unknown: WSL (1 - mini_init): WSL user cgroup created with memory.max=18825998336 (totalram=18859552768, reserved=33554432)
+[   71.739368] tkmnopc unknown: WSL (1 - mini_init): WSL user cgroup cpu.max=1599000 100000 (nproc=16, reserved=1000us)
+[   71.739541] tkmnopc kernel: sd 0:0:0:2: [sdc] Attached SCSI disk
+[   71.739549] tkmnopc kernel: EXT4-fs (sda): mounted filesystem 00000000-0000-0000-0000-000000000000 ro without journal. Quota mode: none.
+[   71.739555] tkmnopc kernel: EXT4-fs (sdb): mounted filesystem 00000000-0000-0000-0000-000000000000 ro without journal. Quota mode: none.
+[   71.739561] tkmnopc kernel: tun: Universal TUN/TAP device driver, 1.6
+[   71.739567] tkmnopc kernel: Adding 6291456k swap on /dev/sdc.  Priority:-2 extents:1 across:6291456k 
+[   71.739574] tkmnopc kernel: bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[   71.739582] tkmnopc kernel: Bridge firewalling registered
+[   71.739741] tkmnopc kernel: hv_netvsc fc232fd7-4443-4791-a539-deef713ec4d4 loopback0: renamed from eth2
+[   71.739896] tkmnopc kernel: hv_pci 075afd97-794a-4076-888e-3dfb40bb7c56: PCI VMBus probing: Using version 0x10004
+[   71.740102] tkmnopc kernel: hv_pci 075afd97-794a-4076-888e-3dfb40bb7c56: PCI host bridge to bus 794a:00
+[   71.740284] tkmnopc kernel: pci_bus 794a:00: root bus resource [mem 0xc00000000-0xe00001fff window]
+[   71.740448] tkmnopc kernel: pci_bus 794a:00: No busn resource found for root bus, will use [bus 00-ff]
+[   71.740625] tkmnopc kernel: pci 794a:00:00.0: [1af4:105a] type 00 class 0x088000 conventional PCI endpoint
+[   71.740803] tkmnopc kernel: pci 794a:00:00.0: BAR 0 [mem 0xe00000000-0xe00000fff 64bit pref]
+[   71.740972] tkmnopc kernel: pci 794a:00:00.0: BAR 2 [mem 0xe00001000-0xe00001fff 64bit pref]
+[   71.741167] tkmnopc kernel: pci 794a:00:00.0: BAR 4 [mem 0xc00000000-0xdffffffff 64bit pref]
+[   71.741340] tkmnopc kernel: pci_bus 794a:00: busn_res: [bus 00-ff] end is updated to 00
+[   71.741530] tkmnopc kernel: pci 794a:00:00.0: BAR 4 [mem 0xc00000000-0xdffffffff 64bit pref]: assigned
+[   71.741712] tkmnopc kernel: pci 794a:00:00.0: BAR 0 [mem 0xe00000000-0xe00000fff 64bit pref]: assigned
+[   71.741890] tkmnopc kernel: pci 794a:00:00.0: BAR 2 [mem 0xe00001000-0xe00001fff 64bit pref]: assigned
+[   71.742067] tkmnopc kernel: virtio-pci 794a:00:00.0: enabling device (0000 -> 0002)
+[   71.742246] tkmnopc kernel: virtiofs virtio1: discovered new tag: wslg
+[   71.742418] tkmnopc kernel: virtiofs virtio1: Cache len: 0x200000000 @ 0xc00000000
+[   71.742594] tkmnopc kernel: scsi 0:0:0:3: Direct-Access     Msft     Virtual Disk     1.0  PQ: 0 ANSI: 5
+[   71.742767] tkmnopc kernel: sd 0:0:0:3: Attached scsi generic sg3 type 0
+[   71.742969] tkmnopc kernel: sd 0:0:0:3: [sdd] 2147483648 512-byte logical blocks: (1.10 TB/1.00 TiB)
+[   71.743188] tkmnopc kernel: sd 0:0:0:3: [sdd] 4096-byte physical blocks
+[   71.743389] tkmnopc kernel: sd 0:0:0:3: [sdd] Write Protect is off
+[   71.743567] tkmnopc kernel: sd 0:0:0:3: [sdd] Mode Sense: 0f 00 00 00
+[   71.743741] tkmnopc kernel: sd 0:0:0:3: [sdd] Write cache: enabled, read cache: enabled, doesn't support DPO or FUA
+[   71.743915] tkmnopc kernel: sd 0:0:0:3: [sdd] Attached SCSI disk
+[   71.743923] tkmnopc unknown: WSL (185) ERROR: CheckConnection: getaddrinfo() failed: -5
+[   71.743931] tkmnopc unknown: WSL (185) ERROR: CheckConnection: getaddrinfo() failed: -5
+[   71.743937] tkmnopc unknown: WSL (185) ERROR: CheckConnection: connect() failed: 101
+[   71.743943] tkmnopc kernel: EXT4-fs (sdd): mounted filesystem ea1d1d8a-a9aa-4f54-a3d7-96f79f2e7f96 r/w with ordered data mode. Quota mode: none.
+[   71.744168] tkmnopc kernel: misc dxg: dxgk: dxgkio_is_feature_enabled: Ioctl failed: -22
+[   71.744321] tkmnopc kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+[   71.744431] tkmnopc kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+[   71.744533] tkmnopc kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+[   71.744632] tkmnopc kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+[   71.744730] tkmnopc kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+[   71.744835] tkmnopc kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+[   71.744940] tkmnopc kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+[   71.745038] tkmnopc kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+[   71.745173] tkmnopc kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+[   71.745279] tkmnopc kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+[   71.745378] tkmnopc kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+[   71.745481] tkmnopc kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+[   71.745580] tkmnopc kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+[   71.745997] tkmnopc kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+[   71.746997] tkmnopc kernel: misc dxg: dxgk: dxgkio_reserve_gpu_va: Ioctl failed: -75
+[   71.747301] tkmnopc kernel: misc dxg: dxgk: dxgkio_reserve_gpu_va: Ioctl failed: -75
+[   71.747312] tkmnopc kernel: hv_balloon: Max. dynamic memory size: 18432 MB
+[   71.747320] tkmnopc unknown: WSL (2 - init-systemd(Ubuntu)) ERROR: WaitForBootProcess:3711: /sbin/init failed to start within 10000ms
+[   71.747327] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747334] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747340] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747346] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747352] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747358] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747364] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747373] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747379] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747385] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747391] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747397] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747403] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747409] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747415] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747421] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747427] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747433] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747439] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747449] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747455] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747461] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747467] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747473] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747479] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747484] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747490] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747496] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747502] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747508] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747514] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747521] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747527] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747533] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747539] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747545] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747551] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747557] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747563] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747569] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747575] tkmnopc unknown: Failed to connect to system scope bus via local transport: No such file or directory
+[   71.747582] tkmnopc unknown: WSL (2 - Interop) ERROR: CreateLoginSession:3017: Timed out waiting for user session for uid=1000
+[   71.747677] tkmnopc systemd-journald[329]: Collecting audit messages is disabled.
+[   71.747703] tkmnopc systemd-journald[329]: Journal started
+[   71.747720] tkmnopc systemd-journald[329]: Runtime Journal (/run/log/journal/f00319a0f78d4bd7903b7bb01e517d46) is 8M, max 899.2M, 891.2M free.
+[   71.754202] tkmnopc systemd[1]: Starting systemd-journal-flush.service - Flush Journal to Persistent Storage...
+[   71.780653] tkmnopc systemd-journald[329]: Time spent on flushing to /var/log/journal/f00319a0f78d4bd7903b7bb01e517d46 is 5.541ms for 512 entries.
+[   71.780653] tkmnopc systemd-journald[329]: System Journal (/var/log/journal/f00319a0f78d4bd7903b7bb01e517d46) is 199.9M, max 200M, 40K free.
+[   72.927228] tkmnopc systemd-sysctl[370]: Couldn't write '1' to 'kernel/apparmor_restrict_unprivileged_userns', ignoring: No such file or directory
+[   80.543025] tkmnopc systemd-journald[329]: Received client request to flush runtime journal.
+[   72.927240] tkmnopc systemd-sysctl[370]: Couldn't write '1' to 'kernel/apparmor_restrict_unprivileged_unconfined', ignoring: No such file or directory
+[   80.543121] tkmnopc kernel: kvm_amd: TSC scaling supported
+[   72.933838] tkmnopc systemd[1]: Finished systemd-sysctl.service - Apply Kernel Variables.
+[   80.543631] tkmnopc kernel: kvm_amd: Nested Virtualization enabled
+[   77.840784] tkmnopc systemd[1]: Finished systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+[   80.543774] tkmnopc kernel: kvm_amd: Nested Paging enabled
+[   77.842294] tkmnopc systemd[1]: systemd-sysusers.service - Create System Users skipped, no trigger condition checks were met.
+[   80.543859] tkmnopc kernel: kvm_amd: kvm_amd: Hyper-V enlightened NPT TLB flush enabled
+[   77.843774] tkmnopc systemd[1]: Starting systemd-resolved.service - Network Name Resolution...
+[   80.543967] tkmnopc kernel: kvm_amd: kvm_amd: Hyper-V Direct TLB Flush enabled
+[   77.844874] tkmnopc systemd[1]: Starting systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev...
+[   80.544148] tkmnopc qemu-kvm-init[432]: mknod: File exists (os error 17)
+[   77.871437] tkmnopc systemd[1]: Finished systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev.
+[   77.872596] tkmnopc systemd[1]: Reached target local-fs-pre.target - Preparation for Local File Systems.
+[   77.872816] tkmnopc systemd[1]: Reached target local-fs.target - Local File Systems.
+[   77.919923] tkmnopc systemd[1]: Listening on systemd-sysext.socket - System Extension Image Management.
+[   77.920242] tkmnopc systemd[1]: apparmor.service - Load AppArmor profiles skipped, unmet condition check ConditionSecurity=apparmor
+[   77.921115] tkmnopc systemd[1]: Starting console-setup.service - Set console font and keymap...
+[   77.922049] tkmnopc systemd[1]: Starting netplan-configure.service - Netplan Backend Configuration...
+[   77.922978] tkmnopc systemd[1]: Starting qemu-kvm.service - QEMU KVM preparation - module, ksm, hugepages...
+[   78.106193] tkmnopc systemd[1]: Starting systemd-binfmt.service - Set Up Additional Binary Formats...
+[   78.107973] tkmnopc systemd[1]: Starting systemd-udevd.service - Rule-based Manager for Device Events and Files...
+[   78.132949] tkmnopc systemd[1]: Finished console-setup.service - Set console font and keymap.
+[   78.411062] tkmnopc systemd-udevd[399]: Using default interface naming scheme 'v259'.
+[   78.520411] tkmnopc systemd[1]: Finished systemd-binfmt.service - Set Up Additional Binary Formats.
+[   78.543442] tkmnopc systemd-resolved[392]: Positive Trust Anchors:
+[   78.543449] tkmnopc systemd-resolved[392]: . IN DS 20326 8 2 e06d44b80b8f1d39a95c0b0d7c65d08458e880409bbc683457104237c7f8ec8d
+[   78.543452] tkmnopc systemd-resolved[392]: . IN DS 38696 8 2 683d2d0acb8c9b712a1948b27f741219298d0a450d612c483af444a4c0fb2b16
+[   78.543470] tkmnopc systemd-resolved[392]: Negative trust anchors: home.arpa 10.in-addr.arpa 16.172.in-addr.arpa 17.172.in-addr.arpa 18.172.in-addr.arpa 19.172.in-addr.arpa 20.172.in-addr.arpa 21.172.in-addr.arpa 22.172.in-addr.arpa 23.172.in-addr.arpa 24.172.in-addr.arpa 25.172.in-addr.arpa 26.172.in-addr.arpa 27.172.in-addr.arpa 28.172.in-addr.arpa 29.172.in-addr.arpa 30.172.in-addr.arpa 31.172.in-addr.arpa 170.0.0.192.in-addr.arpa 171.0.0.192.in-addr.arpa 168.192.in-addr.arpa d.f.ip6.arpa ipv4only.arpa resolver.arpa corp home internal intranet lan local private test
+[   79.937771] tkmnopc systemd-resolved[392]: Using system hostname 'tkmnopc'.
+[   79.946178] tkmnopc systemd[1]: Started systemd-resolved.service - Network Name Resolution.
+[   79.946477] tkmnopc systemd[1]: Reached target nss-lookup.target - Host and Network Name Lookups.
+[   80.543867] tkmnopc systemd[1]: Finished systemd-journal-flush.service - Flush Journal to Persistent Storage.
+[   80.547370] tkmnopc systemd[1]: Starting systemd-tmpfiles-setup.service - Create System Files and Directories...
+[   80.580445] tkmnopc systemd[1]: Finished qemu-kvm.service - QEMU KVM preparation - module, ksm, hugepages.
+[   85.130335] tkmnopc systemd[1]: Finished systemd-tmpfiles-setup.service - Create System Files and Directories.
+[   85.131676] tkmnopc systemd[1]: ldconfig.service - Rebuild Dynamic Linker Cache skipped, no trigger condition checks were met.
+[   85.131724] tkmnopc systemd[1]: systemd-firstboot.service - Initial Setup skipped, unmet condition check ConditionFirstBoot=yes
+[   85.131738] tkmnopc systemd[1]: first-boot-complete.target - First Boot Complete skipped, unmet condition check ConditionFirstBoot=yes
+[   85.131775] tkmnopc systemd[1]: systemd-journal-catalog-update.service - Rebuild Journal Catalog skipped, unmet condition check ConditionNeedsUpdate=/var
+[   85.131805] tkmnopc systemd[1]: systemd-machine-id-commit.service - Save Transient machine-id to Disk skipped, unmet condition check ConditionPathIsMountPoint=/etc/machine-id
+[   85.131836] tkmnopc systemd[1]: systemd-update-done.service - Update is Completed skipped, no trigger condition checks were met.
+[   85.132695] tkmnopc systemd[1]: Starting wslg.service - WSLg Remount Service...
+[   85.155348] tkmnopc systemd[1]: wslg.service: Deactivated successfully.
+[   85.155562] tkmnopc systemd[1]: Finished wslg.service - WSLg Remount Service.
+[   85.597553] tkmnopc systemd[1]: Started systemd-udevd.service - Rule-based Manager for Device Events and Files.
+[   85.598304] tkmnopc systemd[1]: Reached target sysinit.target - System Initialization.
+[   85.598715] tkmnopc systemd[1]: apport-autoreport.path - Process error reports when automatic reporting is enabled (file watch) skipped, unmet condition check ConditionPathExists=/var/lib/apport/autoreport
+[   85.598736] tkmnopc systemd[1]: apport-autoreport.timer - Process error reports when automatic reporting is enabled (timer based) skipped, unmet condition check ConditionPathExists=/var/lib/apport/autoreport
+[   86.017281] tkmnopc systemd[1]: Started apt-daily.timer - Daily apt download activities.
+[   86.017720] tkmnopc systemd[1]: Started apt-daily-upgrade.timer - Daily apt upgrade and clean activities.
+[   86.017964] tkmnopc systemd[1]: Started dpkg-db-backup.timer - Daily dpkg database backup timer.
+[   86.018283] tkmnopc systemd[1]: Started e2scrub_all.timer - Periodic ext4 Online Metadata Check for All Filesystems.
+[   86.018502] tkmnopc systemd[1]: fstrim.timer - Discard unused filesystem blocks once a week skipped, unmet condition check ConditionVirtualization=!container
+[   86.018571] tkmnopc systemd[1]: Started logrotate.timer - Daily rotation of log files.
+[   86.018839] tkmnopc systemd[1]: Started man-db.timer - Daily man-db regeneration.
+[   86.019070] tkmnopc systemd[1]: Started motd-news.timer - Message of the Day.
+[   86.019248] tkmnopc systemd[1]: Started systemd-tmpfiles-clean.timer - Daily Cleanup of Temporary Directories.
+[   86.019449] tkmnopc systemd[1]: ua-timer.timer - Ubuntu Pro Timer for running repeated jobs skipped, unmet condition check ConditionPathExists=/var/lib/ubuntu-advantage/private/machine-token.json
+[   86.019484] tkmnopc systemd[1]: Reached target boot-complete.target - Boot Completion Check.
+[   86.019658] tkmnopc systemd[1]: Reached target paths.target - Path Units.
+[   86.019831] tkmnopc systemd[1]: Reached target timers.target - Timer Units.
+[   86.088079] tkmnopc kernel: ACPI: AC: AC Adapter [AC1] (on-line)
+[   86.088151] tkmnopc kernel: ACPI: battery: Slot [BAT1] (battery present)
+[   86.228134] tkmnopc systemd[1]: Listening on apport-forward.socket - Unix socket for apport crash forwarding.
+[   86.229955] tkmnopc systemd[1]: Listening on dbus.socket - D-Bus System Message Bus Socket.
+[   86.255732] tkmnopc systemd[1]: Listening on epmd.socket - Erlang Port Mapper Daemon Activation Socket.
+[   86.636249] tkmnopc systemd[1]: Listening on nix-daemon.socket - Nix Daemon Socket.
+[   86.901682] tkmnopc systemd[1]: Listening on polkit-agent-helper.socket - Authorization Manager Agent Helper.
+[   86.903755] tkmnopc systemd[1]: Listening on sshd-unix-local.socket - OpenSSH Server Socket (systemd-ssh-generator, AF_UNIX Local).
+[   86.905129] tkmnopc systemd[1]: Listening on systemd-hostnamed.socket - Hostname Service Socket.
+[   86.906627] tkmnopc systemd[1]: Listening on systemd-logind-varlink.socket - User Login Management Varlink Socket.
+[   86.906961] tkmnopc systemd[1]: Reached target sockets.target - Socket Units.
+[   86.907245] tkmnopc systemd[1]: systemd-pcrphase-sysinit.service - TPM PCR Barrier (Initialization) skipped, unmet condition check ConditionSecurity=measured-uki
+[   86.907284] tkmnopc systemd[1]: Reached target basic.target - Basic System.
+[   86.907636] tkmnopc systemd[1]: System is tainted: unmerged-bin
+[   86.907679] tkmnopc systemd[1]: apport.service - automatic crash report generation skipped, unmet condition check ConditionVirtualization=!container
+[   87.761424] tkmnopc systemd[1]: Starting chrony.service - chrony, an NTP client/server...
+[   87.776438] tkmnopc systemd[1]: Started cron.service - Regular background program processing daemon.
+[   87.777823] tkmnopc systemd[1]: Starting dbus.service - D-Bus System Message Bus...
+[   87.778942] tkmnopc systemd[1]: Started dmesg.service - Save initial kernel messages after boot.
+[   87.798015] tkmnopc (cron)[516]: cron.service: Referenced but unset environment variable evaluates to an empty string: EXTRA_OPTS
+[   87.958222] tkmnopc cron[516]: (CRON) INFO (pidfile fd = 3)
+[   89.000445] tkmnopc cron[516]: (CRON) INFO (Running @reboot jobs)
+[   89.014933] tkmnopc systemd[1]: Starting e2scrub_reap.service - Remove Stale Online ext4 Metadata Check Snapshots...
+[   89.016661] tkmnopc systemd[1]: Started epmd.service - Erlang Port Mapper Daemon.
+[   89.016994] tkmnopc systemd[1]: getty-static.service - getty on tty2-tty6 if dbus and logind are not available skipped, unmet condition check ConditionPathExists=!/usr/bin/dbus-daemon
+[   89.110935] tkmnopc systemd[1]: grub2-common.service - Record successful boot for GRUB skipped, unmet condition check ConditionPathExists=/boot/grub/grub.cfg
+[   89.111006] tkmnopc systemd[1]: grub-initrd-fallback.service - GRUB failed boot detection skipped, unmet condition check ConditionPathExists=/boot/grub/grub.cfg
+[   89.687041] tkmnopc systemd[1]: Starting networkd-dispatcher.service - Dispatcher daemon for systemd-networkd...
+[   89.688696] tkmnopc systemd[1]: Starting rsyslog.service - System Logging Service...
+[   89.689012] tkmnopc systemd[1]: sshd-keygen.service - Generate sshd host keys on first boot skipped, unmet condition check ConditionFirstBoot=yes
+[   91.059656] tkmnopc systemd[1]: Starting ssh.service - OpenBSD Secure Shell server...
+[   91.076625] tkmnopc systemd[1]: Starting systemd-logind.service - User Login Management...
+[   91.077163] tkmnopc systemd[1]: systemd-pcrphase.service - TPM PCR Barrier (User) skipped, unmet condition check ConditionSecurity=measured-uki
+[   91.078656] tkmnopc systemd[1]: Starting systemd-user-sessions.service - Permit User Sessions...
+[   91.078944] tkmnopc systemd[1]: ua-reboot-cmds.service - Ubuntu Pro reboot cmds skipped, unmet condition check ConditionPathExists=/var/lib/ubuntu-advantage/private/machine-token.json
+[   91.078993] tkmnopc systemd[1]: ubuntu-advantage.service - Ubuntu Pro Background Auto Attach skipped, no trigger condition checks were met.
+[   91.079799] tkmnopc systemd[1]: Starting wsl-mnt-guard.service - WSL Cross-Distribution Mount Guard...
+[   91.081590] tkmnopc systemd[1]: e2scrub_reap.service: Deactivated successfully.
+[   91.081799] tkmnopc systemd[1]: Finished e2scrub_reap.service - Remove Stale Online ext4 Metadata Check Snapshots.
+[   91.091130] tkmnopc systemd[1]: Finished netplan-configure.service - Netplan Backend Configuration.
+[   91.314295] tkmnopc systemd[1]: Finished systemd-user-sessions.service - Permit User Sessions.
+[   91.315650] tkmnopc systemd[1]: Starting setvtrgb.service - Set console scheme...
+[   91.876411] tkmnopc systemd[1]: Finished wsl-mnt-guard.service - WSL Cross-Distribution Mount Guard.
+[   91.960495] tkmnopc systemd-logind[526]: New seat seat0.
+[   92.098870] tkmnopc chronyd-starter.sh[515]: Warning: Running in a container, likely impossible and unintended to sync system clock
+[   92.098870] tkmnopc chronyd-starter.sh[515]: Adding -x as fallback disabling control of the system clock, see /usr/share/doc/chrony/README.container to override this behavior
+[   92.210855] tkmnopc sshd[584]: Server listening on 0.0.0.0 port 2222.
+[   92.212578] tkmnopc sshd[584]: Server listening on :: port 2222.
+[   92.212737] tkmnopc systemd[1]: Started ssh.service - OpenBSD Secure Shell server.
+[   92.237014] tkmnopc systemd[1]: Finished setvtrgb.service - Set console scheme.
+[   92.238062] tkmnopc systemd[1]: Created slice system-getty.slice - Slice /system/getty.
+[   92.239145] tkmnopc systemd[1]: Started getty@tty1.service - Getty on tty1.
+[   92.239398] tkmnopc systemd[1]: Reached target getty.target - Login Prompts.
+[   94.105761] tkmnopc rsyslogd[539]: imuxsock: Acquired UNIX socket '/run/systemd/journal/syslog' (fd 3) from systemd.  [v8.2512.0]
+[   94.105806] tkmnopc rsyslogd[539]: rsyslogd's groupid changed to 101
+[   94.105832] tkmnopc systemd[1]: Started rsyslog.service - System Logging Service.
+[   94.105810] tkmnopc rsyslogd[539]: rsyslogd's userid changed to 100
+[   94.105813] tkmnopc rsyslogd[539]: [origin software="rsyslogd" swVersion="8.2512.0" x-pid="539" x-info="https://www.rsyslog.com"] start
+[   94.429276] tkmnopc chronyd[583]: chronyd version 4.8 starting (+CMDMON +REFCLOCK +RTC +PRIVDROP +SCFILTER +SIGND +NTS +SECHASH +IPV6 -DEBUG)
+[   94.659846] tkmnopc chronyd[583]: Disabled control of system clock
+[   94.662757] tkmnopc chronyd[583]: Loaded 0 symmetric keys
+[   94.860816] tkmnopc chronyd[583]: Using leap second list /usr/share/zoneinfo/leap-seconds.list
+[   95.444963] tkmnopc systemd[1]: Started dbus.service - D-Bus System Message Bus.
+[   95.447930] tkmnopc dbus-daemon[517]: [system] Successfully activated service 'org.freedesktop.systemd1'
+[   95.542948] tkmnopc chronyd[583]: Frequency 44.451 +/- 8.056 ppm read from /var/lib/chrony/chrony.drift
+[   95.544749] tkmnopc chronyd[583]: Loaded seccomp filter (level 1)
+[   95.726611] tkmnopc chronyd[583]: Added pool 1.ntp.ubuntu.com
+[   95.726706] tkmnopc chronyd[583]: Added pool 2.ntp.ubuntu.com
+[   95.726730] tkmnopc chronyd[583]: Added pool 3.ntp.ubuntu.com
+[   95.726757] tkmnopc chronyd[583]: Added pool 4.ntp.ubuntu.com
+[   95.726781] tkmnopc chronyd[583]: Added pool ntp-bootstrap.ubuntu.com
+[   95.733314] tkmnopc systemd[1]: Started chrony.service - chrony, an NTP client/server.
+[   96.045776] tkmnopc systemd[1]: Created slice user-1000.slice - User Slice of UID 1000.
+[   96.054641] tkmnopc systemd[1]: Started systemd-logind.service - User Login Management.
+[   96.056715] tkmnopc systemd[1]: Started unattended-upgrades.service - Unattended Upgrades Shutdown.
+[   96.057840] tkmnopc systemd[1]: Starting user-runtime-dir@1000.service - User Runtime Directory /run/user/1000...
+[   96.748033] tkmnopc systemd[1]: Finished user-runtime-dir@1000.service - User Runtime Directory /run/user/1000.
+[   96.749759] tkmnopc systemd[1]: Starting user@1000.service - User Manager for UID 1000...
+[   97.283702] tkmnopc (systemd)[617]: pam_unix(systemd-user:session): session opened for user takomi(uid=1000) by takomi(uid=0)
+[   97.284944] tkmnopc systemd-logind[526]: New session 'c1' of user 'takomi' with class 'manager' and type 'unspecified'.
+[  101.591101] tkmnopc systemd[617]: Queued start job for default target default.target.
+[  101.609193] tkmnopc systemd[617]: Created slice app.slice - User Application Slice.
+[  101.609216] tkmnopc systemd[617]: Started launchpadlib-cache-clean.timer - Clean up old files in the Launchpadlib cache.
+[  101.609227] tkmnopc systemd[617]: Started ubuntu-insights-collect.timer - "Run Ubuntu-Insights collect 5 mins after boot and every month relative to the activation time".
+[  101.609235] tkmnopc systemd[617]: Started ubuntu-insights-upload.timer - "Run Ubuntu-Insights upload 8 mins after boot and every week relative to the activation time".
+[  101.609247] tkmnopc systemd[617]: Reached target paths.target - Paths.
+[  101.609305] tkmnopc systemd[617]: Reached target timers.target - Timers.
+[  101.611113] tkmnopc systemd[617]: Starting dbus.socket - D-Bus User Message Bus Socket...
+[  101.612176] tkmnopc systemd[617]: Listening on dirmngr.socket - GnuPG network certificate management daemon.
+[  101.613223] tkmnopc systemd[617]: Listening on gpg-agent-browser.socket - GnuPG cryptographic agent and passphrase cache (access for web browsers).
+[  101.614129] tkmnopc systemd[617]: Listening on gpg-agent-extra.socket - GnuPG cryptographic agent and passphrase cache (restricted).
+[  101.615695] tkmnopc systemd[617]: Starting gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation)...
+[  101.617441] tkmnopc systemd[617]: Starting gpg-agent.socket - GnuPG cryptographic agent and passphrase cache...
+[  101.618577] tkmnopc systemd[617]: Listening on keyboxd.socket - GnuPG public key management service.
+[  101.619477] tkmnopc systemd[617]: Listening on pk-debconf-helper.socket - debconf communication socket.
+[  101.620418] tkmnopc systemd[617]: Listening on snapd.session-agent.socket - REST API socket for snapd user session agent.
+[  101.621941] tkmnopc systemd[617]: Starting ssh-agent.socket - OpenSSH Agent socket...
+[  101.776614] tkmnopc systemd[617]: Listening on systemd-ask-password.socket - Query the User Interactively for a Password.
+[  101.777429] tkmnopc systemd[617]: Starting wslg-session.service - WSLg user service...
+[  101.782607] tkmnopc systemd[617]: Listening on dbus.socket - D-Bus User Message Bus Socket.
+[  101.782736] tkmnopc systemd[617]: Listening on gpg-agent.socket - GnuPG cryptographic agent and passphrase cache.
+[  101.782813] tkmnopc systemd[617]: Listening on ssh-agent.socket - OpenSSH Agent socket.
+[  101.814241] tkmnopc systemd[617]: Finished wslg-session.service - WSLg user service.
+[  103.183887] tkmnopc systemd[617]: Listening on gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation).
+[  103.184080] tkmnopc systemd[617]: Reached target sockets.target - Sockets.
+[  103.184141] tkmnopc systemd[617]: Reached target basic.target - Basic System.
+[  103.184188] tkmnopc systemd[617]: Reached target default.target - Main User Target.
+[  103.184213] tkmnopc systemd[617]: Startup finished in 5.894s.
+[  103.184542] tkmnopc systemd[1]: Started user@1000.service - User Manager for UID 1000.
+[  103.382157] tkmnopc chronyd[583]: Selected source 91.189.91.113 (4.ntp.ubuntu.com)
+[  105.545007] tkmnopc networkd-dispatcher[521]: No valid path found for iwconfig
+[  105.545503] tkmnopc networkd-dispatcher[521]: No valid path found for iw
+[  106.464902] tkmnopc unattended-upgrade-shutdown[614]: /usr/share/unattended-upgrades/unattended-upgrade-shutdown:250: PyGIDeprecationWarning: GLib.unix_signal_add is deprecated; use GLibUnix.signal_add instead
+[  106.464902] tkmnopc unattended-upgrade-shutdown[614]:   GLib.unix_signal_add(GLib.PRIORITY_DEFAULT, sig,
+[  106.497364] tkmnopc systemd[1]: Started networkd-dispatcher.service - Dispatcher daemon for systemd-networkd.
+[  106.497840] tkmnopc systemd[1]: Reached target multi-user.target - Multi-User System.
+[  106.498159] tkmnopc systemd[1]: Reached target graphical.target - Graphical Interface.
+[  106.498722] tkmnopc systemd[1]: Startup finished in 56.893s.
+[  106.516699] tkmnopc systemd[1]: dmesg.service: Deactivated successfully.
+[  114.635207] tkmnopc systemd-logind[526]: The system will power off now!
+[  114.852353] tkmnopc systemd-logind[526]: System is powering down.
+[  114.853162] tkmnopc systemd[1]: unattended-upgrades.service: Deactivated successfully.
+[  114.857704] tkmnopc systemd[1]: Removed slice system-modprobe.slice - Slice /system/modprobe.
+[  114.858188] tkmnopc systemd[1]: Stopped target boot-complete.target - Boot Completion Check.
+[  114.858462] tkmnopc systemd[1]: Stopped target graphical.target - Graphical Interface.
+[  114.858749] tkmnopc systemd[1]: Stopped target multi-user.target - Multi-User System.
+[  114.859012] tkmnopc systemd[1]: Stopped target getty.target - Login Prompts.
+[  114.859294] tkmnopc systemd[1]: Stopped target nss-lookup.target - Host and Network Name Lookups.
+[  114.859600] tkmnopc systemd[1]: Stopped target timers.target - Timer Units.
+[  114.859862] tkmnopc systemd[1]: apt-daily-upgrade.timer: Deactivated successfully.
+[  114.859937] tkmnopc systemd[1]: Stopped apt-daily-upgrade.timer - Daily apt upgrade and clean activities.
+[  114.860273] tkmnopc systemd[1]: apt-daily.timer: Deactivated successfully.
+[  114.860319] tkmnopc systemd[1]: Stopped apt-daily.timer - Daily apt download activities.
+[  114.860579] tkmnopc systemd[1]: dpkg-db-backup.timer: Deactivated successfully.
+[  114.860624] tkmnopc systemd[1]: Stopped dpkg-db-backup.timer - Daily dpkg database backup timer.
+[  114.860870] tkmnopc systemd[1]: e2scrub_all.timer: Deactivated successfully.
+[  114.860914] tkmnopc systemd[1]: Stopped e2scrub_all.timer - Periodic ext4 Online Metadata Check for All Filesystems.
+[  114.861147] tkmnopc systemd[1]: logrotate.timer: Deactivated successfully.
+[  114.861190] tkmnopc systemd[1]: Stopped logrotate.timer - Daily rotation of log files.
+[  114.861407] tkmnopc systemd[1]: man-db.timer: Deactivated successfully.
+[  114.861453] tkmnopc systemd[1]: Stopped man-db.timer - Daily man-db regeneration.
+[  114.861653] tkmnopc systemd[1]: motd-news.timer: Deactivated successfully.
+[  114.861697] tkmnopc systemd[1]: Stopped motd-news.timer - Message of the Day.
+[  114.861891] tkmnopc systemd[1]: systemd-tmpfiles-clean.timer: Deactivated successfully.
+[  114.861936] tkmnopc systemd[1]: Stopped systemd-tmpfiles-clean.timer - Daily Cleanup of Temporary Directories.
+[  114.862488] tkmnopc chronyd[583]: chronyd exiting
+[  114.862513] tkmnopc systemd[1]: Stopping chrony.service - chrony, an NTP client/server...
+[  114.862817] tkmnopc systemd[1]: Stopping cron.service - Regular background program processing daemon...
+[  114.863126] tkmnopc systemd[1]: Stopping epmd.service - Erlang Port Mapper Daemon...
+[  114.863515] tkmnopc systemd[1]: Stopping getty@tty1.service - Getty on tty1...
+[  114.863752] tkmnopc systemd[1]: netplan-configure.service: Deactivated successfully.
+[  114.863896] tkmnopc systemd[1]: Stopped netplan-configure.service - Netplan Backend Configuration.
+[  114.864480] tkmnopc systemd[1]: Stopping networkd-dispatcher.service - Dispatcher daemon for systemd-networkd...
+[  114.864691] tkmnopc systemd[1]: qemu-kvm.service: Deactivated successfully.
+[  114.864797] tkmnopc systemd[1]: Stopped qemu-kvm.service - QEMU KVM preparation - module, ksm, hugepages.
+[  114.865235] tkmnopc systemd[1]: Stopping rsyslog.service - System Logging Service...
+[  114.865591] tkmnopc sshd[584]: Received signal 15; terminating.
+[  114.865601] tkmnopc systemd[1]: Stopping ssh.service - OpenBSD Secure Shell server...
+[  114.865809] tkmnopc rsyslogd[539]: [origin software="rsyslogd" swVersion="8.2512.0" x-pid="539" x-info="https://www.rsyslog.com"] exiting on signal 15.
+[  114.865815] tkmnopc systemd[1]: systemd-udev-load-credentials.service: Deactivated successfully.
+[  114.865904] tkmnopc systemd[1]: Stopped systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[  114.866326] tkmnopc systemd[1]: Stopping user@1000.service - User Manager for UID 1000...
+[  114.867336] tkmnopc systemd[1]: Stopping wsl-mnt-guard.service - WSL Cross-Distribution Mount Guard...
+[  114.868821] tkmnopc systemd[1]: chrony.service: Deactivated successfully.
+[  114.869134] tkmnopc systemd[1]: Stopped chrony.service - chrony, an NTP client/server.
+[  114.870900] tkmnopc systemd[1]: cron.service: Deactivated successfully.
+[  114.888454] tkmnopc systemd[1]: Stopped cron.service - Regular background program processing daemon.
+[  114.889220] tkmnopc systemd[1]: epmd.service: Deactivated successfully.
+[  114.889431] tkmnopc systemd[1]: Stopped epmd.service - Erlang Port Mapper Daemon.
+[  114.890049] tkmnopc systemd[1]: networkd-dispatcher.service: Deactivated successfully.
+[  114.890239] tkmnopc systemd[1]: Stopped networkd-dispatcher.service - Dispatcher daemon for systemd-networkd.
+[  114.890783] tkmnopc systemd[1]: rsyslog.service: Deactivated successfully.
+[  114.890998] tkmnopc systemd[1]: Stopped rsyslog.service - System Logging Service.
+[  114.891514] tkmnopc systemd[1]: ssh.service: Deactivated successfully.
+[  114.891726] tkmnopc systemd[1]: Stopped ssh.service - OpenBSD Secure Shell server.
+[  114.892400] tkmnopc systemd[1]: getty@tty1.service: Deactivated successfully.
+[  114.892596] tkmnopc systemd[1]: Stopped getty@tty1.service - Getty on tty1.
+[  114.894489] tkmnopc systemd[1]: wsl-mnt-guard.service: Deactivated successfully.
+[  114.894710] tkmnopc systemd[1]: Stopped wsl-mnt-guard.service - WSL Cross-Distribution Mount Guard.
+[  114.898291] tkmnopc systemd[1]: Removed slice system-getty.slice - Slice /system/getty.
+[  115.099395] tkmnopc systemd[617]: Activating special unit exit.target...
+[  115.100477] tkmnopc systemd[617]: Stopped target default.target - Main User Target.
+[  115.100547] tkmnopc systemd[617]: Stopped target basic.target - Basic System.
+[  115.100571] tkmnopc systemd[617]: Stopped target paths.target - Paths.
+[  115.100608] tkmnopc systemd[617]: Stopped target sockets.target - Sockets.
+[  115.100634] tkmnopc systemd[617]: Stopped target timers.target - Timers.
+[  115.100653] tkmnopc systemd[617]: Stopped launchpadlib-cache-clean.timer - Clean up old files in the Launchpadlib cache.
+[  115.100661] tkmnopc systemd[617]: Stopped ubuntu-insights-collect.timer - "Run Ubuntu-Insights collect 5 mins after boot and every month relative to the activation time".
+[  115.100668] tkmnopc systemd[617]: Stopped ubuntu-insights-upload.timer - "Run Ubuntu-Insights upload 8 mins after boot and every week relative to the activation time".
+[  115.100947] tkmnopc systemd[617]: Closed dbus.socket - D-Bus User Message Bus Socket.
+[  115.101025] tkmnopc systemd[617]: Closed dirmngr.socket - GnuPG network certificate management daemon.
+[  115.101059] tkmnopc systemd[617]: Closed gpg-agent-browser.socket - GnuPG cryptographic agent and passphrase cache (access for web browsers).
+[  115.101089] tkmnopc systemd[617]: Closed gpg-agent-extra.socket - GnuPG cryptographic agent and passphrase cache (restricted).
+[  115.101439] tkmnopc systemd[617]: Stopping gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation)...
+[  115.101821] tkmnopc systemd[617]: Stopping gpg-agent.socket - GnuPG cryptographic agent and passphrase cache...
+[  115.101879] tkmnopc systemd[617]: Closed keyboxd.socket - GnuPG public key management service.
+[  115.101918] tkmnopc systemd[617]: Closed pk-debconf-helper.socket - debconf communication socket.
+[  115.101948] tkmnopc systemd[617]: Closed snapd.session-agent.socket - REST API socket for snapd user session agent.
+[  115.102305] tkmnopc systemd[617]: Stopping ssh-agent.socket - OpenSSH Agent socket...
+[  115.102336] tkmnopc systemd[617]: Closed systemd-ask-password.socket - Query the User Interactively for a Password.
+[  115.135211] tkmnopc systemd[617]: Closed gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation).
+[  115.136324] tkmnopc systemd[617]: Closed gpg-agent.socket - GnuPG cryptographic agent and passphrase cache.
+[  115.136711] tkmnopc systemd[617]: Closed ssh-agent.socket - OpenSSH Agent socket.
+[  115.138390] tkmnopc systemd[617]: Removed slice app.slice - User Application Slice.
+[  115.138428] tkmnopc systemd[617]: Reached target shutdown.target - Shutdown.
+[  115.138510] tkmnopc systemd[617]: Finished systemd-exit.service - Exit the Session.
+[  115.138531] tkmnopc systemd[617]: Reached target exit.target - Exit the Session.
+[  115.149293] tkmnopc (sd-pam)[626]: pam_unix(systemd-user:session): session closed for user takomi
+[  115.150184] tkmnopc systemd[1]: user@1000.service: Deactivated successfully.
+[  115.150547] tkmnopc systemd[1]: Stopped user@1000.service - User Manager for UID 1000.
+[  115.284960] tkmnopc systemd-logind[526]: Removed session c1.
+[  115.286589] tkmnopc systemd[1]: Stopping systemd-user-sessions.service - Permit User Sessions...
+[  115.287698] tkmnopc systemd[1]: Stopping user-runtime-dir@1000.service - User Runtime Directory /run/user/1000...
+[  115.310146] tkmnopc systemd[1]: mnt-wslg-run-user-1000.mount: Deactivated successfully.
+[  115.310201] tkmnopc systemd[1]: Unmounted mnt-wslg-run-user-1000.mount - /mnt/wslg/run/user/1000.
+[  115.310586] tkmnopc systemd[1]: run-user-1000.mount: Deactivated successfully.
+[  115.310626] tkmnopc systemd[1]: Unmounted run-user-1000.mount - /run/user/1000.
+[  115.311504] tkmnopc systemd[1]: systemd-user-sessions.service: Deactivated successfully.
+[  115.311711] tkmnopc systemd[1]: Stopped systemd-user-sessions.service - Permit User Sessions.
+[  115.312279] tkmnopc systemd[1]: user-runtime-dir@1000.service: Deactivated successfully.
+[  115.312495] tkmnopc systemd[1]: Stopped user-runtime-dir@1000.service - User Runtime Directory /run/user/1000.
+[  115.314223] tkmnopc systemd[1]: Removed slice user-1000.slice - User Slice of UID 1000.
+[  115.314566] tkmnopc systemd[1]: Stopped target remote-fs.target - Remote File Systems.
+[  115.314948] tkmnopc systemd[1]: Stopping systemd-logind.service - User Login Management...
+[  115.349805] tkmnopc systemd[1]: systemd-logind.service: Deactivated successfully.
+[  115.350060] tkmnopc systemd[1]: Stopped systemd-logind.service - User Login Management.
+[  115.351287] tkmnopc systemd[1]: Stopped target basic.target - Basic System.
+[  115.351498] tkmnopc systemd[1]: Stopped target paths.target - Path Units.
+[  115.351661] tkmnopc systemd[1]: Stopped target slices.target - Slice Units.
+[  115.351991] tkmnopc systemd[1]: Removed slice user.slice - User and Session Slice.
+[  115.352384] tkmnopc systemd[1]: Stopped target sockets.target - Socket Units.
+[  115.352654] tkmnopc systemd[1]: apport-forward.socket: Deactivated successfully.
+[  115.352737] tkmnopc systemd[1]: Closed apport-forward.socket - Unix socket for apport crash forwarding.
+[  115.352997] tkmnopc systemd[1]: epmd.socket: Deactivated successfully.
+[  115.353258] tkmnopc systemd[1]: Closed epmd.socket - Erlang Port Mapper Daemon Activation Socket.
+[  115.353516] tkmnopc systemd[1]: nix-daemon.socket: Deactivated successfully.
+[  115.353571] tkmnopc systemd[1]: Closed nix-daemon.socket - Nix Daemon Socket.
+[  115.353794] tkmnopc systemd[1]: polkit-agent-helper.socket: Deactivated successfully.
+[  115.353849] tkmnopc systemd[1]: Closed polkit-agent-helper.socket - Authorization Manager Agent Helper.
+[  115.354036] tkmnopc systemd[1]: sshd-unix-local.socket: Deactivated successfully.
+[  115.354084] tkmnopc systemd[1]: Closed sshd-unix-local.socket - OpenSSH Server Socket (systemd-ssh-generator, AF_UNIX Local).
+[  115.354262] tkmnopc systemd[1]: syslog.socket: Deactivated successfully.
+[  115.354335] tkmnopc systemd[1]: Closed syslog.socket - Syslog Socket.
+[  115.354541] tkmnopc systemd[1]: systemd-hostnamed.socket: Deactivated successfully.
+[  115.354588] tkmnopc systemd[1]: Closed systemd-hostnamed.socket - Hostname Service Socket.
+[  115.354761] tkmnopc systemd[1]: systemd-logind-varlink.socket: Deactivated successfully.
+[  115.354809] tkmnopc systemd[1]: Closed systemd-logind-varlink.socket - User Login Management Varlink Socket.
+[  115.355037] tkmnopc systemd[1]: Stopped target sysinit.target - System Initialization.
+[  115.355217] tkmnopc systemd[1]: Stopped target cryptsetup.target - Local Encrypted Volumes.
+[  115.355423] tkmnopc systemd[1]: systemd-ask-password-console.path: Deactivated successfully.
+[  115.355945] tkmnopc systemd[1]: Stopped systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+[  115.356296] tkmnopc systemd[1]: systemd-ask-password-wall.path: Deactivated successfully.
+[  115.356666] tkmnopc systemd[1]: Stopped systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[  115.356959] tkmnopc systemd[1]: Stopped target imports.target - Image Downloads.
+[  115.357184] tkmnopc systemd[1]: Stopped target integritysetup.target - Local Integrity Protected Volumes.
+[  115.357373] tkmnopc systemd[1]: Stopped target veritysetup.target - Local Verity Protected Volumes.
+[  115.357552] tkmnopc systemd[1]: systemd-mute-console.socket: Deactivated successfully.
+[  115.357633] tkmnopc systemd[1]: Closed systemd-mute-console.socket - Console Output Muting Service Socket.
+[  115.358748] tkmnopc systemd[1]: Stopping systemd-binfmt.service - Set Up Additional Binary Formats...
+[  115.359084] tkmnopc systemd[1]: Stopping systemd-resolved.service - Network Name Resolution...
+[  115.359307] tkmnopc systemd[1]: systemd-tmpfiles-setup.service: Deactivated successfully.
+[  115.359375] tkmnopc systemd[1]: Stopped systemd-tmpfiles-setup.service - Create System Files and Directories.
+[  115.363858] tkmnopc systemd[1]: systemd-binfmt.service: Deactivated successfully.
+[  115.364155] tkmnopc systemd[1]: Stopped systemd-binfmt.service - Set Up Additional Binary Formats.
+[  115.364738] tkmnopc systemd[1]: Stopped target local-fs.target - Local File Systems.
+[  115.367060] tkmnopc systemd[1]: Unmounting init.mount - /init...
+[  115.368209] tkmnopc systemd[1]: Unmounting mnt-c.mount - /mnt/c...
+[  115.369296] tkmnopc systemd[1]: Unmounting mnt-s.mount - /mnt/s...
+[  115.370280] tkmnopc systemd[1]: Unmounting mnt-wsl.mount - /mnt/wsl...
+[  115.371204] tkmnopc systemd[1]: Unmounting mnt-wslg-distro.mount - /mnt/wslg/distro...
+[  115.372315] tkmnopc systemd[1]: Unmounting mnt-wslg-doc.mount - /mnt/wslg/doc...
+[  115.373231] tkmnopc systemd[1]: Unmounting mnt-wslg-versions.txt.mount - /mnt/wslg/versions.txt...
+[  115.374176] tkmnopc systemd[1]: Unmounting run-lock.mount - /run/lock...
+[  115.375266] tkmnopc systemd[1]: Unmounting run-shm.mount - /run/shm...
+[  115.376145] tkmnopc systemd[1]: Unmounting run-user.mount - /run/user...
+[  115.376986] tkmnopc systemd[1]: Unmounting tmp-.X11\x2dunix.mount - /tmp/.X11-unix...
+[  115.377793] tkmnopc systemd[1]: Unmounting usr-lib-modules-6.18.58.1\x2dmicrosoft\x2dstandard\x2dWSL2.mount - /usr/lib/modules/6.18.58.1-microsoft-standard-WSL2...
+[  115.378679] tkmnopc systemd[1]: Unmounting usr-lib-wsl-drivers.mount - /usr/lib/wsl/drivers...
+[  115.379525] tkmnopc systemd[1]: Unmounting usr-lib-wsl-lib.mount - /usr/lib/wsl/lib...
+[  115.380811] tkmnopc systemd[1]: Unmounting usr-src-linux\x2dheaders\x2d6.18.58.1\x2dmicrosoft\x2dstandard\x2dWSL2.mount - /usr/src/linux-headers-6.18.58.1-microsoft-standard-WSL2...
+[  115.394282] tkmnopc systemd[1]: systemd-resolved.service: Deactivated successfully.
+[  115.394729] tkmnopc systemd[1]: Stopped systemd-resolved.service - Network Name Resolution.
+[  115.396593] tkmnopc systemd[1]: systemd-resolved-monitor.socket: Deactivated successfully.
+[  115.396646] tkmnopc systemd[1]: Closed systemd-resolved-monitor.socket - Resolve Monitor Varlink Socket.
+[  115.396846] tkmnopc systemd[1]: systemd-resolved-varlink.socket: Deactivated successfully.
+[  115.396892] tkmnopc systemd[1]: Closed systemd-resolved-varlink.socket - Resolve Service Varlink Socket.
+[  115.397090] tkmnopc systemd[1]: systemd-sysctl.service: Deactivated successfully.
+[  115.397134] tkmnopc systemd[1]: Stopped systemd-sysctl.service - Apply Kernel Variables.
+[  115.397311] tkmnopc systemd[1]: systemd-modules-load.service: Deactivated successfully.
+[  115.397358] tkmnopc systemd[1]: Stopped systemd-modules-load.service - Load Kernel Modules.
+[  115.489027] tkmnopc umount[731]: umount: /init: target is busy.
+[  115.490072] tkmnopc systemd[1]: init.mount: Mount process exited, code=exited, status=32/n/a
+[  115.490123] tkmnopc systemd[1]: Failed unmounting init.mount - /init.
+[  115.490493] tkmnopc systemd[1]: mnt-c.mount: Deactivated successfully.
+[  115.490723] tkmnopc systemd[1]: Unmounted mnt-c.mount - /mnt/c.
+[  115.491032] tkmnopc systemd[1]: mnt-s.mount: Deactivated successfully.
+[  115.491243] tkmnopc systemd[1]: Unmounted mnt-s.mount - /mnt/s.
+[  115.491540] tkmnopc systemd[1]: mnt-wsl.mount: Deactivated successfully.
+[  115.491736] tkmnopc systemd[1]: Unmounted mnt-wsl.mount - /mnt/wsl.
+[  115.492169] tkmnopc systemd[1]: mnt-wslg-distro.mount: Deactivated successfully.
+[  115.492361] tkmnopc systemd[1]: Unmounted mnt-wslg-distro.mount - /mnt/wslg/distro.
+[  115.492683] tkmnopc systemd[1]: mnt-wslg-doc.mount: Deactivated successfully.
+[  115.492896] tkmnopc systemd[1]: Unmounted mnt-wslg-doc.mount - /mnt/wslg/doc.
+[  115.493179] tkmnopc systemd[1]: mnt-wslg-versions.txt.mount: Deactivated successfully.
+[  115.493370] tkmnopc systemd[1]: Unmounted mnt-wslg-versions.txt.mount - /mnt/wslg/versions.txt.
+[  115.493662] tkmnopc systemd[1]: run-lock.mount: Deactivated successfully.
+[  115.493855] tkmnopc systemd[1]: Unmounted run-lock.mount - /run/lock.
+[  115.494178] tkmnopc systemd[1]: run-shm.mount: Deactivated successfully.
+[  115.494370] tkmnopc systemd[1]: Unmounted run-shm.mount - /run/shm.
+[  115.495618] tkmnopc systemd[1]: usr-lib-modules-6.18.58.1\x2dmicrosoft\x2dstandard\x2dWSL2.mount: Deactivated successfully.
+[  115.495866] tkmnopc systemd[1]: Unmounted usr-lib-modules-6.18.58.1\x2dmicrosoft\x2dstandard\x2dWSL2.mount - /usr/lib/modules/6.18.58.1-microsoft-standard-WSL2.
+[  115.496491] tkmnopc systemd[1]: usr-lib-wsl-drivers.mount: Deactivated successfully.
+[  115.496734] tkmnopc systemd[1]: Unmounted usr-lib-wsl-drivers.mount - /usr/lib/wsl/drivers.
+[  115.497170] tkmnopc systemd[1]: usr-lib-wsl-lib.mount: Deactivated successfully.
+[  115.497554] tkmnopc systemd[1]: Unmounted usr-lib-wsl-lib.mount - /usr/lib/wsl/lib.
+[  115.497989] tkmnopc systemd[1]: usr-src-linux\x2dheaders\x2d6.18.58.1\x2dmicrosoft\x2dstandard\x2dWSL2.mount: Deactivated successfully.
+[  115.516401] tkmnopc systemd[1]: Unmounted usr-src-linux\x2dheaders\x2d6.18.58.1\x2dmicrosoft\x2dstandard\x2dWSL2.mount - /usr/src/linux-headers-6.18.58.1-microsoft-standard-WSL2.
+[  115.519129] tkmnopc umount[748]: umount: /tmp/.X11-unix: not mounted.
+[  115.519897] tkmnopc systemd[1]: run-user.mount: Deactivated successfully.
+[  115.520280] tkmnopc systemd[1]: Unmounted run-user.mount - /run/user.
+[  115.521062] tkmnopc systemd[1]: tmp-.X11\x2dunix.mount: Mount process exited, code=exited, status=32/n/a
+[  115.521101] tkmnopc systemd[1]: Failed unmounting tmp-.X11\x2dunix.mount - /tmp/.X11-unix.
+[  115.527047] tkmnopc systemd[1]: Unmounting mnt-wslg.mount - /mnt/wslg...
+[  115.527834] tkmnopc systemd[1]: Unmounting tmp.mount - Temporary Directory /tmp...
+[  115.532772] tkmnopc systemd[1]: mnt-wslg.mount: Deactivated successfully.
+[  115.533018] tkmnopc systemd[1]: Unmounted mnt-wslg.mount - /mnt/wslg.
+[  115.533966] tkmnopc systemd[1]: tmp.mount: Deactivated successfully.
+[  115.534158] tkmnopc systemd[1]: Unmounted tmp.mount - Temporary Directory /tmp.
+[  115.534856] tkmnopc systemd[1]: Stopped target local-fs-pre.target - Preparation for Local File Systems.
+[  115.535068] tkmnopc systemd[1]: Stopped target swap.target - Swaps.
+[  115.535237] tkmnopc systemd[1]: Reached target umount.target - Unmount All Filesystems.
+[  115.535442] tkmnopc systemd[1]: systemd-remount-fs.service: Deactivated successfully.
+[  115.535493] tkmnopc systemd[1]: Stopped systemd-remount-fs.service - Remount Root and Kernel File Systems.
+[  115.535744] tkmnopc systemd[1]: systemd-tmpfiles-setup-dev.service: Deactivated successfully.
+[  115.535791] tkmnopc systemd[1]: Stopped systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev.
+[  115.535984] tkmnopc systemd[1]: systemd-tmpfiles-setup-dev-early.service: Deactivated successfully.
+[  115.536067] tkmnopc systemd[1]: Stopped systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+[  115.536324] tkmnopc systemd[1]: Reached target shutdown.target - System Shutdown.
+[  115.536525] tkmnopc systemd[1]: Reached target final.target - Late Shutdown Services.
+[  115.536725] tkmnopc systemd[1]: systemd-poweroff.service: Deactivated successfully.
+[  115.536759] tkmnopc systemd[1]: Finished systemd-poweroff.service - System Power Off.
+[  115.536938] tkmnopc systemd[1]: Reached target poweroff.target - System Power Off.
+[  115.537088] tkmnopc systemd[1]: Shutting down.
+[  115.823799] tkmnopc systemd-journald[329]: Journal stopped
