@@ -1,0 +1,60 @@
+episodes_total=192 (boots with timeouts: 40/83)
+boots_with_timings=83
+
+== boot timings era=current (n=66) ==
+  kernel->logind Starting                    n=66 min=  2.54 p50=  4.54 p90=  6.63 max= 20.28
+  kernel->logind Started                     n=66 min=  3.62 p50=  6.03 p90=  8.87 max= 25.98
+  kernel->PAM login session opened           n=64 min=  3.29 p50=  6.66 p90=  7.67 max=  8.35
+  kernel->user@1000 Starting                 n=66 min=  3.69 p50=  6.32 p90=  9.28 max= 26.20
+  kernel->user@1000 Started                  n=66 min=  5.21 p50=  8.88 p90= 11.65 max= 33.55
+  PAM login->user@1000 Started               n=64 min= -2.05 p50=  2.62 p90=  5.46 max= 11.79
+  logind Started->user@1000 Started          n=66 min=  1.59 p50=  2.60 p90=  3.91 max=  7.57
+  logind Starting->Started                   n=66 min=  0.96 p50=  1.51 p90=  2.37 max=  5.70
+  user@1000 Starting->Started                n=66 min=  1.33 p50=  2.35 p90=  3.65 max=  7.35
+
+== boot timings era=historical (n=7) ==
+  kernel->logind Starting                    n= 7 min=  3.48 p50= 23.57 p90= 24.86 max= 81.59
+  kernel->logind Started                     n= 7 min=  4.78 p50= 27.69 p90= 28.31 max= 83.89
+  kernel->PAM login session opened           n= 7 min=  4.64 p50= 16.20 p90= 28.75 max= 72.49
+  kernel->user@1000 Starting                 n= 7 min=  4.86 p50= 27.98 p90= 84.07 max=239.29
+  kernel->user@1000 Started                  n= 7 min=  7.05 p50= 35.50 p90= 87.93 max=242.83
+  PAM login->user@1000 Started               n= 7 min= -4.95 p50= 15.44 p90= 30.85 max=214.08
+  logind Started->user@1000 Started          n= 7 min=  2.27 p50=  4.05 p90=  8.08 max=215.09
+  logind Starting->Started                   n= 7 min=  1.30 p50=  2.34 p90=  3.90 max=  4.11
+  user@1000 Starting->Started                n= 7 min=  2.11 p50=  3.55 p90=  6.71 max=  7.79
+
+== era=current: episodes=32 resolved=7 unresolved_in_boot=25
+   required extra wait d (timeout -> user@1000 Started): min=1.90 p50=7.97 p90=31.44 p100=33.53
+   all d: ['1.9', '5.3', '6.2', '8.0', '22.4', '31.4', '33.5']
+   grace  10s covers 4/7 = 57.1%
+   grace  20s covers 4/7 = 57.1%
+   grace  30s covers 5/7 = 71.4%
+   grace  45s covers 7/7 = 100.0%
+   grace  60s covers 7/7 = 100.0%
+   grace  90s covers 7/7 = 100.0%
+   grace 120s covers 7/7 = 100.0%
+   kernel->user@Started bound: p50=31.5 p95=154.5 max=154.5
+
+== era=historical: episodes=160 resolved=117 unresolved_in_boot=43
+   required extra wait d (timeout -> user@1000 Started): min=6.67 p50=21.82 p90=90.73 p100=221.88
+   all d: ['6.7', '6.8', '6.9', '7.2', '7.6', '7.7', '7.9', '7.9', '8.0', '8.0', '8.1', '8.3', '8.4', '8.5', '8.5', '8.6', '8.8', '8.9', '9.0', '9.1', '9.2', '9.2', '9.2', '9.2', '9.3', '9.5', '9.6', '10.5', '10.5', '10.5', '10.5', '10.7', '10.7', '11.8', '12.4', '12.4', '13.3', '14.0', '14.0', '14.0', '14.2', '14.2', '14.2', '14.4', '14.5', '15.2', '15.2', '15.2', '15.5', '16.2', '16.2', '16.2', '21.8', '21.8', '21.8', '21.8', '21.8', '21.8', '21.8', '22.9', '22.9', '22.9', '22.9', '23.8', '23.8', '24.1', '24.1', '24.1', '24.1', '24.1', '24.8', '24.8', '24.8', '25.4', '25.4', '25.4', '25.4', '25.4', '25.4', '25.8', '25.8', '25.8', '25.8', '25.8', '25.8', '25.8', '25.8', '28.5', '28.5', '28.5', '31.8', '35.9', '35.9', '62.4', '62.4', '68.6', '87.9', '87.9', '87.9', '87.9', '87.9', '87.9', '90.2', '90.7', '90.7', '96.4', '96.4', '96.4', '96.4', '135.0', '145.3', '158.5', '164.7', '176.5', '176.5', '176.5', '221.9']
+   grace  10s covers 27/117 = 23.1%
+   grace  20s covers 52/117 = 44.4%
+   grace  30s covers 90/117 = 76.9%
+   grace  45s covers 93/117 = 79.5%
+   grace  60s covers 93/117 = 79.5%
+   grace  90s covers 102/117 = 87.2%
+   grace 120s covers 109/117 = 93.2%
+   kernel->user@Started bound: p50=855.8 p95=17837.1 max=21167.6
+
+current-era timeout->logind Starting: n=4 min=+2.92 med=+12.14 max=+20.26
+
+current-era timeout->logind Started: n=5 min=+1.36 med=+9.07 max=+25.96
+
+current-era timeout->PAM login session opened: n=1 min=+5.00 med=+5.00 max=+5.00
+
+current-era timeout->user@1000 Starting: n=5 min=+2.01 med=+9.21 max=+26.18
+
+current-era timeout->user@1000 Started (required grace): n=7 min=+1.90 med=+7.97 max=+33.53
+
+generated=2026-12-27T10:49:07+08:00 source=journalctl -o short-monotonic distro=Ubuntu (read-only)
