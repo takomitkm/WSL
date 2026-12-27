@@ -16,7 +16,7 @@ The `/bin/login -f <user>` child spawned by `forkpty` is **not** terminated, so 
 - Fail fast with affirmative evidence: the unit reaches `failed`, or the `login` leader exits with a non-zero status / signal.
 - Add the missing `#include <sys/wait.h>` required by `waitpid`/`WIFEXITED` / `WIFSIGNALED`.
 
-### v3 (commit 1824807b) — fix the fail-fast's waitpid argument
+### v3 (commits 1824807b, cb615ab9) — fix the fail-fast's waitpid argument and the SIGCHLD race
 
 `forkpty(&LoginLeader, ...)` writes the **pty master fd** into `LoginLeader` and
 **returns the child pid**. v2 passed `LoginLeader` (the fd) to `waitpid()`, so
@@ -30,7 +30,15 @@ const pid_t LoginPid = Result;
 if (waitpid(LoginPid, &Status, WNOHANG) == LoginPid)
 ```
 
-The same fix is applied to the matching 3.0.5 / 3.1.0 branches.
+Second, the interop server runs with `SIGCHLD` ignored (`ConfigInitializeCommon` →
+`UtilSetSignalHandlers(..., true)`; auto-reap, `config.cpp:558`). The `SIG_DFL` setup
+was after `forkpty()`, so a login child exiting between the fork and the disposition
+change was auto-reaped and `waitpid()` only saw ECHILD — the early exit status was
+lost and a genuinely failed login waited the whole 70 s window. `signal(SIGCHLD, SIG_DFL)`
+and its restoration guard now run **before** `forkpty()` (commit cb615ab9; addresses
+the Copilot review on this PR).
+
+The same fixes are applied to the matching 3.0.5 / 3.1.0 branches.
 
 `src/linux/init/config.cpp` is byte-identical for this region across tags `3.0.5`, `3.1.0`, and `master`, so the same patch applies to all three.
 
@@ -103,11 +111,12 @@ those pathological boots; they still warn as before.
 ## Offline A/B replay (compiled decision logic over measured timelines)
 
 `harness/harness.cpp` compiles the real `CreateLoginSession` body under
-ORIGINAL / v2 (PR head e19cae74) / v3 (fixed). `forkpty` is modeled with **fd != pid**
-(POSIX semantics), so the waitpid bug is observable. Result:
-`ALL EXPECTATIONS PASSED (failures=0)` — 15 cases x 3 variants = 45 checks:
+ORIGINAL / v2 (PR head e19cae74) / v3 (1824807b + cb615ab9). `forkpty` is modeled with
+**fd != pid** (POSIX semantics) and the `SIG_IGN` auto-reap disposition, so both the
+waitpid bug and the SIGCHLD race are observable. Result:
+`ALL EXPECTATIONS PASSED (failures=0)` — 17 cases x 3 variants = 51 checks:
 
-| Case | ORIGINAL | v2 (e19cae74) | v3 (1824807b) |
+| Case | ORIGINAL | v2 (e19cae74) | v3 (cb615ab9) |
 |---|---|---|---|
 | iter01/iter12 (act in budget) | ok | ok | ok |
 | iter14 (act +31.5 s) | WARN (+10.2 s) | ok (31.8 s) | ok (31.8 s) |
@@ -118,6 +127,8 @@ ORIGINAL / v2 (PR head e19cae74) / v3 (fixed). `forkpty` is modeled with **fd !=
 | login killed by SIGKILL | WARN (+10.2 s) | WARN (+70.2 s, fail-fast dead) | WARN (+3.2 s, fail-fast) |
 | login exits 0, unit activates at +13 s | WARN (+10.2 s) | ok | ok |
 | login exits 0, unit never active | WARN (+10.2 s) | WARN (+70.2 s) | WARN (+70.2 s) |
+| child exits before SIG_DFL, never active | WARN (+10.2 s) | WARN (+70.2 s, status auto-reaped) | WARN (+0.2 s, fail-fast) |
+| child exits before SIG_DFL, unit active at +13 s | WARN (+10.2 s) | ok | WARN (+0.2 s, fail-fast) |
 | unit `failed` | WARN (+0.2 s) | WARN (+0.2 s) | WARN (+0.2 s) |
 | unit stuck activating | WARN (+10.2 s) | WARN (+70.2 s) | WARN (+70.2 s) |
 | activates after grace (>70 s) | WARN | WARN (+70.2 s) | WARN (+70.2 s) |

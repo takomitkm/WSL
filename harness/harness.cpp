@@ -75,13 +75,14 @@ T RetryWithTimeout(const std::function<T()>& routine, TPeriod retryPeriod, TTime
 // ---------------- boot model ----------------
 struct BootModel
 {
-    double t_request_s = 0.0;     // when /init sent CreateLoginSession
-    double t_active_s = -1.0;     // user@UID 'Started' (measured); <0 => never active
+    double t_request_s = 0.0;    // when /init sent CreateLoginSession
+    double t_active_s = -1.0;    // user@UID 'Started' (measured); <0 => never active
     double t_child_exit_s = -1.0; // login child exits; <0 => stays alive (success shape)
     int child_status = 0;         // exit code (if child_signal == 0)
     int child_signal = 0;         // !=0 => child is killed by this signal
     bool unit_failed = false;     // systemctl is-active returns "failed\n"
     bool reap_externally = false; // another waiter reaps the child (our waitpid -> ECHILD)
+    bool early_exit_before_sigdfl = false; // child exits inside the forkpty stub (SIG_IGN race)
 };
 static BootModel g_model;
 static constexpr double ExecCost = 0.25;
@@ -89,7 +90,8 @@ static constexpr double ExecCost = 0.25;
 // child lifecycle via pipe: parent writes when virtual clock passes exit time; child exits.
 static int g_pipe_read = -1, g_pipe_write = -1;
 static pid_t g_child_pid = 0;
-static int g_master_fd = -1; // models the pty master fd (must differ from the pid)
+static int g_master_fd = -1;      // models the pty master fd (must differ from the pid)
+static bool g_sigchld_ign = true; // mirrors the interop server's SIG_IGN disposition
 
 static void EnsureChild()
 {
@@ -118,9 +120,24 @@ static void EnsureChild()
 }
 
 // POSIX forkpty() semantics: on return the parent gets child pid and *amaster = pty fd.
+// Models the SIG_IGN auto-reap race: with SIGCHLD ignored at fork time (v2 shape), a
+// child that exits before the parent's SIG_DFL is auto-reaped -> waitpid() == -1
+// (ECHILD); with SIGCHLD default (v3 shape) the zombie survives until waitpid().
 static int HarnessForkpty(int* amaster)
 {
     EnsureChild();
+    if (g_sigchld_ign && g_model.t_child_exit_s >= 0 &&
+        g_model.t_child_exit_s <= g_now_s + 0.0 && g_model.early_exit_before_sigdfl)
+    {
+        // child exits immediately (before the variant's SIG_DFL runs in v2 shape)
+        char b = (char)g_model.child_status;
+        [[maybe_unused]] auto n = write(g_pipe_write, &b, 1);
+        close(g_pipe_write);
+        g_pipe_write = -1;
+        usleep(2000);
+        int st = 0;
+        waitpid(g_child_pid, &st, 0); // SIG_IGN disposition reaps it automatically
+    }
     *amaster = g_master_fd;
     return static_cast<int>(g_child_pid);
 }
@@ -301,13 +318,19 @@ static bool CreateLoginSession_v2(unsigned Uid)
     return true;
 }
 
-// v3 = v2 + waitpid on the forkpty child pid.
+// v3 = v2 + waitpid on the forkpty child pid + SIG_DFL restored before forkpty
+// (addresses the Copilot review: with SIGCHLD still ignored at fork time, an
+// early-exiting login child is auto-reaped and waitpid() only sees ECHILD).
 static bool CreateLoginSession_v3(unsigned Uid)
 {
     static std::mutex LoginSessionsLock;
     LoginSessionsLock.lock();
     auto Unlock = wil::scope_exit([&]() { LoginSessionsLock.unlock(); });
     if (LoginSessions.contains(Uid)) return true;
+
+    g_sigchld_ign = false; // SIG_DFL set before forkpty (new shape)
+    signal(SIGCHLD, SIG_DFL);
+    auto restoreDisposition = wil::scope_exit([]() { signal(SIGCHLD, SIG_IGN); });
 
     int LoginLeader;
     const int Result = HarnessForkpty(&LoginLeader);
@@ -328,9 +351,6 @@ static bool CreateLoginSession_v3(unsigned Uid)
     // LoginLeader; waitpid() below must be given the child pid, not the fd.
     //
     const pid_t LoginPid = Result;
-
-    signal(SIGCHLD, SIG_DFL);
-    auto restoreDisposition = wil::scope_exit([]() { signal(SIGCHLD, SIG_IGN); });
 
     if (BootInitTimeout > 0)
     {
@@ -382,6 +402,7 @@ struct Case
     int child_signal;
     bool unit_failed;
     bool reap_externally;
+    bool early_exit_before_sigdfl;
     bool expect_warn_orig;
     bool expect_warn_v2;
     bool expect_warn_v3;
@@ -394,7 +415,8 @@ static void run(Case c, bool (*fn)(unsigned), const char* label,
                 bool expect_warn, double max_waited)
 {
     g_model = BootModel{c.req, c.act, c.child_exit, c.child_status, c.child_signal,
-                        c.unit_failed, c.reap_externally};
+                        c.unit_failed, c.reap_externally, c.early_exit_before_sigdfl};
+    g_sigchld_ign = true;
     g_now_s = c.req;
     g_log.clear();
     LoginSessions.clear();
@@ -423,24 +445,31 @@ int main()
     // Measured boot anchors (s from boot start) from replay_anchors.txt;
     // real-world stderr warning observed in exactly iter14 & iter17 (launch connection).
     Case boots[] = {
-        {"iter01",        6.41,  6.50, -1, 0, 0, false, false, false, false, false, -1},
-        {"iter12",        7.09, 12.82, -1, 0, 0, false, false, false, false, false, -1},
-        {"iter14",        0.02, 31.46, -1, 0, 0, false, false, true,  false, false, -1},
-        {"iter15",        0.02, 33.55, -1, 0, 0, false, false, true,  false, false, -1},
-        {"iter17",        4.32, 16.10, -1, 0, 0, false, false, true,  false, false, -1},
-        {"iter20",        5.82, 28.24, -1, 0, 0, false, false, true,  false, false, -1},
+        {"iter01",        6.41,  6.50, -1, 0, 0, false, false, false, false, false, false, -1},
+        {"iter12",        7.09, 12.82, -1, 0, 0, false, false, false, false, false, false, -1},
+        {"iter14",        0.02, 31.46, -1, 0, 0, false, false, false, true,  false, false, -1},
+        {"iter15",        0.02, 33.55, -1, 0, 0, false, false, false, true,  false, false, -1},
+        {"iter17",        4.32, 16.10, -1, 0, 0, false, false, false, true,  false, false, -1},
+        {"iter20",        5.82, 28.24, -1, 0, 0, false, false, false, true,  false, false, -1},
         // edge cases: login child lifecycle
-        {"login_exit1",   7.0, -1.0, 10.0, 1, 0,          false, false, true,  true,  true, 12.0},
-        {"login_signed",  7.0, -1.0, 10.0, 0, SIGKILL,    false, false, true,  true,  true, 12.0},
-        {"login_exit0_ok",7.0, 20.0, 10.0, 0, 0,          false, false, true,  false, false, -1},
-        {"login_exit0",   7.0, -1.0, 10.0, 0, 0,          false, false, true,  true,  true, 75.0},
+        {"login_exit1",   7.0, -1.0, 10.0, 1, 0,          false, false, false, true,  true,  true, 12.0},
+        {"login_signed",  7.0, -1.0, 10.0, 0, SIGKILL,    false, false, false, true,  true,  true, 12.0},
+        {"login_exit0_ok",7.0, 20.0, 10.0, 0, 0,          false, false, false, true,  false, false, -1},
+        {"login_exit0",   7.0, -1.0, 10.0, 0, 0,          false, false, false, true,  true,  true, 75.0},
+        // SIG_IGN auto-reap race: child exits before the parent's SIG_DFL (v2 shape).
+        // v2: status auto-reaped -> no evidence -> keep polling (rescued if the unit
+        // activates, 70s timeout if not). v3: SIG_DFL before forkpty preserves the
+        // status -> affirmative failure -> fail fast (by design: a non-zero login exit
+        // means session setup failed; the unit-activates-anyway shape is not real).
+        {"early_reap",    7.0, -1.0,  0.0, 1, 0,          false, false, true,  true,  true,  true, 2.0},
+        {"early_reap_res",7.0, 20.0,  0.0, 1, 0,          false, false, true,  true,  false, true, 2.0},
         // unit-side edge cases
-        {"unit_failed",   7.0, -1.0, -1.0, 0, 0,          true,  false, true,  true,  true, 10.0},
-        {"stuck",         7.0, -1.0, -1.0, 0, 0,          false, false, true,  true,  true, 75.0},
-        {"late_beyond",   7.0, 80.0, -1.0, 0, 0,          false, false, true,  true,  true, 75.0},
+        {"unit_failed",   7.0, -1.0, -1.0, 0, 0,          true,  false, false, true,  true,  true, 10.0},
+        {"stuck",         7.0, -1.0, -1.0, 0, 0,          false, false, false, true,  true,  true, 75.0},
+        {"late_beyond",   7.0, 80.0, -1.0, 0, 0,          false, false, false, true,  true,  true, 75.0},
         // waitpid error path: someone else already reaped the child (ECHILD)
-        {"reaped_ext",    7.0, -1.0, 10.0, 1, 0,          false, true,  true,  true,  true, 75.0},
-        {"reaped_ext_ok", 7.0, 20.0, 10.0, 1, 0,          false, true,  true,  false, false, -1},
+        {"reaped_ext",    7.0, -1.0, 10.0, 1, 0,          false, true,  false, true,  true,  true, 75.0},
+        {"reaped_ext_ok", 7.0, 20.0, 10.0, 1, 0,          false, true,  false, true,  false, false, -1},
     };
 
     printf("== ORIGINAL (3.0.5 == 3.1.0) ==\n");

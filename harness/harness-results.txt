@@ -9,6 +9,8 @@ login_exit1        ORIG  result=FAIL  warn=Y   waited= 10.2s expect_warn=Y   PAS
 login_signed       ORIG  result=FAIL  warn=Y   waited= 10.2s expect_warn=Y   PASS   ERROR Timed out waiting for user session for uid=1000
 login_exit0_ok     ORIG  result=FAIL  warn=Y   waited= 10.2s expect_warn=Y   PASS   ERROR Timed out waiting for user session for uid=1000
 login_exit0        ORIG  result=FAIL  warn=Y   waited= 10.2s expect_warn=Y   PASS   ERROR Timed out waiting for user session for uid=1000
+early_reap         ORIG  result=FAIL  warn=Y   waited= 10.2s expect_warn=Y   PASS   ERROR Timed out waiting for user session for uid=1000
+early_reap_res     ORIG  result=FAIL  warn=Y   waited= 10.2s expect_warn=Y   PASS   ERROR Timed out waiting for user session for uid=1000
 unit_failed        ORIG  result=FAIL  warn=Y   waited=  0.2s expect_warn=Y   PASS   ERROR systemctl is-active user@1000.service returned: failed
 
 stuck              ORIG  result=FAIL  warn=Y   waited= 10.2s expect_warn=Y   PASS   ERROR Timed out waiting for user session for uid=1000
@@ -27,6 +29,8 @@ login_exit1        v2    result=FAIL  warn=Y   waited= 70.2s expect_warn=Y   PAS
 login_signed       v2    result=FAIL  warn=Y   waited= 70.2s expect_warn=Y   PASS   ERROR Timed out waiting for user session for uid=1000
 login_exit0_ok     v2    result=ok    warn=n   waited= 13.2s expect_warn=n   PASS   
 login_exit0        v2    result=FAIL  warn=Y   waited= 70.2s expect_warn=Y   PASS   ERROR Timed out waiting for user session for uid=1000
+early_reap         v2    result=FAIL  warn=Y   waited= 70.2s expect_warn=Y   PASS   ERROR Timed out waiting for user session for uid=1000
+early_reap_res     v2    result=ok    warn=n   waited= 13.2s expect_warn=n   PASS   
 unit_failed        v2    result=FAIL  warn=Y   waited=  0.2s expect_warn=Y   PASS   ERROR systemctl is-active user@1000.service returned: failed
 
 stuck              v2    result=FAIL  warn=Y   waited= 70.2s expect_warn=Y   PASS   ERROR Timed out waiting for user session for uid=1000
@@ -45,6 +49,8 @@ login_exit1        v3    result=FAIL  warn=Y   waited=  3.2s expect_warn=Y   PAS
 login_signed       v3    result=FAIL  warn=Y   waited=  3.2s expect_warn=Y   PASS   ERROR login for uid=1000 was signaled with 9
 login_exit0_ok     v3    result=ok    warn=n   waited= 13.2s expect_warn=n   PASS   
 login_exit0        v3    result=FAIL  warn=Y   waited= 70.2s expect_warn=Y   PASS   ERROR Timed out waiting for user session for uid=1000
+early_reap         v3    result=FAIL  warn=Y   waited=  0.2s expect_warn=Y   PASS   ERROR login for uid=1000 exited with status 1
+early_reap_res     v3    result=FAIL  warn=Y   waited=  0.2s expect_warn=Y   PASS   ERROR login for uid=1000 exited with status 1
 unit_failed        v3    result=FAIL  warn=Y   waited=  0.2s expect_warn=Y   PASS   ERROR systemctl is-active user@1000.service returned: failed
 
 stuck              v3    result=FAIL  warn=Y   waited= 70.2s expect_warn=Y   PASS   ERROR Timed out waiting for user session for uid=1000
