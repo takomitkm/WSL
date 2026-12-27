@@ -40,6 +40,41 @@ the Copilot review on this PR).
 
 The same fixes are applied to the matching 3.0.5 / 3.1.0 branches.
 
+### Checked-in regression tests (commits 33d0cd4b → 15114dcb, synced 35c92678 / 580f0e02)
+
+`test/linux/init/LoginSessionTests.cpp` + `test/linux/init/extract_production.py`
+(standalone C++, no framework dependency) + `.github/workflows/login-session-tests.yml`
+(ubuntu-latest, g++ `-std=c++20 -O2 -Wall -Wextra`).
+
+The behavior cases compile the **production** `CreateLoginSession()`: the extract
+script slices the whole definition (function-try-block `try`/`catch (...)` included)
+verbatim out of `src/linux/init/config.cpp` into
+`production_CreateLoginSession.inc`, which the test `#include`s against injected
+dependencies (virtual-clock `RetryWithTimeout`, `UtilExecCommandLine` stub, modeled
+`forkpty` with master fd != child pid, modeled SIGCHLD auto-reap disposition).
+Each case runs in a forked process, so the function-local static `LoginSessions`
+memoization map starts empty. A one-line `return false;` injected at the top of the
+production body fails 8 behavior checks; stock 3.0.5 fails 12 (5 behavior +
+structural). The hand-written legacy baseline and the two historical bug shapes
+(the `waitpid(LoginLeader)` fd shape; `SIG_DFL`-after-`forkpty`) remain only as
+regression locks proving the harness detects them (~70 s vs <5 s fail-fast).
+
+- activation after `BootInitTimeout` (iter14/15/17/20 anchors), grace exhaustion
+  (unit failed / stuck / beyond 70 s), nonzero+signaled login exits, early exit
+  before `SIG_DFL`, memoization second call;
+- the harness waits for the modeled child with `waitid(..., WNOWAIT)` (observes
+  termination without consuming the exit status), no timing assumption;
+- structural assertions parse `src/linux/init/config.cpp` (argv[1]): `waitpid()`
+  must use `LoginPid`, `waitpid(LoginLeader, ...)` must not appear, `SIG_DFL`
+  must precede `forkpty()`, `<sys/wait.h>` must be included, grace constant and
+  combined deadline must exist.
+
+Local red/green (WSL g++, `-Wall -Wextra`): patched head → `ALL CHECKS PASSED
+(failures=0)`; stock 3.0.5 → `SOME CHECKS FAILED (failures=12)`; production-body
+`return false;` mutant → `failures=8`. CI: `pull_request` runs the PR merge ref;
+`workflow_dispatch` runs the 3 explicit branch refs — run
+https://github.com/takomitkm/WSL/actions/runs/52054653192.
+
 `src/linux/init/config.cpp` is byte-identical for this region across tags `3.0.5`, `3.1.0`, and `master`, so the same patch applies to all three.
 
 ## Root cause evidence (WSL 3.0.5.0)
@@ -143,10 +178,13 @@ v1 (single immediate re-check at the deadline) was rejected because the unit is 
 - **Live A/B (v2 initrd)**: with the global `initrd.img` temporarily swapped on the
   test host, stock 3.0.5 gave 20/20 warnings; the v2 patched initrd gave **0/20**;
   restoring stock brought the warning back (1/3). Original initrd restored and
-  sha256-verified. (v3 differs from v2 only in the fail-fast `waitpid()` argument;
-  compile-verified.)
+  sha256-verified. (v3/v3+ differ from v2 only in the fail-fast `waitpid()` argument
+  and the SIGCHLD disposition ordering; compile-verified.)
 - **GHA Linux init compile matrix**: master+fix / 3.0.5+fix / 3.1.0+fix —
-  run https://github.com/takomitkm/WSL/actions/runs/52048452136 (3/3 success, triggered after the v3 push).
+  run https://github.com/takomitkm/WSL/actions/runs/52051263824 (3/3 success, after the cb615ab9 push).
+- **Checked-in regression test CI** (`login-session-tests.yml`):
+  run https://github.com/takomitkm/WSL/actions/runs/52054653192 (dispatch, 3/3 success);
+  PR-triggered run https://github.com/takomitkm/WSL/actions/runs/52054501171 (merge ref, success).
 - **QEMU**: not applicable — the path needs the Windows `wslservice` vsock peer.
 
 ## Notes
