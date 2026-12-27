@@ -1,0 +1,100 @@
+name: login-session-tests
+
+on:
+  workflow_dispatch:
+    inputs:
+      branches:
+        description: 'Comma-separated branch refs to test'
+        required: false
+        default: 'fix/login-session-timeout-false-negative,fix-3.0.5/login-session-timeout,fix-3.1.0/login-session-timeout'
+  pull_request:
+    branches: [master]
+    paths:
+      - 'src/linux/init/config.cpp'
+      - 'test/linux/init/LoginSessionTests.cpp'
+      - 'test/linux/init/extract_production.py'
+      - '.github/workflows/login-session-tests.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  login-session-tests-pr:
+    # PR runs build the PR merge ref (the default checkout for pull_request events).
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR merge ref
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Build and run login-session regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 test/linux/init/extract_production.py \
+            src/linux/init/config.cpp \
+            test/linux/init/production_CreateLoginSession.inc
+          g++ -std=c++20 -O2 -Wall -Wextra \
+            test/linux/init/LoginSessionTests.cpp \
+            -o login_session_tests
+          ./login_session_tests src/linux/init/config.cpp
+
+  prepare:
+    # Manual runs: build the matrix from the branches input (one matrix leg per branch).
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - id: matrix
+        name: Build matrix from branches input
+        shell: bash
+        env:
+          BRANCHES: ${{ github.event.inputs.branches }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' > "$RUNNER_TEMP/matrix.json"
+          import json
+          import os
+          import re
+
+          names = [b.strip() for b in os.environ.get("BRANCHES", "").split(",") if b.strip()]
+          if not names:
+              raise SystemExit("branches input is empty")
+          for n in names:
+              if not re.fullmatch(r"[A-Za-z0-9._/-]+", n):
+                  raise SystemExit(f"invalid branch name: {n!r}")
+          print(json.dumps({"variant": [{"name": n, "ref": n} for n in names]}))
+          PY
+          matrix=$(cat "$RUNNER_TEMP/matrix.json")
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          echo "matrix: $matrix"
+
+  login-session-tests:
+    # Manual runs build the refs supplied through the branches input only.
+    if: github.event_name == 'workflow_dispatch'
+    needs: prepare
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - name: Checkout ${{ matrix.variant.name }}
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.variant.ref }}
+          fetch-depth: 1
+
+      - name: Build and run login-session regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 test/linux/init/extract_production.py \
+            src/linux/init/config.cpp \
+            test/linux/init/production_CreateLoginSession.inc
+          g++ -std=c++20 -O2 -Wall -Wextra \
+            test/linux/init/LoginSessionTests.cpp \
+            -o login_session_tests
+          ./login_session_tests src/linux/init/config.cpp

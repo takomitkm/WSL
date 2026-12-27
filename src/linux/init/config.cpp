@@ -18,6 +18,7 @@ Abstract:
 #include <sys/utsname.h>
 #include <sys/socket.h>
 #include <sys/sysmacros.h>
+#include <sys/wait.h>
 #include <pwd.h>
 #include <future>
 #include <signal.h>
@@ -2959,6 +2960,23 @@ try
         return true;
     }
 
+    //
+    // N.B. Init needs to not ignore SIGCHLD so it can wait for the child process. Restore
+    // the default disposition before forkpty(): the interop server runs with SIGCHLD
+    // ignored (auto-reap), so a login child exiting between the fork and the poll loop
+    // would lose its exit status and waitpid() would only see ECHILD.
+    //
+    // N.B. signal() is process-wide, and the disposition in effect on entry is not
+    // guaranteed to be SIG_IGN: when this process's main loop watches the distro init
+    // process it sets SIGCHLD to SIG_DFL and relies on signalfd to deliver child exits
+    // (InitEntryUtilityVm in init.cpp). Save the previous disposition and restore exactly
+    // that, mirroring UtilCreateProcessAndWait() in util.cpp, so leaving this function
+    // cannot silently clobber the disposition the watcher needs.
+    //
+    const auto PreviousSigchldDisposition = signal(SIGCHLD, SIG_DFL);
+    auto restoreDisposition =
+        wil::scope_exit([PreviousSigchldDisposition]() { signal(SIGCHLD, PreviousSigchldDisposition); });
+
     int LoginLeader;
     const int Result = forkpty(&LoginLeader, nullptr, nullptr, nullptr);
     if (Result < 0)
@@ -2985,14 +3003,27 @@ try
     LoginSessions.emplace(Uid, LoginLeader);
 
     //
-    // N.B. Init needs to not ignore SIGCHLD so it can wait for the child process.
+    // N.B. forkpty() returns the child pid in the parent and stores the pty master fd in
+    // LoginLeader; waitpid() below must be given the child pid, not the fd.
     //
-    signal(SIGCHLD, SIG_DFL);
-    auto restoreDisposition = wil::scope_exit([]() { signal(SIGCHLD, SIG_IGN); });
+    const pid_t LoginPid = Result;
 
     if (Config.BootInitTimeout > 0)
     {
         auto cmd = std::format("systemctl is-active user@{}.service", Uid);
+
+        //
+        // On a slow cold boot, systemd can still be starting when the request arrives,
+        // and user@UID legitimately becomes active well after a deadline measured from
+        // request time. Treat "deadline expired but nothing failed" as still-initializing
+        // and keep waiting for a bounded grace period; only report failure when there is
+        // affirmative evidence (the unit reached 'failed', the login leader exited with a
+        // non-zero status) or the grace period is exhausted. This avoids the false
+        // "wsl: Failed to start the systemd user session" warning on slow boots while
+        // keeping the warning for sessions that genuinely never start.
+        //
+        constexpr std::chrono::milliseconds LoginSessionGraceTimeout{60 * 1000};
+
         try
         {
             return wsl::shared::retry::RetryWithTimeout<bool>(
@@ -3009,10 +3040,29 @@ try
                         return false;
                     }
 
+                    //
+                    // N.B. On the success path the login leader stays alive as the session
+                    // leader, so a non-zero exit is affirmative evidence of failure.
+                    //
+
+                    int Status = 0;
+                    if (waitpid(LoginPid, &Status, WNOHANG) == LoginPid)
+                    {
+                        if ((WIFEXITED(Status) && WEXITSTATUS(Status) != 0) || WIFSIGNALED(Status))
+                        {
+                            LOG_ERROR(
+                                "login for uid={} {}",
+                                Uid,
+                                WIFSIGNALED(Status) ? std::format("was signaled with {}", WTERMSIG(Status))
+                                                    : std::format("exited with status {}", WEXITSTATUS(Status)));
+                            return false;
+                        }
+                    }
+
                     THROW_ERRNO(EAGAIN);
                 },
                 std::chrono::milliseconds{250},
-                std::chrono::milliseconds{Config.BootInitTimeout});
+                std::chrono::milliseconds{Config.BootInitTimeout + LoginSessionGraceTimeout.count()});
         }
         catch (...)
         {
