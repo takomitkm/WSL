@@ -8,11 +8,29 @@ wsl: Failed to start the systemd user session for '<user>'. See journalctl for m
 
 The `/bin/login -f <user>` child spawned by `forkpty` is **not** terminated, so the user manager starts successfully seconds later — the warning is a false negative.
 
-### Fix (v2)
+## Changes
 
-- Add a bounded grace window (`BootInitTimeout + 60s`) so slow boots where `user@UID` legitimately becomes active 6–30 s after the request are **not** reported as failures.
+### v2 (commits e0ef8d20, e19cae74)
+
+- Add a bounded grace window (`BootInitTimeout + 60s`) so slow boots where `user@UID` legitimately becomes active 6–34 s after the request are **not** reported as failures.
 - Fail fast with affirmative evidence: the unit reaches `failed`, or the `login` leader exits with a non-zero status / signal.
 - Add the missing `#include <sys/wait.h>` required by `waitpid`/`WIFEXITED` / `WIFSIGNALED`.
+
+### v3 (commit 1824807b) — fix the fail-fast's waitpid argument
+
+`forkpty(&LoginLeader, ...)` writes the **pty master fd** into `LoginLeader` and
+**returns the child pid**. v2 passed `LoginLeader` (the fd) to `waitpid()`, so
+`waitpid()` returned -1/ECHILD and the login-exit fail-fast never fired — only the
+full `BootInitTimeout + grace` (70 s) timeout path remained. Capture the child pid
+and waitpid() on that:
+
+```cpp
+const pid_t LoginPid = Result;
+...
+if (waitpid(LoginPid, &Status, WNOHANG) == LoginPid)
+```
+
+The same fix is applied to the matching 3.0.5 / 3.1.0 branches.
 
 `src/linux/init/config.cpp` is byte-identical for this region across tags `3.0.5`, `3.1.0`, and `master`, so the same patch applies to all three.
 
@@ -35,24 +53,93 @@ The `/bin/login -f <user>` child spawned by `forkpty` is **not** terminated, so 
 ```
 
 - 5 warm starts: 0 warnings (~0.3 s; consistent with the static `LoginSessions` memoization in `config.cpp:2951-2960`).
-- Historical slow-boot era in retained journal (`landscape-client.service` active): the same timeout occurred 15–55 times per boot; with the current startup optimization it is ≤2 per boot. Optimization reduced frequency but did not fix the race.
+- Historical slow-boot era in retained journal (before the startup optimization): the same timeout occurred 15–55 times per boot; with the current optimization it is ≤2 per boot. The optimization reduced frequency but did not fix the race.
+
+## Measured cold-boot timeline — basis for the 60 s grace
+
+Data: `journalctl -o short-monotonic` on the guest (monotonic seconds; wall-clock
+kmsg ordering is not used because of RTC-sync artifacts). 23 boots in the
+20-round cold-start study window (20 rounds + warm-up boots).
+
+### Stage timings (seconds)
+
+| stage | n | min | p50 | p90 | max |
+|---|---|---|---|---|---|
+| kernel -> logind Starting | 23 | 2.97 | 4.57 | 9.64 | 20.28 |
+| kernel -> logind Started | 23 | 4.18 | 6.36 | 11.28 | 25.98 |
+| kernel -> login PAM session opened | 21 | 4.09 | 6.65 | 7.35 | 8.35 |
+| kernel -> user@1000 Starting | 23 | 4.26 | 6.68 | 11.93 | 26.20 |
+| kernel -> user@1000 Started | 23 | 5.99 | 8.98 | 16.10 | 33.55 |
+| PAM session opened -> user@1000 Started | 21 | -1.50 | 1.64 | 6.15 | 11.79 |
+| logind Started -> user@1000 Started | 23 | 1.77 | 2.51 | 6.58 | 7.57 |
+| logind Starting -> Started | 23 | 0.96 | 1.66 | 2.88 | 5.70 |
+| user@1000 Starting -> Started | 23 | 1.33 | 2.27 | 6.32 | 7.35 |
+
+### Required grace (each timeout episode)
+
+`d` = monotonic time of `Started user@1000.service` minus monotonic time of the
+`CreateLoginSession ... Timed out` record (emitted after the `BootInitTimeout`=10 s
+budget expires). A grace window must be >= d.
+
+| d (s) | boot |
+|---|---|
+| 1.90 | 12-27 03:59:30 `86a268b5` |
+| 5.30 | 12-27 03:33:19 `47a7d8d0` |
+| 6.19 | 12-27 04:08:04 `e9f37985` #1 |
+| 7.98 | 12-27 04:08:04 `e9f37985` #2 |
+| 22.44 | 12-27 04:12:42 `2ce76768` |
+| 31.44 | 12-27 04:03:01 `1012d462` |
+| 33.53 | 12-27 04:05:12 `503e67d8` |
+
+- Worst observed required grace in the study: **33.5 s**.
+- 60 s grace covers 7/7 resolved episodes with 26.5 s (1.79x) headroom; total window from the request is 10 + 60 = 70 s.
+- Why not smaller: a single re-check at the deadline (v1) misses every episode (the unit is still `activating`); even a 30 s grace fails `iter14` (31.4 s) and `iter15` (33.5 s) and the user-visible warning would return on those two boots.
+- Why bounded: fail-fast returns promptly on affirmative evidence (unit `failed`; login leader exit non-zero / signal); otherwise the warning is still reported after 70 s, so a genuinely stuck boot is not hidden forever.
+
+Historical caveat: in the pre-optimization slow-boot era retained in the journal
+(Dec 25–26) `d` reached 221.9 s (n=117 episodes) — 60 s deliberately does not cover
+those pathological boots; they still warn as before.
 
 ## Offline A/B replay (compiled decision logic over measured timelines)
 
-`harness/harness.cpp` compiles the real `CreateLoginSession` body under ORIGINAL / v1 / v2 with a virtual clock driven by the measured per-boot anchors. Results (`ALL EXPECTATIONS PASSED`, 24/24):
+`harness/harness.cpp` compiles the real `CreateLoginSession` body under
+ORIGINAL / v2 (PR head e19cae74) / v3 (fixed). `forkpty` is modeled with **fd != pid**
+(POSIX semantics), so the waitpid bug is observable. Result:
+`ALL EXPECTATIONS PASSED (failures=0)` — 15 cases x 3 variants = 45 checks:
 
-| Case | ORIGINAL | v1 (single re-check) | v2 (grace + fail-fast) |
+| Case | ORIGINAL | v2 (e19cae74) | v3 (1824807b) |
 |---|---|---|---|
-| iter14 (act +31.5 s) | WARN | WARN | **ok (waited 31.8 s)** |
-| iter17 (act +16.1 s) | WARN | WARN | **ok (waited 12.2 s)** |
-| iter12/15/20 | ok / WARN / WARN | ok / WARN / WARN | **ok** |
-| genuine failure: `login` exits 1 | WARN (+10 s) | WARN | **WARN (~0.2 s, fail-fast)** |
-| genuine failure: unit stuck activating | WARN (+10 s) | WARN | **WARN (+70 s)** |
+| iter01/iter12 (act in budget) | ok | ok | ok |
+| iter14 (act +31.5 s) | WARN (+10.2 s) | ok (31.8 s) | ok (31.8 s) |
+| iter15 (act +33.6 s) | WARN (+10.2 s) | ok (33.7 s) | ok (33.7 s) |
+| iter17 (act +16.1 s) | WARN (+10.2 s) | ok (12.2 s) | ok (12.2 s) |
+| iter20 (act +28.2 s) | WARN (+10.2 s) | ok (22.8 s) | ok (22.8 s) |
+| login exits 1 at +3 s | WARN (+10.2 s) | WARN (+70.2 s, fail-fast dead) | WARN (+3.2 s, fail-fast) |
+| login killed by SIGKILL | WARN (+10.2 s) | WARN (+70.2 s, fail-fast dead) | WARN (+3.2 s, fail-fast) |
+| login exits 0, unit activates at +13 s | WARN (+10.2 s) | ok | ok |
+| login exits 0, unit never active | WARN (+10.2 s) | WARN (+70.2 s) | WARN (+70.2 s) |
+| unit `failed` | WARN (+0.2 s) | WARN (+0.2 s) | WARN (+0.2 s) |
+| unit stuck activating | WARN (+10.2 s) | WARN (+70.2 s) | WARN (+70.2 s) |
+| activates after grace (>70 s) | WARN | WARN (+70.2 s) | WARN (+70.2 s) |
+| child reaped externally (waitpid -> ECHILD), never active | WARN | WARN (+70.2 s) | WARN (+70.2 s) |
+| child reaped externally, unit active at +13 s | WARN (+10.2 s) | ok | ok |
 
-v1 (a single immediate re-check at the deadline) was rejected because the unit is still `activating` at +10 s on all affected boots.
+v1 (single immediate re-check at the deadline) was rejected because the unit is still
+`activating` at +10 s on all affected boots.
+
+## Verification status
+
+- **Live A/B (v2 initrd)**: with the global `initrd.img` temporarily swapped on the
+  test host, stock 3.0.5 gave 20/20 warnings; the v2 patched initrd gave **0/20**;
+  restoring stock brought the warning back (1/3). Original initrd restored and
+  sha256-verified. (v3 differs from v2 only in the fail-fast `waitpid()` argument;
+  compile-verified.)
+- **GHA Linux init compile matrix**: master+fix / 3.0.5+fix / 3.1.0+fix —
+  run https://github.com/takomitkm/WSL/actions/runs/52047930060 (triggered after the v3 push).
+- **QEMU**: not applicable — the path needs the Windows `wslservice` vsock peer.
 
 ## Notes
 
 - Not the masked `systemd-logind` root cause of #13186 / #42403 (logind is stock `static`, unmasked, and succeeds here).
 - Separately observed: `init.cpp:765` writes the warning as UTF-8 to stderr while `wsl.exe` writes its own messages as UTF-16LE, producing mixed-encoding stderr that garbles the warning for script consumers. Left untouched in this PR.
-- Verification status: offline replay + GHA Linux `init` compile matrix (fork-internal workflow); **no build/install of the closed Windows host engine or QEMU test of the interop path** (that path requires the Windows `wslservice` vsock peer).
+- Pre-existing (unchanged): `LoginSessions.emplace(Uid, ...)` happens before the poll, so a failed first attempt remains cached as "created". `waitpid()` returning -1 (ECHILD) is treated as no evidence and polling continues (fail-safe).
