@@ -54,12 +54,12 @@ jobs:
           cmake -S . -B build -A x64 `
             -DCMAKE_BUILD_TYPE=Release `
             -DCMAKE_SYSTEM_VERSION=10.0.26100.0 `
-            -DPACKAGE_VERSION=3.0.5.0 `
-            -DPIPELINE_BUILD_ID=0 `
-            -DVSO_ORG=shine-oss `
-            -DVSO_PROJECT=wsl `
-            -DWSL_BUILD_WSL_SETTINGS=false `
-            -DWSL_INCLUDE_SDK_CSHARP=false
+            "-DPACKAGE_VERSION=3.0.5.0" `
+            "-DPIPELINE_BUILD_ID=0" `
+            "-DVSO_ORG=shine-oss" `
+            "-DVSO_PROJECT=wsl" `
+            "-DWSL_BUILD_WSL_SETTINGS=false" `
+            "-DWSL_INCLUDE_SDK_CSHARP=false"
 
       - name: Build Linux init
         run: cmake --build build --config Release --target init -- -m
